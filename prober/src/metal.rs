@@ -93,7 +93,7 @@ const KERNELS: [Kernel; 12] = [
 
 const TENSOR: &str =
     "constexpr auto shape = mpp::tensor_ops::matmul2d_descriptor(16, 16, 16, false, false, false);
-    mpp::tensor_ops::matmul2d<shape, mpp::tensor_ops::execution_simdgroup> multiply;
+    mpp::tensor_ops::matmul2d<shape, mpp::tensor_ops::execution_simdgroups<1>> multiply;
     using extents = dextents<int32_t, 2>;
     tensor<device half, extents, tensor_inline> a(p, extents(16, 16));
     tensor<device half, extents, tensor_inline> b(p + 256, extents(16, 16));
