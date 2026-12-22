@@ -38,6 +38,7 @@ pub const {table}: &[{kind}] = &[
 fn fact<T>(fact: &Fact<T>, value: impl Fn(&T) -> String) -> String {
     match fact {
         Fact::Known { value: v, .. } => format!("Fact::Known({})", value(v)),
+        Fact::Emulated { .. } => "Fact::Emulated".into(),
         Fact::Unsupported { .. } => "Fact::Unsupported".into(),
         Fact::Undetermined { .. } => "Fact::Undetermined".into(),
     }

@@ -5,9 +5,20 @@ use serde::{Deserialize, Serialize};
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]
 pub enum Fact<T> {
-    Known { value: T, evidence: String },
-    Unsupported { evidence: String },
-    Undetermined { evidence: String },
+    Known {
+        value: T,
+        evidence: String,
+    },
+    /// The compiler replaces the instruction with others.
+    Emulated {
+        evidence: String,
+    },
+    Unsupported {
+        evidence: String,
+    },
+    Undetermined {
+        evidence: String,
+    },
 }
 
 /// One matrix multiply instruction form.
@@ -62,8 +73,8 @@ pub fn tile(compiled: Result<String, String>, instruction: &str, refusals: &[&st
                 value: (),
                 evidence: line.split_whitespace().collect::<Vec<_>>().join(" "),
             },
-            None => Fact::Unsupported {
-                evidence: format!("compiles without {instruction}"),
+            None => Fact::Emulated {
+                evidence: format!("compiles without {}", instruction.trim()),
             },
         },
         Err(evidence) => match refusals.iter().any(|r| evidence.contains(r)) {
@@ -101,9 +112,9 @@ mod tests {
     }
 
     #[test]
-    fn an_emulated_tile_is_unsupported() {
+    fn other_instructions_mean_emulation() {
         let compiled = |asm: &str| tile(Ok(asm.into()), "mma", &[]);
-        assert!(matches!(compiled("add\nmul"), Fact::Unsupported { .. }));
+        assert!(matches!(compiled("add\nmul"), Fact::Emulated { .. }));
         assert!(matches!(compiled("add\n mma r1"), Fact::Known { .. }));
     }
 }

@@ -24,7 +24,9 @@ pub const ROCM_JSON: &str = include_str!("../facts/rocm.json");
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Fact<T> {
     Known(T),
-    /// The compiler refuses the probe, or emulates the instruction.
+    /// The compiler accepts the operation but uses other instructions for it.
+    Emulated,
+    /// The compiler refuses the probe for this chip.
     Unsupported,
     /// The compiler gave no answer that the prober can read.
     Undetermined,
@@ -34,7 +36,7 @@ impl<T: Copy> Fact<T> {
     pub fn known(self) -> Option<T> {
         match self {
             Self::Known(value) => Some(value),
-            Self::Unsupported | Self::Undetermined => None,
+            Self::Emulated | Self::Unsupported | Self::Undetermined => None,
         }
     }
 }
@@ -201,6 +203,13 @@ mod tests {
         let builtin = tile.expect("gfx1201 has a bf16 tile").op;
         assert_eq!(builtin, "__builtin_amdgcn_wmma_f32_16x16x16_bf16_w32_gfx12");
         assert_eq!(rocm("gfx942").and_then(|c| c.mode(32)), None);
+    }
+
+    #[test]
+    fn an_emulated_tile_is_not_found() {
+        let tile = |arch| cuda(arch).and_then(|c| c.tile(Input::Fp8));
+        assert_eq!(tile("sm_90a"), None);
+        assert!(tile("sm_120a").is_some());
     }
 
     #[test]
