@@ -396,7 +396,7 @@ const OPS: [Probe; 16] = [
     ),
     op(
         "Fp32ToBf16",
-        &[":bf r"],
+        &[":bf "],
         "global ushort *o, float a",
         "*o = intel_convert_bfloat16_as_ushort(a);",
     ),

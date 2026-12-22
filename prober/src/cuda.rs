@@ -540,6 +540,7 @@ mod tests {
                 evidence: String::new(),
             },
             tiles: Vec::new(),
+            instructions: Vec::new(),
         };
         let mut chips = [("sm_1", 48), ("sm_1a", 48), ("sm_2", 48), ("sm_2a", 99)]
             .map(|(arch, value)| chip(arch, value));
