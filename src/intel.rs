@@ -205,8 +205,8 @@ pub const INTEL: &[Intel] = &[
             IntelMode {
                 lanes: 16,
                 tiles: &[
-                    Tile { op: "intel_sub_group_f16_f16_matrix_mad_k16", input: Input::Fp16, shape: [8, 16, 16], fact: Fact::Unsupported },
-                    Tile { op: "intel_sub_group_bf16_bf16_matrix_mad_k16", input: Input::Bf16, shape: [8, 16, 16], fact: Fact::Unsupported },
+                    Tile { op: "intel_sub_group_f16_f16_matrix_mad_k16", input: Input::Fp16, shape: [8, 16, 16], fact: Fact::Emulated },
+                    Tile { op: "intel_sub_group_bf16_bf16_matrix_mad_k16", input: Input::Bf16, shape: [8, 16, 16], fact: Fact::Emulated },
                     Tile { op: "intel_sub_group_tf32_tf32_matrix_mad_k8", input: Input::Tf32, shape: [8, 16, 8], fact: Fact::Unsupported },
                 ],
             },
@@ -235,8 +235,8 @@ pub const INTEL: &[Intel] = &[
             IntelMode {
                 lanes: 16,
                 tiles: &[
-                    Tile { op: "intel_sub_group_f16_f16_matrix_mad_k16", input: Input::Fp16, shape: [8, 16, 16], fact: Fact::Unsupported },
-                    Tile { op: "intel_sub_group_bf16_bf16_matrix_mad_k16", input: Input::Bf16, shape: [8, 16, 16], fact: Fact::Unsupported },
+                    Tile { op: "intel_sub_group_f16_f16_matrix_mad_k16", input: Input::Fp16, shape: [8, 16, 16], fact: Fact::Emulated },
+                    Tile { op: "intel_sub_group_bf16_bf16_matrix_mad_k16", input: Input::Bf16, shape: [8, 16, 16], fact: Fact::Emulated },
                     Tile { op: "intel_sub_group_tf32_tf32_matrix_mad_k8", input: Input::Tf32, shape: [8, 16, 8], fact: Fact::Unsupported },
                 ],
             },
@@ -265,8 +265,8 @@ pub const INTEL: &[Intel] = &[
             IntelMode {
                 lanes: 16,
                 tiles: &[
-                    Tile { op: "intel_sub_group_f16_f16_matrix_mad_k16", input: Input::Fp16, shape: [8, 16, 16], fact: Fact::Unsupported },
-                    Tile { op: "intel_sub_group_bf16_bf16_matrix_mad_k16", input: Input::Bf16, shape: [8, 16, 16], fact: Fact::Unsupported },
+                    Tile { op: "intel_sub_group_f16_f16_matrix_mad_k16", input: Input::Fp16, shape: [8, 16, 16], fact: Fact::Emulated },
+                    Tile { op: "intel_sub_group_bf16_bf16_matrix_mad_k16", input: Input::Bf16, shape: [8, 16, 16], fact: Fact::Emulated },
                     Tile { op: "intel_sub_group_tf32_tf32_matrix_mad_k8", input: Input::Tf32, shape: [8, 16, 8], fact: Fact::Unsupported },
                 ],
             },
@@ -295,8 +295,8 @@ pub const INTEL: &[Intel] = &[
             IntelMode {
                 lanes: 16,
                 tiles: &[
-                    Tile { op: "intel_sub_group_f16_f16_matrix_mad_k16", input: Input::Fp16, shape: [8, 16, 16], fact: Fact::Unsupported },
-                    Tile { op: "intel_sub_group_bf16_bf16_matrix_mad_k16", input: Input::Bf16, shape: [8, 16, 16], fact: Fact::Unsupported },
+                    Tile { op: "intel_sub_group_f16_f16_matrix_mad_k16", input: Input::Fp16, shape: [8, 16, 16], fact: Fact::Emulated },
+                    Tile { op: "intel_sub_group_bf16_bf16_matrix_mad_k16", input: Input::Bf16, shape: [8, 16, 16], fact: Fact::Emulated },
                     Tile { op: "intel_sub_group_tf32_tf32_matrix_mad_k8", input: Input::Tf32, shape: [8, 16, 8], fact: Fact::Unsupported },
                 ],
             },
@@ -325,8 +325,8 @@ pub const INTEL: &[Intel] = &[
             IntelMode {
                 lanes: 16,
                 tiles: &[
-                    Tile { op: "intel_sub_group_f16_f16_matrix_mad_k16", input: Input::Fp16, shape: [8, 16, 16], fact: Fact::Unsupported },
-                    Tile { op: "intel_sub_group_bf16_bf16_matrix_mad_k16", input: Input::Bf16, shape: [8, 16, 16], fact: Fact::Unsupported },
+                    Tile { op: "intel_sub_group_f16_f16_matrix_mad_k16", input: Input::Fp16, shape: [8, 16, 16], fact: Fact::Emulated },
+                    Tile { op: "intel_sub_group_bf16_bf16_matrix_mad_k16", input: Input::Bf16, shape: [8, 16, 16], fact: Fact::Emulated },
                     Tile { op: "intel_sub_group_tf32_tf32_matrix_mad_k8", input: Input::Tf32, shape: [8, 16, 8], fact: Fact::Unsupported },
                 ],
             },
@@ -355,8 +355,8 @@ pub const INTEL: &[Intel] = &[
             IntelMode {
                 lanes: 16,
                 tiles: &[
-                    Tile { op: "intel_sub_group_f16_f16_matrix_mad_k16", input: Input::Fp16, shape: [8, 16, 16], fact: Fact::Unsupported },
-                    Tile { op: "intel_sub_group_bf16_bf16_matrix_mad_k16", input: Input::Bf16, shape: [8, 16, 16], fact: Fact::Unsupported },
+                    Tile { op: "intel_sub_group_f16_f16_matrix_mad_k16", input: Input::Fp16, shape: [8, 16, 16], fact: Fact::Emulated },
+                    Tile { op: "intel_sub_group_bf16_bf16_matrix_mad_k16", input: Input::Bf16, shape: [8, 16, 16], fact: Fact::Emulated },
                     Tile { op: "intel_sub_group_tf32_tf32_matrix_mad_k8", input: Input::Tf32, shape: [8, 16, 8], fact: Fact::Unsupported },
                 ],
             },
@@ -385,8 +385,8 @@ pub const INTEL: &[Intel] = &[
             IntelMode {
                 lanes: 16,
                 tiles: &[
-                    Tile { op: "intel_sub_group_f16_f16_matrix_mad_k16", input: Input::Fp16, shape: [8, 16, 16], fact: Fact::Unsupported },
-                    Tile { op: "intel_sub_group_bf16_bf16_matrix_mad_k16", input: Input::Bf16, shape: [8, 16, 16], fact: Fact::Unsupported },
+                    Tile { op: "intel_sub_group_f16_f16_matrix_mad_k16", input: Input::Fp16, shape: [8, 16, 16], fact: Fact::Emulated },
+                    Tile { op: "intel_sub_group_bf16_bf16_matrix_mad_k16", input: Input::Bf16, shape: [8, 16, 16], fact: Fact::Emulated },
                     Tile { op: "intel_sub_group_tf32_tf32_matrix_mad_k8", input: Input::Tf32, shape: [8, 16, 8], fact: Fact::Unsupported },
                 ],
             },
@@ -415,8 +415,8 @@ pub const INTEL: &[Intel] = &[
             IntelMode {
                 lanes: 16,
                 tiles: &[
-                    Tile { op: "intel_sub_group_f16_f16_matrix_mad_k16", input: Input::Fp16, shape: [8, 16, 16], fact: Fact::Unsupported },
-                    Tile { op: "intel_sub_group_bf16_bf16_matrix_mad_k16", input: Input::Bf16, shape: [8, 16, 16], fact: Fact::Unsupported },
+                    Tile { op: "intel_sub_group_f16_f16_matrix_mad_k16", input: Input::Fp16, shape: [8, 16, 16], fact: Fact::Emulated },
+                    Tile { op: "intel_sub_group_bf16_bf16_matrix_mad_k16", input: Input::Bf16, shape: [8, 16, 16], fact: Fact::Emulated },
                     Tile { op: "intel_sub_group_tf32_tf32_matrix_mad_k8", input: Input::Tf32, shape: [8, 16, 8], fact: Fact::Unsupported },
                 ],
             },
@@ -726,8 +726,8 @@ pub const INTEL: &[Intel] = &[
             IntelMode {
                 lanes: 16,
                 tiles: &[
-                    Tile { op: "intel_sub_group_f16_f16_matrix_mad_k16", input: Input::Fp16, shape: [8, 16, 16], fact: Fact::Unsupported },
-                    Tile { op: "intel_sub_group_bf16_bf16_matrix_mad_k16", input: Input::Bf16, shape: [8, 16, 16], fact: Fact::Unsupported },
+                    Tile { op: "intel_sub_group_f16_f16_matrix_mad_k16", input: Input::Fp16, shape: [8, 16, 16], fact: Fact::Emulated },
+                    Tile { op: "intel_sub_group_bf16_bf16_matrix_mad_k16", input: Input::Bf16, shape: [8, 16, 16], fact: Fact::Emulated },
                     Tile { op: "intel_sub_group_tf32_tf32_matrix_mad_k8", input: Input::Tf32, shape: [8, 16, 8], fact: Fact::Unsupported },
                 ],
             },
@@ -756,8 +756,8 @@ pub const INTEL: &[Intel] = &[
             IntelMode {
                 lanes: 16,
                 tiles: &[
-                    Tile { op: "intel_sub_group_f16_f16_matrix_mad_k16", input: Input::Fp16, shape: [8, 16, 16], fact: Fact::Unsupported },
-                    Tile { op: "intel_sub_group_bf16_bf16_matrix_mad_k16", input: Input::Bf16, shape: [8, 16, 16], fact: Fact::Unsupported },
+                    Tile { op: "intel_sub_group_f16_f16_matrix_mad_k16", input: Input::Fp16, shape: [8, 16, 16], fact: Fact::Emulated },
+                    Tile { op: "intel_sub_group_bf16_bf16_matrix_mad_k16", input: Input::Bf16, shape: [8, 16, 16], fact: Fact::Emulated },
                     Tile { op: "intel_sub_group_tf32_tf32_matrix_mad_k8", input: Input::Tf32, shape: [8, 16, 8], fact: Fact::Unsupported },
                 ],
             },

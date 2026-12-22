@@ -85,8 +85,8 @@
             32
           ],
           "fact": {
-            "unsupported": {
-              "evidence": "compiles without QMMA.16832.F32.E4M3.E4M3 "
+            "emulated": {
+              "evidence": "compiles without QMMA.16832.F32.E4M3.E4M3"
             }
           }
         },
@@ -190,8 +190,8 @@
             32
           ],
           "fact": {
-            "unsupported": {
-              "evidence": "compiles without QMMA.16832.F32.E4M3.E4M3 "
+            "emulated": {
+              "evidence": "compiles without QMMA.16832.F32.E4M3.E4M3"
             }
           }
         },
@@ -295,8 +295,8 @@
             32
           ],
           "fact": {
-            "unsupported": {
-              "evidence": "compiles without QMMA.16832.F32.E4M3.E4M3 "
+            "emulated": {
+              "evidence": "compiles without QMMA.16832.F32.E4M3.E4M3"
             }
           }
         },
@@ -400,8 +400,8 @@
             32
           ],
           "fact": {
-            "unsupported": {
-              "evidence": "compiles without QMMA.16832.F32.E4M3.E4M3 "
+            "emulated": {
+              "evidence": "compiles without QMMA.16832.F32.E4M3.E4M3"
             }
           }
         },
@@ -505,8 +505,8 @@
             32
           ],
           "fact": {
-            "unsupported": {
-              "evidence": "compiles without QMMA.16832.F32.E4M3.E4M3 "
+            "emulated": {
+              "evidence": "compiles without QMMA.16832.F32.E4M3.E4M3"
             }
           }
         },
@@ -610,8 +610,8 @@
             32
           ],
           "fact": {
-            "unsupported": {
-              "evidence": "compiles without QMMA.16832.F32.E4M3.E4M3 "
+            "emulated": {
+              "evidence": "compiles without QMMA.16832.F32.E4M3.E4M3"
             }
           }
         },
@@ -715,8 +715,8 @@
             32
           ],
           "fact": {
-            "unsupported": {
-              "evidence": "compiles without QMMA.16832.F32.E4M3.E4M3 "
+            "emulated": {
+              "evidence": "compiles without QMMA.16832.F32.E4M3.E4M3"
             }
           }
         },
@@ -820,8 +820,8 @@
             32
           ],
           "fact": {
-            "unsupported": {
-              "evidence": "compiles without QMMA.16832.F32.E4M3.E4M3 "
+            "emulated": {
+              "evidence": "compiles without QMMA.16832.F32.E4M3.E4M3"
             }
           }
         },
@@ -925,8 +925,8 @@
             32
           ],
           "fact": {
-            "unsupported": {
-              "evidence": "compiles without QMMA.16832.F32.E4M3.E4M3 "
+            "emulated": {
+              "evidence": "compiles without QMMA.16832.F32.E4M3.E4M3"
             }
           }
         },
@@ -1030,8 +1030,8 @@
             32
           ],
           "fact": {
-            "unsupported": {
-              "evidence": "compiles without QMMA.16832.F32.E4M3.E4M3 "
+            "emulated": {
+              "evidence": "compiles without QMMA.16832.F32.E4M3.E4M3"
             }
           }
         },
@@ -1135,8 +1135,8 @@
             32
           ],
           "fact": {
-            "unsupported": {
-              "evidence": "compiles without QMMA.16832.F32.E4M3.E4M3 "
+            "emulated": {
+              "evidence": "compiles without QMMA.16832.F32.E4M3.E4M3"
             }
           }
         },
@@ -1240,8 +1240,8 @@
             32
           ],
           "fact": {
-            "unsupported": {
-              "evidence": "compiles without QMMA.16832.F32.E4M3.E4M3 "
+            "emulated": {
+              "evidence": "compiles without QMMA.16832.F32.E4M3.E4M3"
             }
           }
         },
@@ -2613,8 +2613,8 @@
             32
           ],
           "fact": {
-            "unsupported": {
-              "evidence": "compiles without QMMA.16832.F32.E4M3.E4M3 "
+            "emulated": {
+              "evidence": "compiles without QMMA.16832.F32.E4M3.E4M3"
             }
           }
         },
@@ -2718,8 +2718,8 @@
             32
           ],
           "fact": {
-            "unsupported": {
-              "evidence": "compiles without QMMA.16832.F32.E4M3.E4M3 "
+            "emulated": {
+              "evidence": "compiles without QMMA.16832.F32.E4M3.E4M3"
             }
           }
         },

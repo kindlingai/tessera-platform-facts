@@ -862,7 +862,7 @@
                 16
               ],
               "fact": {
-                "unsupported": {
+                "emulated": {
                   "evidence": "compiles without dpas"
                 }
               }
@@ -876,7 +876,7 @@
                 16
               ],
               "fact": {
-                "unsupported": {
+                "emulated": {
                   "evidence": "compiles without dpas"
                 }
               }
@@ -995,7 +995,7 @@
                 16
               ],
               "fact": {
-                "unsupported": {
+                "emulated": {
                   "evidence": "compiles without dpas"
                 }
               }
@@ -1009,7 +1009,7 @@
                 16
               ],
               "fact": {
-                "unsupported": {
+                "emulated": {
                   "evidence": "compiles without dpas"
                 }
               }
@@ -1128,7 +1128,7 @@
                 16
               ],
               "fact": {
-                "unsupported": {
+                "emulated": {
                   "evidence": "compiles without dpas"
                 }
               }
@@ -1142,7 +1142,7 @@
                 16
               ],
               "fact": {
-                "unsupported": {
+                "emulated": {
                   "evidence": "compiles without dpas"
                 }
               }
@@ -1266,7 +1266,7 @@
                 16
               ],
               "fact": {
-                "unsupported": {
+                "emulated": {
                   "evidence": "compiles without dpas"
                 }
               }
@@ -1280,7 +1280,7 @@
                 16
               ],
               "fact": {
-                "unsupported": {
+                "emulated": {
                   "evidence": "compiles without dpas"
                 }
               }
@@ -1397,7 +1397,7 @@
                 16
               ],
               "fact": {
-                "unsupported": {
+                "emulated": {
                   "evidence": "compiles without dpas"
                 }
               }
@@ -1411,7 +1411,7 @@
                 16
               ],
               "fact": {
-                "unsupported": {
+                "emulated": {
                   "evidence": "compiles without dpas"
                 }
               }
@@ -1528,7 +1528,7 @@
                 16
               ],
               "fact": {
-                "unsupported": {
+                "emulated": {
                   "evidence": "compiles without dpas"
                 }
               }
@@ -1542,7 +1542,7 @@
                 16
               ],
               "fact": {
-                "unsupported": {
+                "emulated": {
                   "evidence": "compiles without dpas"
                 }
               }
@@ -1663,7 +1663,7 @@
                 16
               ],
               "fact": {
-                "unsupported": {
+                "emulated": {
                   "evidence": "compiles without dpas"
                 }
               }
@@ -1677,7 +1677,7 @@
                 16
               ],
               "fact": {
-                "unsupported": {
+                "emulated": {
                   "evidence": "compiles without dpas"
                 }
               }
@@ -1791,7 +1791,7 @@
                 16
               ],
               "fact": {
-                "unsupported": {
+                "emulated": {
                   "evidence": "compiles without dpas"
                 }
               }
@@ -1805,7 +1805,7 @@
                 16
               ],
               "fact": {
-                "unsupported": {
+                "emulated": {
                   "evidence": "compiles without dpas"
                 }
               }
@@ -3026,7 +3026,7 @@
                 16
               ],
               "fact": {
-                "unsupported": {
+                "emulated": {
                   "evidence": "compiles without dpas"
                 }
               }
@@ -3040,7 +3040,7 @@
                 16
               ],
               "fact": {
-                "unsupported": {
+                "emulated": {
                   "evidence": "compiles without dpas"
                 }
               }
@@ -3147,7 +3147,7 @@
                 16
               ],
               "fact": {
-                "unsupported": {
+                "emulated": {
                   "evidence": "compiles without dpas"
                 }
               }
@@ -3161,7 +3161,7 @@
                 16
               ],
               "fact": {
-                "unsupported": {
+                "emulated": {
                   "evidence": "compiles without dpas"
                 }
               }
