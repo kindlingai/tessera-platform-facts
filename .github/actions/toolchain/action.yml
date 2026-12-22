@@ -2,7 +2,7 @@ name: toolchain
 description: Installs the compilers for one platform and names them for the prober
 inputs:
   platform:
-    description: rocm, cuda or intel
+    description: rocm, cuda, intel or axera
     required: true
 runs:
   using: composite
@@ -63,3 +63,23 @@ runs:
         sudo apt-get install -y -q ./*.deb
         sudo ldconfig
         echo "OCLOC=$(command -v ocloc)" >> "$GITHUB_ENV"
+    - if: inputs.platform == 'axera'
+      uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+      with:
+        python-version: '3.13'
+    - if: inputs.platform == 'axera'
+      shell: bash
+      env:
+        AXNN: '9.0'
+        REVISION: 06c5197bc3ebe837c98a2768fa5f57bf75e9a116
+        SHA256: 7f0dfe4a7ff837560cf0f2fb3d648a0a520e1df0d8a25d546587f60236168cf0
+      run: |
+        set -euo pipefail
+        wheel="axnn-$AXNN-cp313-cp313-linux_x86_64.whl"
+        mkdir "$RUNNER_TEMP/axera"
+        cd "$RUNNER_TEMP/axera"
+        curl -fsSLO "https://huggingface.co/AXERA-TECH/Pulsar2/resolve/$REVISION/$AXNN/$wheel"
+        echo "$SHA256  $wheel" | sha256sum --check --strict
+        python3 -m venv env
+        env/bin/pip install -q --extra-index-url https://download.pytorch.org/whl/cpu "./$wheel[cpu]"
+        echo "AXNN_PYTHON=$PWD/env/bin/python3" >> "$GITHUB_ENV"

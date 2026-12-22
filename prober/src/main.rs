@@ -1,9 +1,10 @@
 //! Derives platform facts from compilers.
 //!
 //! `prober write rocm` updates the ROCm facts. `prober check rocm` compares
-//! them with a new probe. The other platforms are `cuda` and `intel`.
-//! `CLANG`, `CUDA_BINS` and `OCLOC` name the tools.
+//! them with a new probe. The other platforms are `axera`, `cuda` and `intel`.
+//! `AXNN_PYTHON`, `CLANG`, `CUDA_BINS` and `OCLOC` name the tools.
 
+mod axera;
 mod cuda;
 mod facts;
 mod intel;
@@ -18,7 +19,7 @@ use std::fmt::Debug;
 use std::path::{Path, PathBuf};
 use std::process::ExitCode;
 
-const USAGE: &str = "usage: prober write|check rocm|cuda|intel";
+const USAGE: &str = "usage: prober write|check rocm|cuda|intel|axera";
 
 #[derive(Clone, Copy)]
 enum Command {
@@ -114,6 +115,7 @@ fn main() -> ExitCode {
         }
     };
     match platform {
+        "axera" => go(command, platform, axera::probe),
         "rocm" => go(command, platform, rocm::probe),
         "cuda" => go(command, platform, cuda::probe),
         "intel" => go(command, platform, intel::probe),

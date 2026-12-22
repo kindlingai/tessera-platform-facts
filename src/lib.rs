@@ -1,7 +1,9 @@
-//! GPU architecture facts derived from the platform compilers.
+//! GPU and NPU architecture facts derived from the platform compilers.
 
 #![no_std]
 
+#[rustfmt::skip]
+mod axera;
 #[rustfmt::skip]
 mod cuda;
 #[rustfmt::skip]
@@ -9,10 +11,13 @@ mod intel;
 #[rustfmt::skip]
 mod rocm;
 
+pub use axera::{AXERA, AXERA_TOOLCHAIN};
 pub use cuda::{CUDA, CUDA_TOOLCHAIN};
 pub use intel::{INTEL, INTEL_TOOLCHAIN};
 pub use rocm::{ROCM, ROCM_TOOLCHAIN};
 
+/// The Axera facts with the simulator output that supports each one.
+pub const AXERA_JSON: &str = include_str!("../facts/axera.json");
 /// The CUDA facts with the compiler output that supports each one.
 pub const CUDA_JSON: &str = include_str!("../facts/cuda.json");
 /// The Intel facts with the compiler output that supports each one.
@@ -195,9 +200,81 @@ pub fn intel(device_id: u32) -> impl Iterator<Item = &'static Intel> {
         .filter(move |c| c.device_ids.contains(&device_id))
 }
 
+/// The type of a matmul operand on an Axera chip.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Number {
+    Fp32,
+    Bf16,
+    Fp16,
+    Fp8E4m3,
+    Fp8E5m2,
+    /// Fp8 with one scale for each 32 weights.
+    Mxfp8E4m3,
+    /// Fp4 with one scale for each 32 weights.
+    Mxfp4,
+    Int16,
+    Int8,
+    Uint8,
+    Int4,
+}
+
+/// One pair of matmul types. Sums are f32.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct Product {
+    pub input: Number,
+    pub weight: Number,
+    pub fact: Fact<()>,
+}
+
+/// The hardware units of one core that the simulator uses.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct Units {
+    /// Matrix multiply units.
+    pub conv: usize,
+    /// Elementwise and lookup units.
+    pub teng: usize,
+    /// Units that move data between DDR and on-chip memory.
+    pub sdma: usize,
+    /// Units that the fp8 matmul uses with the matrix units.
+    pub dau: usize,
+}
+
+/// One Axera chip.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct Axera {
+    pub name: &'static str,
+    /// The largest on-chip buffer one kernel holds, in bytes. The toolchain
+    /// keeps part of the memory, so the chip has more.
+    pub buffer_bytes: Fact<usize>,
+    pub units: Fact<Units>,
+    pub products: &'static [Product],
+}
+
+impl Axera {
+    /// Whether the matrix units multiply this pair of types.
+    pub fn multiplies(&self, input: Number, weight: Number) -> bool {
+        let same = |p: &&Product| p.input == input && p.weight == weight;
+        let product = self.products.iter().find(same);
+        product.is_some_and(|p| p.fact == Fact::Known(()))
+    }
+}
+
+/// The facts for one chip, such as `AX8860`.
+pub fn axera(name: &str) -> Option<&'static Axera> {
+    AXERA.iter().find(|c| c.name == name)
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn block_scaled_weights_need_a_float_input() {
+        let chip = axera("AX8860").expect("AX8860 is in the table");
+        assert!(chip.multiplies(Number::Bf16, Number::Mxfp4));
+        assert!(!chip.multiplies(Number::Int8, Number::Mxfp4));
+        assert!(chip.multiplies(Number::Int8, Number::Int4));
+    }
 
     #[test]
     fn a_tile_is_found_by_wave_size_and_input() {

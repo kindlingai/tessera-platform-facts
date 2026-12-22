@@ -1,7 +1,7 @@
 //! Writes the facts as Rust tables.
 
 use crate::facts::{Fact, Facts, Tile};
-use crate::{cuda, intel, rocm};
+use crate::{axera, cuda, intel, rocm};
 
 /// A chip that has a row in a Rust table.
 pub trait Row {
@@ -168,6 +168,57 @@ impl Row for intel::Chip {
             number(&self.group_bytes),
             fact(&self.registers, grf),
             fact(&self.large_registers, grf)
+        )
+    }
+}
+
+/// The Rust variant for an AXDSL type name.
+fn number_type(name: &str) -> &'static str {
+    match name {
+        "fp32" => "Fp32",
+        "bf16" => "Bf16",
+        "fp16" => "Fp16",
+        "fp8_e4m3" => "Fp8E4m3",
+        "fp8_e5m2" => "Fp8E5m2",
+        "mxfp8_e4m3" => "Mxfp8E4m3",
+        "mxfp4" => "Mxfp4",
+        "int16" => "Int16",
+        "int8" => "Int8",
+        "uint8" => "Uint8",
+        "int4" => "Int4",
+        _ => panic!("no variant for {name}"),
+    }
+}
+
+impl Row for axera::Chip {
+    const TYPE: &str = "Axera";
+    const USES: &str = "Axera, Fact, Number, Product, Units";
+    const TABLE: &str = "AXERA";
+
+    fn key(&self) -> &str {
+        &self.name
+    }
+
+    fn row(&self) -> String {
+        let mut products = String::new();
+        for p in &self.products {
+            products.push_str(&format!(
+                "            Product {{ input: Number::{}, weight: Number::{}, fact: {} }},\n",
+                number_type(&p.input),
+                number_type(&p.weight),
+                fact(&p.fact, |()| "()".into())
+            ));
+        }
+        format!(
+            "    Axera {{
+        name: {:?},
+        buffer_bytes: {},
+        units: {},
+        products: &[\n{products}        ],
+    }},\n",
+            self.name,
+            number(&self.buffer_bytes),
+            fact(&self.units, |u| format!("{u:?}"))
         )
     }
 }
