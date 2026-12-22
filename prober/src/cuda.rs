@@ -21,6 +21,8 @@ pub struct Chip {
 /// One `mma` form. The counts are registers per operand.
 struct Mma {
     op: &'static str,
+    /// The machine instruction that runs the form.
+    instruction: &'static str,
     input: &'static str,
     shape: [usize; 3],
     a: usize,
@@ -33,10 +35,12 @@ const fn mma(
     input: &'static str,
     shape: [usize; 3],
     (a, b): (usize, usize),
+    instruction: &'static str,
     op: &'static str,
 ) -> Mma {
     Mma {
         op,
+        instruction,
         input,
         shape,
         a,
@@ -51,6 +55,7 @@ const MXFP8: Mma = Mma {
         "Mxfp8",
         [16, 8, 32],
         (4, 2),
+        "QMMA.SF.16832.F32.E4M3.E4M3.E8 ",
         "mma.sync.aligned.kind::mxf8f6f4.block_scale.scale_vec::1X.m16n8k32.row.col.f32.e4m3.e4m3.f32.ue8m0",
     )
 };
@@ -60,30 +65,35 @@ const MMA: [Mma; 6] = [
         "Fp16",
         [16, 8, 8],
         (2, 1),
+        "HMMA.1688.F32 ",
         "mma.sync.aligned.m16n8k8.row.col.f32.f16.f16.f32",
     ),
     mma(
         "Tf32",
         [16, 8, 8],
         (4, 2),
+        "HMMA.1688.F32.TF32 ",
         "mma.sync.aligned.m16n8k8.row.col.f32.tf32.tf32.f32",
     ),
     mma(
         "Fp16",
         [16, 8, 16],
         (4, 2),
+        "HMMA.16816.F32 ",
         "mma.sync.aligned.m16n8k16.row.col.f32.f16.f16.f32",
     ),
     mma(
         "Bf16",
         [16, 8, 16],
         (4, 2),
+        "HMMA.16816.F32.BF16 ",
         "mma.sync.aligned.m16n8k16.row.col.f32.bf16.bf16.f32",
     ),
     mma(
         "Fp8",
         [16, 8, 32],
         (4, 2),
+        "QMMA.16832.F32.E4M3.E4M3 ",
         "mma.sync.aligned.m16n8k32.row.col.f32.e4m3.e4m3.f32",
     ),
     MXFP8,
@@ -92,16 +102,32 @@ const MMA: [Mma; 6] = [
 struct Ptxas {
     path: String,
     nvdisasm: String,
+    /// The compiler release, as `13.5`.
+    release: String,
+    /// The PTX version of the release, as `9.5`.
+    ptx: String,
+}
+
+/// CUDA 13.5 has PTX 9.5. The major versions differ by four.
+fn ptx_version(release: &str) -> String {
+    let (major, minor) = release.split_once('.').expect("the release has two parts");
+    let major: usize = major.parse().expect("the major version is a number");
+    format!("{}.{minor}", major - 4)
 }
 
 impl Ptxas {
-    /// The compiler release, as `13.5`.
-    fn version(&self) -> String {
-        let text = tool::run(&self.path, &["--version"], "").expect("ptxas --version failed");
+    fn new(path: String, nvdisasm: String) -> Self {
+        let text = tool::run(&path, &["--version"], "").expect("ptxas --version failed");
         let release = text
             .split_once("release ")
             .and_then(|(_, r)| r.split_once(','));
-        release.expect("ptxas gives no release").0.to_string()
+        let release = release.expect("ptxas gives no release").0.to_string();
+        Self {
+            ptx: ptx_version(&release),
+            path,
+            nvdisasm,
+            release,
+        }
     }
 
     /// Every chip in the help text, as `'sm_120a'`.
@@ -123,7 +149,8 @@ impl Ptxas {
     fn compile(&self, arch: &str, body: &str) -> Result<(String, Folder), String> {
         let folder = Folder::new();
         let source = format!(
-            ".version 9.0\n.target {arch}\n.address_size 64\n.visible .entry k(.param .u64 o) {{\n{body}\nret;\n}}\n"
+            ".version {}\n.target {arch}\n.address_size 64\n.visible .entry k(.param .u64 o) {{\n{body}\nret;\n}}\n",
+            self.ptx
         );
         let source = folder.write("k.ptx", &source);
         let chip = format!("-arch={arch}");
@@ -139,10 +166,7 @@ impl Ptxas {
 }
 
 pub fn probe() -> Facts<Chip> {
-    let ptxas = Ptxas {
-        path: tool::path("PTXAS"),
-        nvdisasm: tool::path("NVDISASM"),
-    };
+    let ptxas = Ptxas::new(tool::path("PTXAS"), tool::path("NVDISASM"));
     let chips = parallel(&ptxas.chips(), |arch| Chip {
         group_bytes: group_bytes(&ptxas, arch),
         registers: registers(&ptxas, arch),
@@ -151,7 +175,7 @@ pub fn probe() -> Facts<Chip> {
     });
     check_forms(chips.iter().flat_map(|c: &Chip| &c.tiles));
     Facts {
-        toolchain: format!("CUDA {}", ptxas.version()),
+        toolchain: format!("CUDA {}", ptxas.release),
         chips,
     }
 }
@@ -226,6 +250,6 @@ st.global.f32 [%d1], %c1;",
         op: mma.op.into(),
         input: mma.input.into(),
         shape: mma.shape,
-        fact: facts::tile(ptxas.assembly(arch, &body), "MMA", &REFUSALS),
+        fact: facts::tile(ptxas.assembly(arch, &body), mma.instruction, &REFUSALS),
     }
 }
