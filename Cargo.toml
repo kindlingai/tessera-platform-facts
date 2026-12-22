@@ -1,0 +1,15 @@
+[workspace]
+members = ["prober"]
+resolver = "3"
+
+[package]
+name = "tessera-platform-facts"
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+description = "GPU architecture facts derived from the platform compilers"
+repository = "https://github.com/kindlingai/tessera-platform-facts"
+keywords = ["gpu", "rocm", "tessera"]
+include = ["/Cargo.toml", "/LICENSE", "/facts/*.json", "/src/**/*.rs"]
+
+[dependencies]

@@ -1,0 +1,21 @@
+name: llvm
+description: Installs clang and names it in CLANG
+inputs:
+  major:
+    description: LLVM major version
+    default: '22'
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      env:
+        MAJOR: ${{ inputs.major }}
+      run: |
+        set -euo pipefail
+        . /etc/os-release
+        sudo curl -fsSL https://apt.llvm.org/llvm-snapshot.gpg.key -o /etc/apt/keyrings/llvm.asc
+        echo "deb [signed-by=/etc/apt/keyrings/llvm.asc] https://apt.llvm.org/$VERSION_CODENAME/ llvm-toolchain-$VERSION_CODENAME-$MAJOR main" \
+          | sudo tee /etc/apt/sources.list.d/llvm.list
+        sudo apt-get update -q
+        sudo apt-get install -y -q --no-install-recommends "clang-$MAJOR"
+        echo "CLANG=/usr/bin/clang-$MAJOR" >> "$GITHUB_ENV"
