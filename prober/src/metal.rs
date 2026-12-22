@@ -8,7 +8,8 @@ use crate::tool::{self, Folder, parallel};
 use serde::{Deserialize, Serialize};
 
 /// The errors for a name that is not a target.
-const NOT_TARGETS: [&str; 2] = [
+const NOT_TARGETS: [&str; 3] = [
+    "invalid architecture",
     "No available translator for",
     "Architectures not supported for deployment target",
 ];
