@@ -1,6 +1,7 @@
 //! Facts with the evidence for each one.
 
 use serde::{Deserialize, Serialize};
+use std::fmt::Debug;
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]
@@ -21,13 +22,35 @@ pub enum Fact<T> {
     },
 }
 
+impl<T> Fact<T> {
+    /// Gives a known fact a value that comes from its evidence.
+    pub fn and_then<U>(self, value: impl FnOnce(&str) -> U) -> Fact<U> {
+        match self {
+            Self::Known { evidence, .. } => Fact::Known {
+                value: value(&evidence),
+                evidence,
+            },
+            Self::Emulated { evidence } => Fact::Emulated { evidence },
+            Self::Unsupported { evidence } => Fact::Unsupported { evidence },
+            Self::Undetermined { evidence } => Fact::Undetermined { evidence },
+        }
+    }
+}
+
 /// One matrix multiply instruction form.
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
-pub struct Tile {
+pub struct Tile<T = ()> {
     pub op: String,
     pub input: String,
     pub shape: [usize; 3],
-    pub fact: Fact<()>,
+    pub fact: Fact<T>,
+}
+
+/// One operation, named as in the crate's `Op`.
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+pub struct Instruction<T = ()> {
+    pub op: String,
+    pub fact: Fact<T>,
 }
 
 /// The facts from one toolchain.
@@ -64,17 +87,21 @@ pub fn group_bytes(
     }
 }
 
-/// A tile is known only when the machine code has the matrix instruction.
+/// An operation is known only when the machine code has one of `names`.
 /// Only an error in `refusals` means "unsupported".
-pub fn tile(compiled: Result<String, String>, instruction: &str, refusals: &[&str]) -> Fact<()> {
+pub fn instruction(
+    compiled: Result<String, String>,
+    names: &[&str],
+    refusals: &[&str],
+) -> Fact<()> {
     match compiled {
-        Ok(asm) => match asm.lines().find(|l| l.contains(instruction)) {
+        Ok(asm) => match asm.lines().find(|l| names.iter().any(|n| l.contains(n))) {
             Some(line) => Fact::Known {
                 value: (),
                 evidence: line.split_whitespace().collect::<Vec<_>>().join(" "),
             },
             None => Fact::Emulated {
-                evidence: format!("compiles without {}", instruction.trim()),
+                evidence: format!("compiles without {}", names.join(" or ").trim()),
             },
         },
         Err(evidence) => match refusals.iter().any(|r| evidence.contains(r)) {
@@ -85,15 +112,28 @@ pub fn tile(compiled: Result<String, String>, instruction: &str, refusals: &[&st
 }
 
 /// A form that no chip accepts points to an error in its probe.
-pub fn check_forms<'a>(tiles: impl Iterator<Item = &'a Tile> + Clone) {
+pub fn check_forms<'a, T: 'a + Debug>(tiles: impl Iterator<Item = &'a Tile<T>> + Clone) {
     for tile in tiles.clone() {
-        let same = |t: &&Tile| t.op == tile.op && t.input == tile.input && t.shape == tile.shape;
+        let same = |t: &&Tile<T>| t.op == tile.op && t.input == tile.input && t.shape == tile.shape;
         let accepted = tiles
             .clone()
             .filter(same)
             .any(|t| matches!(t.fact, Fact::Known { .. }));
         assert!(accepted, "no chip accepts {}: {:?}", tile.op, tile.fact);
     }
+}
+
+/// An operation that no chip has points to an error in its probe.
+pub fn check_ops<'a, T: 'a>(ops: impl Iterator<Item = &'a Instruction<T>> + Clone) {
+    let mut missing = Vec::new();
+    for op in ops.clone() {
+        let same = |i: &&Instruction<T>| i.op == op.op;
+        let mut facts = ops.clone().filter(same).map(|i| &i.fact);
+        if !facts.any(|f| matches!(f, Fact::Known { .. })) && !missing.contains(&&op.op) {
+            missing.push(&op.op);
+        }
+    }
+    assert!(missing.is_empty(), "no chip has {missing:?}");
 }
 
 #[cfg(test)]
@@ -103,7 +143,7 @@ mod tests {
     #[test]
     fn a_probe_error_is_not_a_refusal() {
         let refusals = ["not supported"];
-        let error = |text: &str| tile(Err(text.into()), "mma", &refusals);
+        let error = |text: &str| instruction(Err(text.into()), &["mma"], &refusals);
         assert!(matches!(error("wrong type"), Fact::Undetermined { .. }));
         assert!(matches!(
             error("mma not supported"),
@@ -113,7 +153,7 @@ mod tests {
 
     #[test]
     fn other_instructions_mean_emulation() {
-        let compiled = |asm: &str| tile(Ok(asm.into()), "mma", &[]);
+        let compiled = |asm: &str| instruction(Ok(asm.into()), &["mma"], &[]);
         assert!(matches!(compiled("add\nmul"), Fact::Emulated { .. }));
         assert!(matches!(compiled("add\n mma r1"), Fact::Known { .. }));
     }

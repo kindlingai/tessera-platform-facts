@@ -24,11 +24,16 @@ jobs:
       - run: cargo package --locked -p tessera-platform-facts
 
   facts:
+    name: facts (${{ matrix.platform }})
     strategy:
       fail-fast: false
       matrix:
         platform: [rocm, cuda, intel, axera]
-    runs-on: ubuntu-24.04
+        os: [ubuntu-24.04]
+        include:
+          - platform: metal
+            os: macos-15
+    runs-on: ${{ matrix.os }}
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1

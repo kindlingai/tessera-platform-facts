@@ -1,7 +1,7 @@
 //! Writes the facts as Rust tables.
 
-use crate::facts::{Fact, Facts, Tile};
-use crate::{axera, cuda, intel, rocm};
+use crate::facts::{Fact, Facts, Instruction, Tile};
+use crate::{axera, cuda, intel, metal, rocm};
 
 /// A chip that has a row in a Rust table.
 pub trait Row {
@@ -48,10 +48,26 @@ fn number(value: &Fact<usize>) -> String {
     fact(value, usize::to_string)
 }
 
-fn tiles(tiles: &[Tile], indent: &str) -> String {
+fn unit(_: &()) -> String {
+    "()".into()
+}
+
+fn instructions<T>(list: &[Instruction<T>], value: fn(&T) -> String) -> String {
+    let mut out = String::from("&[\n");
+    for i in list {
+        out.push_str(&format!(
+            "            Instruction {{ op: Op::{}, fact: {} }},\n",
+            i.op,
+            fact(&i.fact, value)
+        ));
+    }
+    out + "        ]"
+}
+
+fn tiles<T>(tiles: &[Tile<T>], indent: &str, value: fn(&T) -> String) -> String {
     let mut out = String::from("&[\n");
     for t in tiles {
-        let runs = fact(&t.fact, |()| "()".into());
+        let runs = fact(&t.fact, value);
         out.push_str(&format!(
             "{indent}    Tile {{ op: {:?}, input: Input::{}, shape: {:?}, fact: {runs} }},\n",
             t.op, t.input, t.shape
@@ -60,9 +76,13 @@ fn tiles(tiles: &[Tile], indent: &str) -> String {
     out + indent + "]"
 }
 
+fn cost(value: &rocm::Cost) -> String {
+    format!("{value:?}")
+}
+
 impl Row for rocm::Chip {
     const TYPE: &str = "Rocm";
-    const USES: &str = "Fact, Input, Registers, Rocm, RocmMode, Tile";
+    const USES: &str = "Cost, Fact, Input, Instruction, Op, Registers, Rocm, RocmMode, Tile";
     const TABLE: &str = "ROCM";
 
     fn key(&self) -> &str {
@@ -80,7 +100,7 @@ impl Row for rocm::Chip {
             }},\n",
                 mode.lanes,
                 fact(&mode.registers, |r| format!("{r:?}")),
-                tiles(&mode.tiles, "                ")
+                tiles(&mode.tiles, "                ", cost)
             ));
         }
         format!(
@@ -89,17 +109,19 @@ impl Row for rocm::Chip {
         default_lanes: {},
         group_bytes: {},
         modes: &[\n{modes}        ],
+        instructions: {},
     }},\n",
             self.arch,
             number(&self.default_lanes),
-            number(&self.group_bytes)
+            number(&self.group_bytes),
+            instructions(&self.instructions, cost)
         )
     }
 }
 
 impl Row for cuda::Chip {
     const TYPE: &str = "Cuda";
-    const USES: &str = "Cuda, Fact, Input, Tile";
+    const USES: &str = "Cuda, Fact, Input, Instruction, Op, Tile";
     const TABLE: &str = "CUDA";
 
     fn key(&self) -> &str {
@@ -114,19 +136,21 @@ impl Row for cuda::Chip {
         group_bytes: {},
         registers: {},
         tiles: {},
+        instructions: {},
     }},\n",
             self.arch,
             self.release,
             number(&self.group_bytes),
             number(&self.registers),
-            tiles(&self.tiles, "        ")
+            tiles(&self.tiles, "        ", unit),
+            instructions(&self.instructions, unit)
         )
     }
 }
 
 impl Row for intel::Chip {
     const TYPE: &str = "Intel";
-    const USES: &str = "Fact, Grf, Input, Intel, IntelMode, Tile";
+    const USES: &str = "Fact, Grf, Input, Instruction, Intel, IntelMode, Op, Tile";
     const TABLE: &str = "INTEL";
 
     fn key(&self) -> &str {
@@ -136,7 +160,7 @@ impl Row for intel::Chip {
     fn row(&self) -> String {
         let mut modes = String::new();
         for mode in &self.modes {
-            let tiles = tiles(&mode.tiles, "                ");
+            let tiles = tiles(&mode.tiles, "                ", unit);
             modes.push_str(&format!(
                 "            IntelMode {{
                 lanes: {},
@@ -161,13 +185,38 @@ impl Row for intel::Chip {
         registers: {},
         large_registers: {},
         modes: &[\n{modes}        ],
+        instructions: {},
     }},\n",
             self.ip,
             self.names,
             ids.join(", "),
             number(&self.group_bytes),
             fact(&self.registers, grf),
-            fact(&self.large_registers, grf)
+            fact(&self.large_registers, grf),
+            instructions(&self.instructions, unit)
+        )
+    }
+}
+
+impl Row for metal::Chip {
+    const TYPE: &str = "Metal";
+    const USES: &str = "Fact, Instruction, Metal, Op";
+    const TABLE: &str = "METAL";
+
+    fn key(&self) -> &str {
+        &self.arch
+    }
+
+    fn row(&self) -> String {
+        format!(
+            "    Metal {{
+        arch: {:?},
+        group_bytes: {},
+        kernels: {},
+    }},\n",
+            self.arch,
+            number(&self.group_bytes),
+            instructions(&self.kernels, usize::to_string)
         )
     }
 }

@@ -1,6 +1,6 @@
 //! Probes for Intel chips, through ocloc.
 
-use crate::facts::{self, Fact, Facts, Tile, check_forms};
+use crate::facts::{self, Fact, Facts, Instruction, Tile, check_forms, check_ops};
 use crate::tool::{self, Folder, parallel};
 use serde::{Deserialize, Serialize};
 use std::path::Path;
@@ -33,6 +33,7 @@ pub struct Chip {
     pub registers: Fact<Registers>,
     pub large_registers: Fact<Registers>,
     pub modes: Vec<Mode>,
+    pub instructions: Vec<Instruction>,
 }
 
 /// One matrix builtin. Eight rows, one column per lane.
@@ -149,8 +150,8 @@ impl Ocloc {
         }
     }
 
-    fn assembly(&self, ip: &str, source: &str) -> Result<String, String> {
-        let (binary, folder) = self.compile(ip, "", source)?;
+    fn assembly(&self, ip: &str, options: &str, source: &str) -> Result<String, String> {
+        let (binary, folder) = self.compile(ip, options, source)?;
         let (file, dump) = (folder.file("k.bin"), folder.file("dump"));
         std::fs::write(&file, binary).unwrap_or_else(|e| panic!("{file}: {e}"));
         tool::run(
@@ -248,6 +249,7 @@ pub fn probe() -> Facts<Chip> {
     let chips = parallel(&devices, |device| chip(&ocloc, device));
     let modes = chips.iter().flat_map(|c: &Chip| &c.modes);
     check_forms(modes.flat_map(|m| &m.tiles));
+    check_ops(chips.iter().flat_map(|c: &Chip| &c.instructions));
     Facts {
         toolchain: format!("ocloc {}", ocloc.query(&["OCL_DRIVER_VERSION"])),
         chips,
@@ -280,6 +282,7 @@ kernel void k(global int *o) {{ o[get_global_id(0)] = get_sub_group_size(); }}"
         registers: registers(ocloc, &ip, ""),
         large_registers: registers(ocloc, &ip, "-cl-intel-256-GRF-per-thread"),
         modes,
+        instructions: OPS.iter().map(|p| instruction(ocloc, &ip, p)).collect(),
         ip,
     }
 }
@@ -339,7 +342,154 @@ kernel void k(global float8 *o, global {a} *a, global {b} *b) {{
         op: mad.builtin.into(),
         input: mad.input.into(),
         shape: [8, mad.lanes, mad.depth],
-        fact: facts::tile(ocloc.assembly(ip, &source), "dpas", &REFUSALS),
+        fact: facts::instruction(ocloc.assembly(ip, "", &source), &["dpas"], &REFUSALS),
+    }
+}
+
+/// An operation, the machine instructions that do it and the kernel that asks.
+struct Probe {
+    op: &'static str,
+    /// A memory instruction is named by the comment of the disassembler.
+    names: &'static [&'static str],
+    parameters: &'static str,
+    body: &'static str,
+}
+
+const fn op(
+    op: &'static str,
+    names: &'static [&'static str],
+    parameters: &'static str,
+    body: &'static str,
+) -> Probe {
+    Probe {
+        op,
+        names,
+        parameters,
+        body,
+    }
+}
+
+const EXTENSIONS: &str = "#pragma OPENCL EXTENSION cl_khr_fp16 : enable
+#pragma OPENCL EXTENSION cl_khr_fp64 : enable
+#pragma OPENCL EXTENSION cl_khr_int64_base_atomics : enable
+#pragma OPENCL EXTENSION cl_khr_int64_extended_atomics : enable
+";
+
+const OPS: [Probe; 16] = [
+    op(
+        "DotInt8",
+        &["dp4a"],
+        "global int *o, uint a, uint b",
+        "*o = dot_4x8packed_ss_int(a, b);",
+    ),
+    op(
+        "DotUint8",
+        &["dp4a"],
+        "global uint *o, uint a, uint b",
+        "*o = dot_4x8packed_uu_uint(a, b);",
+    ),
+    op(
+        "DotInt8Uint8",
+        &["dp4a"],
+        "global int *o, uint a, uint b",
+        "*o = dot_4x8packed_su_int(a, b);",
+    ),
+    op(
+        "Fp32ToBf16",
+        &[":bf "],
+        "global ushort *o, float a",
+        "*o = intel_convert_bfloat16_as_ushort(a);",
+    ),
+    op(
+        "FmaFp32",
+        &["mad "],
+        "global float *o, float a",
+        "*o = fma(a, *o, a);",
+    ),
+    op(
+        "FmaFp64",
+        &["mad "],
+        "global double *o, double a",
+        "*o = fma(a, *o, a);",
+    ),
+    op(
+        "FmaFp16",
+        &["mad "],
+        "global half *o, half a",
+        "*o = fma(a, *o, a);",
+    ),
+    op(
+        "ReciprocalFp32",
+        &["math.inv"],
+        "global float *o",
+        "*o = native_recip(*o);",
+    ),
+    op(
+        "SqrtFp32",
+        &["math.sqt"],
+        "global float *o",
+        "*o = native_sqrt(*o);",
+    ),
+    op(
+        "Exp2Fp32",
+        &["math.exp"],
+        "global float *o",
+        "*o = native_exp2(*o);",
+    ),
+    op(
+        "Popcount",
+        &["cbit"],
+        "global uint *o",
+        "*o = popcount(*o);",
+    ),
+    op(
+        "Logic3",
+        &["bfn"],
+        "global uint *o, uint a, uint b",
+        "*o = (*o & a) ^ ~(*o | b);",
+    ),
+    op(
+        "AtomicAddFp32",
+        &["atomic_fadd.ugm.d32", "float atomic add"],
+        "volatile global atomic_float *o, float a",
+        "atomic_fetch_add_explicit(o, a, memory_order_relaxed);",
+    ),
+    op(
+        "AtomicAddFp64",
+        &["atomic_fadd.ugm.d64"],
+        "volatile global atomic_double *o, double a",
+        "atomic_fetch_add_explicit(o, a, memory_order_relaxed);",
+    ),
+    op(
+        "AtomicMinFp32",
+        &["atomic_fmin.ugm.d32", "float atomic min"],
+        "volatile global atomic_float *o, float a",
+        "atomic_fetch_min_explicit(o, a, memory_order_relaxed);",
+    ),
+    op(
+        "AtomicMaxUint64",
+        &["atomic_umax.ugm.d64", "atomic int64 unsigned-integer max"],
+        "volatile global ulong *o, ulong a",
+        "atom_max(o, a);",
+    ),
+];
+
+/// The errors that name a type or instruction the chip does not have.
+const MISSING: [&str; 3] = [
+    "conversion instruction not supported",
+    "requires cl_khr_fp64",
+    "unknown type name 'atomic_double'",
+];
+
+fn instruction(ocloc: &Ocloc, ip: &str, probe: &Probe) -> Instruction {
+    let source = format!(
+        "{EXTENSIONS}kernel void k({}) {{ {} }}",
+        probe.parameters, probe.body
+    );
+    let asm = ocloc.assembly(ip, "-cl-std=CL3.0", &source);
+    Instruction {
+        op: probe.op.into(),
+        fact: facts::instruction(asm, probe.names, &MISSING),
     }
 }
 

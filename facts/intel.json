@@ -124,6 +124,147 @@
           "lanes": 32,
           "tiles": []
         }
+      ],
+      "instructions": [
+        {
+          "op": "DotInt8",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "dp4a (16|M0) r4.0<1>:d 0:w r3.2<0;0>:d r3.3<0>:d {@1}"
+            }
+          }
+        },
+        {
+          "op": "DotUint8",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "dp4a (16|M0) r4.0<1>:d 0:w r3.2<0;0>:ud r3.3<0>:ud {@1}"
+            }
+          }
+        },
+        {
+          "op": "DotInt8Uint8",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "dp4a (16|M0) r4.0<1>:d 0:w r3.2<0;0>:d r3.3<0>:ud {@1}"
+            }
+          }
+        },
+        {
+          "op": "Fp32ToBf16",
+          "fact": {
+            "emulated": {
+              "evidence": "compiles without :bf"
+            }
+          }
+        },
+        {
+          "op": "FmaFp32",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) mad (1|M0) r5.0<1>:f r3.2<0;0>:f r3.0<0;0>:f r3.2<0>:f {$0.dst}"
+            }
+          }
+        },
+        {
+          "op": "FmaFp64",
+          "fact": {
+            "unsupported": {
+              "evidence": "use of type 'double' requires cl_khr_fp64 and __opencl_c_fp64 support"
+            }
+          }
+        },
+        {
+          "op": "FmaFp16",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) mad (1|M0) r4.0<1>:hf r3.4<0;0>:hf r5.0<0;0>:hf r3.4<0>:hf {$0.dst}"
+            }
+          }
+        },
+        {
+          "op": "ReciprocalFp32",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) math.inv (1|M0) r5.0<1>:f r3.0<0;1,0>:f {$0}"
+            }
+          }
+        },
+        {
+          "op": "SqrtFp32",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) math.sqt (1|M0) r5.0<1>:f r3.0<0;1,0>:f {$0}"
+            }
+          }
+        },
+        {
+          "op": "Exp2Fp32",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) math.exp (1|M0) r5.0<1>:f r3.0<0;1,0>:f {$0}"
+            }
+          }
+        },
+        {
+          "op": "Popcount",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) cbit (1|M0) r5.0<1>:ud r3.0<0;1,0>:ud {$0.dst}"
+            }
+          }
+        },
+        {
+          "op": "Logic3",
+          "fact": {
+            "emulated": {
+              "evidence": "compiles without bfn"
+            }
+          }
+        },
+        {
+          "op": "AtomicAddFp32",
+          "fact": {
+            "emulated": {
+              "evidence": "compiles without atomic_fadd.ugm.d32 or float atomic add"
+            }
+          }
+        },
+        {
+          "op": "AtomicAddFp64",
+          "fact": {
+            "unsupported": {
+              "evidence": "unknown type name 'atomic_double'"
+            }
+          }
+        },
+        {
+          "op": "AtomicMinFp32",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "send.dc1 (8|M0) null r4 r8 0x40 0x040742FF {@4,$0} // wr:2+1, rd:0; a64 float atomic min (32b)"
+            }
+          }
+        },
+        {
+          "op": "AtomicMaxUint64",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "send.dc1 (8|M0) null r4 r8 0x80 0x04049CFF {@4,$0} // wr:2+2, rd:0; untyped a64 atomic int64 unsigned-integer max"
+            }
+          }
+        }
       ]
     },
     {
@@ -246,6 +387,147 @@
         {
           "lanes": 32,
           "tiles": []
+        }
+      ],
+      "instructions": [
+        {
+          "op": "DotInt8",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "dp4a (16|M0) r4.0<1>:d 0:w r3.2<0;0>:d r3.3<0>:d {@1}"
+            }
+          }
+        },
+        {
+          "op": "DotUint8",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "dp4a (16|M0) r4.0<1>:d 0:w r3.2<0;0>:ud r3.3<0>:ud {@1}"
+            }
+          }
+        },
+        {
+          "op": "DotInt8Uint8",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "dp4a (16|M0) r4.0<1>:d 0:w r3.2<0;0>:d r3.3<0>:ud {@1}"
+            }
+          }
+        },
+        {
+          "op": "Fp32ToBf16",
+          "fact": {
+            "emulated": {
+              "evidence": "compiles without :bf"
+            }
+          }
+        },
+        {
+          "op": "FmaFp32",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) mad (1|M0) r5.0<1>:f r3.2<0;0>:f r3.0<0;0>:f r3.2<0>:f {$0.dst}"
+            }
+          }
+        },
+        {
+          "op": "FmaFp64",
+          "fact": {
+            "unsupported": {
+              "evidence": "use of type 'double' requires cl_khr_fp64 and __opencl_c_fp64 support"
+            }
+          }
+        },
+        {
+          "op": "FmaFp16",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) mad (1|M0) r4.0<1>:hf r3.4<0;0>:hf r5.0<0;0>:hf r3.4<0>:hf {$0.dst}"
+            }
+          }
+        },
+        {
+          "op": "ReciprocalFp32",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) math.inv (1|M0) r5.0<1>:f r3.0<0;1,0>:f {$0}"
+            }
+          }
+        },
+        {
+          "op": "SqrtFp32",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) math.sqt (1|M0) r5.0<1>:f r3.0<0;1,0>:f {$0}"
+            }
+          }
+        },
+        {
+          "op": "Exp2Fp32",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) math.exp (1|M0) r5.0<1>:f r3.0<0;1,0>:f {$0}"
+            }
+          }
+        },
+        {
+          "op": "Popcount",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) cbit (1|M0) r5.0<1>:ud r3.0<0;1,0>:ud {$0.dst}"
+            }
+          }
+        },
+        {
+          "op": "Logic3",
+          "fact": {
+            "emulated": {
+              "evidence": "compiles without bfn"
+            }
+          }
+        },
+        {
+          "op": "AtomicAddFp32",
+          "fact": {
+            "emulated": {
+              "evidence": "compiles without atomic_fadd.ugm.d32 or float atomic add"
+            }
+          }
+        },
+        {
+          "op": "AtomicAddFp64",
+          "fact": {
+            "unsupported": {
+              "evidence": "unknown type name 'atomic_double'"
+            }
+          }
+        },
+        {
+          "op": "AtomicMinFp32",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "send.dc1 (8|M0) null r4 r8 0x40 0x040742FF {@4,$0} // wr:2+1, rd:0; a64 float atomic min (32b)"
+            }
+          }
+        },
+        {
+          "op": "AtomicMaxUint64",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "send.dc1 (8|M0) null r4 r8 0x80 0x04049CFF {@4,$0} // wr:2+2, rd:0; untyped a64 atomic int64 unsigned-integer max"
+            }
+          }
         }
       ]
     },
@@ -380,6 +662,147 @@
         {
           "lanes": 32,
           "tiles": []
+        }
+      ],
+      "instructions": [
+        {
+          "op": "DotInt8",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "dp4a (16|M0) r4.0<1>:d 0:w r3.2<0;0>:d r3.3<0>:d {@1}"
+            }
+          }
+        },
+        {
+          "op": "DotUint8",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "dp4a (16|M0) r4.0<1>:d 0:w r3.2<0;0>:ud r3.3<0>:ud {@1}"
+            }
+          }
+        },
+        {
+          "op": "DotInt8Uint8",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "dp4a (16|M0) r4.0<1>:d 0:w r3.2<0;0>:d r3.3<0>:ud {@1}"
+            }
+          }
+        },
+        {
+          "op": "Fp32ToBf16",
+          "fact": {
+            "emulated": {
+              "evidence": "compiles without :bf"
+            }
+          }
+        },
+        {
+          "op": "FmaFp32",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) mad (1|M0) r5.0<1>:f r3.2<0;0>:f r3.0<0;0>:f r3.2<0>:f {$0.dst}"
+            }
+          }
+        },
+        {
+          "op": "FmaFp64",
+          "fact": {
+            "unsupported": {
+              "evidence": "use of type 'double' requires cl_khr_fp64 and __opencl_c_fp64 support"
+            }
+          }
+        },
+        {
+          "op": "FmaFp16",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) mad (1|M0) r4.0<1>:hf r3.4<0;0>:hf r5.0<0;0>:hf r3.4<0>:hf {$0.dst}"
+            }
+          }
+        },
+        {
+          "op": "ReciprocalFp32",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) math.inv (1|M0) r5.0<1>:f r3.0<0;1,0>:f {$0}"
+            }
+          }
+        },
+        {
+          "op": "SqrtFp32",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) math.sqt (1|M0) r5.0<1>:f r3.0<0;1,0>:f {$0}"
+            }
+          }
+        },
+        {
+          "op": "Exp2Fp32",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) math.exp (1|M0) r5.0<1>:f r3.0<0;1,0>:f {$0}"
+            }
+          }
+        },
+        {
+          "op": "Popcount",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) cbit (1|M0) r5.0<1>:ud r3.0<0;1,0>:ud {$0.dst}"
+            }
+          }
+        },
+        {
+          "op": "Logic3",
+          "fact": {
+            "emulated": {
+              "evidence": "compiles without bfn"
+            }
+          }
+        },
+        {
+          "op": "AtomicAddFp32",
+          "fact": {
+            "emulated": {
+              "evidence": "compiles without atomic_fadd.ugm.d32 or float atomic add"
+            }
+          }
+        },
+        {
+          "op": "AtomicAddFp64",
+          "fact": {
+            "unsupported": {
+              "evidence": "unknown type name 'atomic_double'"
+            }
+          }
+        },
+        {
+          "op": "AtomicMinFp32",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "send.dc1 (8|M0) null r4 r8 0x40 0x040742FF {@4,$0} // wr:2+1, rd:0; a64 float atomic min (32b)"
+            }
+          }
+        },
+        {
+          "op": "AtomicMaxUint64",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "send.dc1 (8|M0) null r4 r8 0x80 0x04049CFF {@4,$0} // wr:2+2, rd:0; untyped a64 atomic int64 unsigned-integer max"
+            }
+          }
         }
       ]
     },
@@ -524,6 +947,147 @@
           "lanes": 32,
           "tiles": []
         }
+      ],
+      "instructions": [
+        {
+          "op": "DotInt8",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "dp4a (16|M0) r4.0<1>:d 0:w r3.2<0;0>:d r3.3<0>:d {@1}"
+            }
+          }
+        },
+        {
+          "op": "DotUint8",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "dp4a (16|M0) r4.0<1>:d 0:w r3.2<0;0>:ud r3.3<0>:ud {@1}"
+            }
+          }
+        },
+        {
+          "op": "DotInt8Uint8",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "dp4a (16|M0) r4.0<1>:d 0:w r3.2<0;0>:d r3.3<0>:ud {@1}"
+            }
+          }
+        },
+        {
+          "op": "Fp32ToBf16",
+          "fact": {
+            "emulated": {
+              "evidence": "compiles without :bf"
+            }
+          }
+        },
+        {
+          "op": "FmaFp32",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) mad (1|M0) r5.0<1>:f r3.2<0;0>:f r3.0<0;0>:f r3.2<0>:f {$0.dst}"
+            }
+          }
+        },
+        {
+          "op": "FmaFp64",
+          "fact": {
+            "unsupported": {
+              "evidence": "use of type 'double' requires cl_khr_fp64 and __opencl_c_fp64 support"
+            }
+          }
+        },
+        {
+          "op": "FmaFp16",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) mad (1|M0) r4.0<1>:hf r3.4<0;0>:hf r5.0<0;0>:hf r3.4<0>:hf {$0.dst}"
+            }
+          }
+        },
+        {
+          "op": "ReciprocalFp32",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) math.inv (1|M0) r5.0<1>:f r3.0<0;1,0>:f {$0}"
+            }
+          }
+        },
+        {
+          "op": "SqrtFp32",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) math.sqt (1|M0) r5.0<1>:f r3.0<0;1,0>:f {$0}"
+            }
+          }
+        },
+        {
+          "op": "Exp2Fp32",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) math.exp (1|M0) r5.0<1>:f r3.0<0;1,0>:f {$0}"
+            }
+          }
+        },
+        {
+          "op": "Popcount",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) cbit (1|M0) r5.0<1>:ud r3.0<0;1,0>:ud {$0.dst}"
+            }
+          }
+        },
+        {
+          "op": "Logic3",
+          "fact": {
+            "emulated": {
+              "evidence": "compiles without bfn"
+            }
+          }
+        },
+        {
+          "op": "AtomicAddFp32",
+          "fact": {
+            "emulated": {
+              "evidence": "compiles without atomic_fadd.ugm.d32 or float atomic add"
+            }
+          }
+        },
+        {
+          "op": "AtomicAddFp64",
+          "fact": {
+            "unsupported": {
+              "evidence": "unknown type name 'atomic_double'"
+            }
+          }
+        },
+        {
+          "op": "AtomicMinFp32",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "send.dc1 (8|M0) null r4 r8 0x40 0x040742FF {@4,$0} // wr:2+1, rd:0; a64 float atomic min (32b)"
+            }
+          }
+        },
+        {
+          "op": "AtomicMaxUint64",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "send.dc1 (8|M0) null r4 r8 0x80 0x04049CFF {@4,$0} // wr:2+2, rd:0; untyped a64 atomic int64 unsigned-integer max"
+            }
+          }
+        }
       ]
     },
     {
@@ -646,6 +1210,147 @@
           "lanes": 32,
           "tiles": []
         }
+      ],
+      "instructions": [
+        {
+          "op": "DotInt8",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "dp4a (16|M0) r4.0<1>:d 0:w r3.2<0;0>:d r3.3<0>:d {@1}"
+            }
+          }
+        },
+        {
+          "op": "DotUint8",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "dp4a (16|M0) r4.0<1>:d 0:w r3.2<0;0>:ud r3.3<0>:ud {@1}"
+            }
+          }
+        },
+        {
+          "op": "DotInt8Uint8",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "dp4a (16|M0) r4.0<1>:d 0:w r3.2<0;0>:d r3.3<0>:ud {@1}"
+            }
+          }
+        },
+        {
+          "op": "Fp32ToBf16",
+          "fact": {
+            "emulated": {
+              "evidence": "compiles without :bf"
+            }
+          }
+        },
+        {
+          "op": "FmaFp32",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) mad (1|M0) r5.0<1>:f r3.2<0;0>:f r3.0<0;0>:f r3.2<0>:f {$0.dst}"
+            }
+          }
+        },
+        {
+          "op": "FmaFp64",
+          "fact": {
+            "unsupported": {
+              "evidence": "use of type 'double' requires cl_khr_fp64 and __opencl_c_fp64 support"
+            }
+          }
+        },
+        {
+          "op": "FmaFp16",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) mad (1|M0) r4.0<1>:hf r3.4<0;0>:hf r5.0<0;0>:hf r3.4<0>:hf {$0.dst}"
+            }
+          }
+        },
+        {
+          "op": "ReciprocalFp32",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) math.inv (1|M0) r5.0<1>:f r3.0<0;1,0>:f {$0}"
+            }
+          }
+        },
+        {
+          "op": "SqrtFp32",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) math.sqt (1|M0) r5.0<1>:f r3.0<0;1,0>:f {$0}"
+            }
+          }
+        },
+        {
+          "op": "Exp2Fp32",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) math.exp (1|M0) r5.0<1>:f r3.0<0;1,0>:f {$0}"
+            }
+          }
+        },
+        {
+          "op": "Popcount",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) cbit (1|M0) r5.0<1>:ud r3.0<0;1,0>:ud {$0.dst}"
+            }
+          }
+        },
+        {
+          "op": "Logic3",
+          "fact": {
+            "emulated": {
+              "evidence": "compiles without bfn"
+            }
+          }
+        },
+        {
+          "op": "AtomicAddFp32",
+          "fact": {
+            "emulated": {
+              "evidence": "compiles without atomic_fadd.ugm.d32 or float atomic add"
+            }
+          }
+        },
+        {
+          "op": "AtomicAddFp64",
+          "fact": {
+            "unsupported": {
+              "evidence": "unknown type name 'atomic_double'"
+            }
+          }
+        },
+        {
+          "op": "AtomicMinFp32",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "send.dc1 (8|M0) null r4 r8 0x40 0x040742FF {@4,$0} // wr:2+1, rd:0; a64 float atomic min (32b)"
+            }
+          }
+        },
+        {
+          "op": "AtomicMaxUint64",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "send.dc1 (8|M0) null r4 r8 0x80 0x04049CFF {@4,$0} // wr:2+2, rd:0; untyped a64 atomic int64 unsigned-integer max"
+            }
+          }
+        }
       ]
     },
     {
@@ -767,6 +1472,147 @@
         {
           "lanes": 32,
           "tiles": []
+        }
+      ],
+      "instructions": [
+        {
+          "op": "DotInt8",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "dp4a (16|M0) r4.0<1>:d 0:w r3.2<0;0>:d r3.3<0>:d {@1}"
+            }
+          }
+        },
+        {
+          "op": "DotUint8",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "dp4a (16|M0) r4.0<1>:d 0:w r3.2<0;0>:ud r3.3<0>:ud {@1}"
+            }
+          }
+        },
+        {
+          "op": "DotInt8Uint8",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "dp4a (16|M0) r4.0<1>:d 0:w r3.2<0;0>:d r3.3<0>:ud {@1}"
+            }
+          }
+        },
+        {
+          "op": "Fp32ToBf16",
+          "fact": {
+            "emulated": {
+              "evidence": "compiles without :bf"
+            }
+          }
+        },
+        {
+          "op": "FmaFp32",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) mad (1|M0) r5.0<1>:f r3.2<0;0>:f r3.0<0;0>:f r3.2<0>:f {$0.dst}"
+            }
+          }
+        },
+        {
+          "op": "FmaFp64",
+          "fact": {
+            "unsupported": {
+              "evidence": "use of type 'double' requires cl_khr_fp64 and __opencl_c_fp64 support"
+            }
+          }
+        },
+        {
+          "op": "FmaFp16",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) mad (1|M0) r4.0<1>:hf r3.4<0;0>:hf r5.0<0;0>:hf r3.4<0>:hf {$0.dst}"
+            }
+          }
+        },
+        {
+          "op": "ReciprocalFp32",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) math.inv (1|M0) r5.0<1>:f r3.0<0;1,0>:f {$0}"
+            }
+          }
+        },
+        {
+          "op": "SqrtFp32",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) math.sqt (1|M0) r5.0<1>:f r3.0<0;1,0>:f {$0}"
+            }
+          }
+        },
+        {
+          "op": "Exp2Fp32",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) math.exp (1|M0) r5.0<1>:f r3.0<0;1,0>:f {$0}"
+            }
+          }
+        },
+        {
+          "op": "Popcount",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) cbit (1|M0) r5.0<1>:ud r3.0<0;1,0>:ud {$0.dst}"
+            }
+          }
+        },
+        {
+          "op": "Logic3",
+          "fact": {
+            "emulated": {
+              "evidence": "compiles without bfn"
+            }
+          }
+        },
+        {
+          "op": "AtomicAddFp32",
+          "fact": {
+            "emulated": {
+              "evidence": "compiles without atomic_fadd.ugm.d32 or float atomic add"
+            }
+          }
+        },
+        {
+          "op": "AtomicAddFp64",
+          "fact": {
+            "unsupported": {
+              "evidence": "unknown type name 'atomic_double'"
+            }
+          }
+        },
+        {
+          "op": "AtomicMinFp32",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "send.dc1 (8|M0) null r4 r8 0x40 0x040742FF {@4,$0} // wr:2+1, rd:0; a64 float atomic min (32b)"
+            }
+          }
+        },
+        {
+          "op": "AtomicMaxUint64",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "send.dc1 (8|M0) null r4 r8 0x80 0x04049CFF {@4,$0} // wr:2+2, rd:0; untyped a64 atomic int64 unsigned-integer max"
+            }
+          }
         }
       ]
     },
@@ -901,6 +1747,150 @@
           "lanes": 32,
           "tiles": []
         }
+      ],
+      "instructions": [
+        {
+          "op": "DotInt8",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "dp4a (16|M0) r3.0<1>:d 0:w r1.2<0;0>:d r1.3<0>:d"
+            }
+          }
+        },
+        {
+          "op": "DotUint8",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "dp4a (16|M0) r3.0<1>:d 0:w r1.2<0;0>:ud r1.3<0>:ud"
+            }
+          }
+        },
+        {
+          "op": "DotInt8Uint8",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "dp4a (16|M0) r3.0<1>:d 0:w r1.2<0;0>:d r1.3<0>:ud"
+            }
+          }
+        },
+        {
+          "op": "Fp32ToBf16",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) mov (1|M0) r3.0<1>:bf r1.2<0;1,0>:f {A@1}"
+            }
+          }
+        },
+        {
+          "op": "FmaFp32",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) mad (1|M0) r3.4<1>:f r1.2<0;0>:f r3.0<0;0>:f r1.2<0>:f {$0.dst}"
+            }
+          }
+        },
+        {
+          "op": "FmaFp64",
+          "fact": {
+            "unsupported": {
+              "evidence": "use of type 'double' requires cl_khr_fp64 and __opencl_c_fp64 support"
+            }
+          }
+        },
+        {
+          "op": "FmaFp16",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) mad (1|M0) r3.2<1>:hf r1.4<0;0>:hf r4.0<0;0>:hf r1.4<0>:hf {$0.dst}"
+            }
+          }
+        },
+        {
+          "op": "ReciprocalFp32",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) math.inv (1|M0) r3.4<1>:f r3.0<0;1,0>:f {$0}"
+            }
+          }
+        },
+        {
+          "op": "SqrtFp32",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) math.sqt (1|M0) r3.4<1>:f r3.0<0;1,0>:f {$0}"
+            }
+          }
+        },
+        {
+          "op": "Exp2Fp32",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) math.exp (1|M0) r3.4<1>:f r3.0<0;1,0>:f {$0}"
+            }
+          }
+        },
+        {
+          "op": "Popcount",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) cbit (1|M0) r3.4<1>:ud r3.0<0;1,0>:ud {$0.dst}"
+            }
+          }
+        },
+        {
+          "op": "Logic3",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) bfn.0x8F (1|M0) r3.5<1>:ud r3.0<0;0>:ud r1.2<0;0>:ud r3.4<0>:ud {I@1} // s0&s1|~s2"
+            }
+          }
+        },
+        {
+          "op": "AtomicAddFp32",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "send.dc1 (8|M0) null r3 r7:1 0x0 0x040744FF {$0} // wr:2+1, rd:0; a64 float atomic add (32b)"
+            }
+          }
+        },
+        {
+          "op": "AtomicAddFp64",
+          "fact": {
+            "unsupported": {
+              "evidence": "unknown type name 'atomic_double'"
+            }
+          }
+        },
+        {
+          "op": "AtomicMinFp32",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "send.dc1 (8|M0) null r3 r7:1 0x0 0x040742FF {$0} // wr:2+1, rd:0; a64 float atomic min (32b)"
+            }
+          }
+        },
+        {
+          "op": "AtomicMaxUint64",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "send.dc1 (8|M0) null r4 r8:2 0x0 0x04049CFF {A@4,$0} // wr:2+2, rd:0; untyped a64 atomic int64 unsigned-integer max"
+            }
+          }
+        }
       ]
     },
     {
@@ -1034,6 +2024,150 @@
           "lanes": 32,
           "tiles": []
         }
+      ],
+      "instructions": [
+        {
+          "op": "DotInt8",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "dp4a (16|M0) r3.0<1>:d 0:w r1.2<0;0>:d r1.3<0>:d"
+            }
+          }
+        },
+        {
+          "op": "DotUint8",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "dp4a (16|M0) r3.0<1>:d 0:w r1.2<0;0>:ud r1.3<0>:ud"
+            }
+          }
+        },
+        {
+          "op": "DotInt8Uint8",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "dp4a (16|M0) r3.0<1>:d 0:w r1.2<0;0>:d r1.3<0>:ud"
+            }
+          }
+        },
+        {
+          "op": "Fp32ToBf16",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) mov (1|M0) r3.0<1>:bf r1.2<0;1,0>:f {A@1}"
+            }
+          }
+        },
+        {
+          "op": "FmaFp32",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) mad (1|M0) r3.4<1>:f r1.2<0;0>:f r3.0<0;0>:f r1.2<0>:f {$0.dst}"
+            }
+          }
+        },
+        {
+          "op": "FmaFp64",
+          "fact": {
+            "unsupported": {
+              "evidence": "use of type 'double' requires cl_khr_fp64 and __opencl_c_fp64 support"
+            }
+          }
+        },
+        {
+          "op": "FmaFp16",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) mad (1|M0) r3.2<1>:hf r1.4<0;0>:hf r4.0<0;0>:hf r1.4<0>:hf {$0.dst}"
+            }
+          }
+        },
+        {
+          "op": "ReciprocalFp32",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) math.inv (1|M0) r3.4<1>:f r3.0<0;1,0>:f {$0}"
+            }
+          }
+        },
+        {
+          "op": "SqrtFp32",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) math.sqt (1|M0) r3.4<1>:f r3.0<0;1,0>:f {$0}"
+            }
+          }
+        },
+        {
+          "op": "Exp2Fp32",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) math.exp (1|M0) r3.4<1>:f r3.0<0;1,0>:f {$0}"
+            }
+          }
+        },
+        {
+          "op": "Popcount",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) cbit (1|M0) r3.4<1>:ud r3.0<0;1,0>:ud {$0.dst}"
+            }
+          }
+        },
+        {
+          "op": "Logic3",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) bfn.0x8F (1|M0) r3.5<1>:ud r3.0<0;0>:ud r1.2<0;0>:ud r3.4<0>:ud {I@1} // s0&s1|~s2"
+            }
+          }
+        },
+        {
+          "op": "AtomicAddFp32",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "send.dc1 (8|M0) null r3 r7:1 0x0 0x040744FF {$0} // wr:2+1, rd:0; a64 float atomic add (32b)"
+            }
+          }
+        },
+        {
+          "op": "AtomicAddFp64",
+          "fact": {
+            "unsupported": {
+              "evidence": "unknown type name 'atomic_double'"
+            }
+          }
+        },
+        {
+          "op": "AtomicMinFp32",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "send.dc1 (8|M0) null r3 r7:1 0x0 0x040742FF {$0} // wr:2+1, rd:0; a64 float atomic min (32b)"
+            }
+          }
+        },
+        {
+          "op": "AtomicMaxUint64",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "send.dc1 (8|M0) null r4 r8:2 0x0 0x04049CFF {A@4,$0} // wr:2+2, rd:0; untyped a64 atomic int64 unsigned-integer max"
+            }
+          }
+        }
       ]
     },
     {
@@ -1166,6 +2300,150 @@
         {
           "lanes": 32,
           "tiles": []
+        }
+      ],
+      "instructions": [
+        {
+          "op": "DotInt8",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "dp4a (16|M0) r3.0<1>:d 0:w r1.2<0;0>:d r1.3<0>:d"
+            }
+          }
+        },
+        {
+          "op": "DotUint8",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "dp4a (16|M0) r3.0<1>:d 0:w r1.2<0;0>:ud r1.3<0>:ud"
+            }
+          }
+        },
+        {
+          "op": "DotInt8Uint8",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "dp4a (16|M0) r3.0<1>:d 0:w r1.2<0;0>:d r1.3<0>:ud"
+            }
+          }
+        },
+        {
+          "op": "Fp32ToBf16",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) mov (1|M0) r3.0<1>:bf r1.2<0;1,0>:f {A@1}"
+            }
+          }
+        },
+        {
+          "op": "FmaFp32",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) mad (1|M0) r5.0<1>:f r1.2<0;0>:f r4.0<0;0>:f r1.2<0>:f {$0.dst}"
+            }
+          }
+        },
+        {
+          "op": "FmaFp64",
+          "fact": {
+            "unsupported": {
+              "evidence": "use of type 'double' requires cl_khr_fp64 and __opencl_c_fp64 support"
+            }
+          }
+        },
+        {
+          "op": "FmaFp16",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) mad (1|M0) r3.2<1>:hf r1.4<0;0>:hf r4.0<0;0>:hf r1.4<0>:hf {$0.dst}"
+            }
+          }
+        },
+        {
+          "op": "ReciprocalFp32",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) math.inv (1|M0) r5.0<1>:f r4.0<0;1,0>:f {$0}"
+            }
+          }
+        },
+        {
+          "op": "SqrtFp32",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) math.sqt (1|M0) r5.0<1>:f r4.0<0;1,0>:f {$0}"
+            }
+          }
+        },
+        {
+          "op": "Exp2Fp32",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) math.exp (1|M0) r5.0<1>:f r4.0<0;1,0>:f {$0}"
+            }
+          }
+        },
+        {
+          "op": "Popcount",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) cbit (1|M0) r3.1<1>:ud r4.0<0;1,0>:ud {$0.dst}"
+            }
+          }
+        },
+        {
+          "op": "Logic3",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) bfn.0x8F (1|M0) r5.0<1>:ud r4.0<0;0>:ud r1.2<0;0>:ud r3.1<0>:ud {I@1} // s0&s1|~s2"
+            }
+          }
+        },
+        {
+          "op": "AtomicAddFp32",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "send.ugm (16|M0) null r3 r7:2 0x0 0x08000593 {A@1,$0} // wr:4+2, rd:0; atomic_fadd.ugm.d32.a64"
+            }
+          }
+        },
+        {
+          "op": "AtomicAddFp64",
+          "fact": {
+            "unsupported": {
+              "evidence": "unknown type name 'atomic_double'"
+            }
+          }
+        },
+        {
+          "op": "AtomicMinFp32",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "send.ugm (16|M0) null r3 r7:2 0x0 0x08000595 {A@1,$0} // wr:4+2, rd:0; atomic_fmin.ugm.d32.a64"
+            }
+          }
+        },
+        {
+          "op": "AtomicMaxUint64",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "send.ugm (16|M0) null r4 r8:4 0x0 0x08000791 {A@1,$0} // wr:4+4, rd:0; atomic_umax.ugm.d64.a64"
+            }
+          }
         }
       ]
     },
@@ -1305,6 +2583,150 @@
           "lanes": 32,
           "tiles": []
         }
+      ],
+      "instructions": [
+        {
+          "op": "DotInt8",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "dp4a (16|M0) r3.0<1>:d 0:w r1.2<0;0>:d r1.3<0>:d"
+            }
+          }
+        },
+        {
+          "op": "DotUint8",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "dp4a (16|M0) r3.0<1>:d 0:w r1.2<0;0>:ud r1.3<0>:ud"
+            }
+          }
+        },
+        {
+          "op": "DotInt8Uint8",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "dp4a (16|M0) r3.0<1>:d 0:w r1.2<0;0>:d r1.3<0>:ud"
+            }
+          }
+        },
+        {
+          "op": "Fp32ToBf16",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) mov (1|M0) r3.0<1>:bf r1.2<0;1,0>:f {A@1}"
+            }
+          }
+        },
+        {
+          "op": "FmaFp32",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) mad (1|M0) r5.0<1>:f r1.2<0;0>:f r4.0<0;0>:f r1.2<0>:f {$0.dst}"
+            }
+          }
+        },
+        {
+          "op": "FmaFp64",
+          "fact": {
+            "unsupported": {
+              "evidence": "use of type 'double' requires cl_khr_fp64 and __opencl_c_fp64 support"
+            }
+          }
+        },
+        {
+          "op": "FmaFp16",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) mad (1|M0) r3.2<1>:hf r1.4<0;0>:hf r4.0<0;0>:hf r1.4<0>:hf {$0.dst}"
+            }
+          }
+        },
+        {
+          "op": "ReciprocalFp32",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) math.inv (1|M0) r5.0<1>:f r4.0<0;1,0>:f {$0}"
+            }
+          }
+        },
+        {
+          "op": "SqrtFp32",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) math.sqt (1|M0) r5.0<1>:f r4.0<0;1,0>:f {$0}"
+            }
+          }
+        },
+        {
+          "op": "Exp2Fp32",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) math.exp (1|M0) r5.0<1>:f r4.0<0;1,0>:f {$0}"
+            }
+          }
+        },
+        {
+          "op": "Popcount",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) cbit (1|M0) r3.1<1>:ud r4.0<0;1,0>:ud {$0.dst}"
+            }
+          }
+        },
+        {
+          "op": "Logic3",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) bfn.0x8F (1|M0) r5.0<1>:ud r4.0<0;0>:ud r1.2<0;0>:ud r3.1<0>:ud {I@1} // s0&s1|~s2"
+            }
+          }
+        },
+        {
+          "op": "AtomicAddFp32",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "send.ugm (16|M0) null r3 r7:2 0x0 0x08000593 {A@1,$0} // wr:4+2, rd:0; atomic_fadd.ugm.d32.a64"
+            }
+          }
+        },
+        {
+          "op": "AtomicAddFp64",
+          "fact": {
+            "unsupported": {
+              "evidence": "unknown type name 'atomic_double'"
+            }
+          }
+        },
+        {
+          "op": "AtomicMinFp32",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "send.ugm (16|M0) null r3 r7:2 0x0 0x08000595 {A@1,$0} // wr:4+2, rd:0; atomic_fmin.ugm.d32.a64"
+            }
+          }
+        },
+        {
+          "op": "AtomicMaxUint64",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "send.ugm (16|M0) null r4 r8:4 0x0 0x08000791 {A@1,$0} // wr:4+4, rd:0; atomic_umax.ugm.d64.a64"
+            }
+          }
+        }
       ]
     },
     {
@@ -1436,6 +2858,150 @@
           "lanes": 32,
           "tiles": []
         }
+      ],
+      "instructions": [
+        {
+          "op": "DotInt8",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "dp4a (16|M0) r3.0<1>:d 0:w r1.2<0;0>:d r1.3<0>:d"
+            }
+          }
+        },
+        {
+          "op": "DotUint8",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "dp4a (16|M0) r3.0<1>:d 0:w r1.2<0;0>:ud r1.3<0>:ud"
+            }
+          }
+        },
+        {
+          "op": "DotInt8Uint8",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "dp4a (16|M0) r3.0<1>:d 0:w r1.2<0;0>:d r1.3<0>:ud"
+            }
+          }
+        },
+        {
+          "op": "Fp32ToBf16",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) mov (1|M0) r3.0<1>:bf r1.2<0;1,0>:f {A@1}"
+            }
+          }
+        },
+        {
+          "op": "FmaFp32",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) mad (1|M0) r5.0<1>:f r1.2<0;0>:f r4.0<0;0>:f r1.2<0>:f {$0.dst}"
+            }
+          }
+        },
+        {
+          "op": "FmaFp64",
+          "fact": {
+            "unsupported": {
+              "evidence": "use of type 'double' requires cl_khr_fp64 and __opencl_c_fp64 support"
+            }
+          }
+        },
+        {
+          "op": "FmaFp16",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) mad (1|M0) r3.2<1>:hf r1.4<0;0>:hf r4.0<0;0>:hf r1.4<0>:hf {$0.dst}"
+            }
+          }
+        },
+        {
+          "op": "ReciprocalFp32",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) math.inv (1|M0) r5.0<1>:f r4.0<0;1,0>:f {$0}"
+            }
+          }
+        },
+        {
+          "op": "SqrtFp32",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) math.sqt (1|M0) r5.0<1>:f r4.0<0;1,0>:f {$0}"
+            }
+          }
+        },
+        {
+          "op": "Exp2Fp32",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) math.exp (1|M0) r5.0<1>:f r4.0<0;1,0>:f {$0}"
+            }
+          }
+        },
+        {
+          "op": "Popcount",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) cbit (1|M0) r3.1<1>:ud r4.0<0;1,0>:ud {$0.dst}"
+            }
+          }
+        },
+        {
+          "op": "Logic3",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) bfn.0x8F (1|M0) r5.0<1>:ud r4.0<0;0>:ud r1.2<0;0>:ud r3.1<0>:ud {I@1} // s0&s1|~s2"
+            }
+          }
+        },
+        {
+          "op": "AtomicAddFp32",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "send.ugm (16|M0) null r3 r7:2 0x0 0x08000593 {A@1,$0} // wr:4+2, rd:0; atomic_fadd.ugm.d32.a64"
+            }
+          }
+        },
+        {
+          "op": "AtomicAddFp64",
+          "fact": {
+            "unsupported": {
+              "evidence": "unknown type name 'atomic_double'"
+            }
+          }
+        },
+        {
+          "op": "AtomicMinFp32",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "send.ugm (16|M0) null r3 r7:2 0x0 0x08000595 {A@1,$0} // wr:4+2, rd:0; atomic_fmin.ugm.d32.a64"
+            }
+          }
+        },
+        {
+          "op": "AtomicMaxUint64",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "send.ugm (16|M0) null r4 r8:4 0x0 0x08000791 {A@1,$0} // wr:4+4, rd:0; atomic_umax.ugm.d64.a64"
+            }
+          }
+        }
       ]
     },
     {
@@ -1566,6 +3132,150 @@
         {
           "lanes": 32,
           "tiles": []
+        }
+      ],
+      "instructions": [
+        {
+          "op": "DotInt8",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "dp4a (16|M0) r3.0<1>:d 0:w r1.2<0;0>:d r1.3<0>:d"
+            }
+          }
+        },
+        {
+          "op": "DotUint8",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "dp4a (16|M0) r3.0<1>:d 0:w r1.2<0;0>:ud r1.3<0>:ud"
+            }
+          }
+        },
+        {
+          "op": "DotInt8Uint8",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "dp4a (16|M0) r3.0<1>:d 0:w r1.2<0;0>:d r1.3<0>:ud"
+            }
+          }
+        },
+        {
+          "op": "Fp32ToBf16",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) mov (1|M0) r3.0<1>:bf r1.2<0;1,0>:f {A@1}"
+            }
+          }
+        },
+        {
+          "op": "FmaFp32",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) mad (1|M0) r5.0<1>:f r1.2<0;0>:f r4.0<0;0>:f r1.2<0>:f {$0.dst}"
+            }
+          }
+        },
+        {
+          "op": "FmaFp64",
+          "fact": {
+            "unsupported": {
+              "evidence": "use of type 'double' requires cl_khr_fp64 and __opencl_c_fp64 support"
+            }
+          }
+        },
+        {
+          "op": "FmaFp16",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) mad (1|M0) r3.2<1>:hf r1.4<0;0>:hf r4.0<0;0>:hf r1.4<0>:hf {$0.dst}"
+            }
+          }
+        },
+        {
+          "op": "ReciprocalFp32",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) math.inv (1|M0) r5.0<1>:f r4.0<0;1,0>:f {$0}"
+            }
+          }
+        },
+        {
+          "op": "SqrtFp32",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) math.sqt (1|M0) r5.0<1>:f r4.0<0;1,0>:f {$0}"
+            }
+          }
+        },
+        {
+          "op": "Exp2Fp32",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) math.exp (1|M0) r5.0<1>:f r4.0<0;1,0>:f {$0}"
+            }
+          }
+        },
+        {
+          "op": "Popcount",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) cbit (1|M0) r3.1<1>:ud r4.0<0;1,0>:ud {$0.dst}"
+            }
+          }
+        },
+        {
+          "op": "Logic3",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) bfn.0x8F (1|M0) r5.0<1>:ud r4.0<0;0>:ud r1.2<0;0>:ud r3.1<0>:ud {I@1} // s0&s1|~s2"
+            }
+          }
+        },
+        {
+          "op": "AtomicAddFp32",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "send.ugm (16|M0) null r3 r7:2 0x0 0x08000593 {A@1,$0} // wr:4+2, rd:0; atomic_fadd.ugm.d32.a64"
+            }
+          }
+        },
+        {
+          "op": "AtomicAddFp64",
+          "fact": {
+            "unsupported": {
+              "evidence": "unknown type name 'atomic_double'"
+            }
+          }
+        },
+        {
+          "op": "AtomicMinFp32",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "send.ugm (16|M0) null r3 r7:2 0x0 0x08000595 {A@1,$0} // wr:4+2, rd:0; atomic_fmin.ugm.d32.a64"
+            }
+          }
+        },
+        {
+          "op": "AtomicMaxUint64",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "send.ugm (16|M0) null r4 r8:4 0x0 0x08000791 {A@1,$0} // wr:4+4, rd:0; atomic_umax.ugm.d64.a64"
+            }
+          }
         }
       ]
     },
@@ -1702,6 +3412,150 @@
           "lanes": 32,
           "tiles": []
         }
+      ],
+      "instructions": [
+        {
+          "op": "DotInt8",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "dp4a (16|M0) r3.0<1>:d 0:w r1.2<0;0>:d r1.3<0>:d"
+            }
+          }
+        },
+        {
+          "op": "DotUint8",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "dp4a (16|M0) r3.0<1>:d 0:w r1.2<0;0>:ud r1.3<0>:ud"
+            }
+          }
+        },
+        {
+          "op": "DotInt8Uint8",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "dp4a (16|M0) r3.0<1>:d 0:w r1.2<0;0>:d r1.3<0>:ud"
+            }
+          }
+        },
+        {
+          "op": "Fp32ToBf16",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) mov (1|M0) r3.0<1>:bf r1.2<0;1,0>:f {A@1}"
+            }
+          }
+        },
+        {
+          "op": "FmaFp32",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) mad (1|M0) r5.0<1>:f r1.2<0;0>:f r4.0<0;0>:f r1.2<0>:f {$0.dst}"
+            }
+          }
+        },
+        {
+          "op": "FmaFp64",
+          "fact": {
+            "unsupported": {
+              "evidence": "use of type 'double' requires cl_khr_fp64 and __opencl_c_fp64 support"
+            }
+          }
+        },
+        {
+          "op": "FmaFp16",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) mad (1|M0) r3.2<1>:hf r1.4<0;0>:hf r4.0<0;0>:hf r1.4<0>:hf {$0.dst}"
+            }
+          }
+        },
+        {
+          "op": "ReciprocalFp32",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) math.inv (1|M0) r5.0<1>:f r4.0<0;1,0>:f {$0}"
+            }
+          }
+        },
+        {
+          "op": "SqrtFp32",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) math.sqt (1|M0) r5.0<1>:f r4.0<0;1,0>:f {$0}"
+            }
+          }
+        },
+        {
+          "op": "Exp2Fp32",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) math.exp (1|M0) r5.0<1>:f r4.0<0;1,0>:f {$0}"
+            }
+          }
+        },
+        {
+          "op": "Popcount",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) cbit (1|M0) r3.1<1>:ud r4.0<0;1,0>:ud {$0.dst}"
+            }
+          }
+        },
+        {
+          "op": "Logic3",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) bfn.0x8F (1|M0) r5.0<1>:ud r4.0<0;0>:ud r1.2<0;0>:ud r3.1<0>:ud {I@1} // s0&s1|~s2"
+            }
+          }
+        },
+        {
+          "op": "AtomicAddFp32",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "send.ugm (16|M0) null r3 r7:2 0x0 0x08000593 {A@1,$0} // wr:4+2, rd:0; atomic_fadd.ugm.d32.a64"
+            }
+          }
+        },
+        {
+          "op": "AtomicAddFp64",
+          "fact": {
+            "unsupported": {
+              "evidence": "unknown type name 'atomic_double'"
+            }
+          }
+        },
+        {
+          "op": "AtomicMinFp32",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "send.ugm (16|M0) null r3 r7:2 0x0 0x08000595 {A@1,$0} // wr:4+2, rd:0; atomic_fmin.ugm.d32.a64"
+            }
+          }
+        },
+        {
+          "op": "AtomicMaxUint64",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "send.ugm (16|M0) null r4 r8:4 0x0 0x08000791 {A@1,$0} // wr:4+4, rd:0; atomic_umax.ugm.d64.a64"
+            }
+          }
+        }
       ]
     },
     {
@@ -1830,6 +3684,150 @@
           "lanes": 32,
           "tiles": []
         }
+      ],
+      "instructions": [
+        {
+          "op": "DotInt8",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "dp4a (16|M0) r3.0<1>:d 0:w r1.2<0;0>:d r1.3<0>:d"
+            }
+          }
+        },
+        {
+          "op": "DotUint8",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "dp4a (16|M0) r3.0<1>:d 0:w r1.2<0;0>:ud r1.3<0>:ud"
+            }
+          }
+        },
+        {
+          "op": "DotInt8Uint8",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "dp4a (16|M0) r3.0<1>:d 0:w r1.2<0;0>:d r1.3<0>:ud"
+            }
+          }
+        },
+        {
+          "op": "Fp32ToBf16",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) mov (1|M0) r3.0<1>:bf r1.2<0;1,0>:f {A@1}"
+            }
+          }
+        },
+        {
+          "op": "FmaFp32",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) mad (1|M0) r5.0<1>:f r1.2<0;0>:f r4.0<0;0>:f r1.2<0>:f {$0.dst}"
+            }
+          }
+        },
+        {
+          "op": "FmaFp64",
+          "fact": {
+            "unsupported": {
+              "evidence": "use of type 'double' requires cl_khr_fp64 and __opencl_c_fp64 support"
+            }
+          }
+        },
+        {
+          "op": "FmaFp16",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) mad (1|M0) r3.2<1>:hf r1.4<0;0>:hf r4.0<0;0>:hf r1.4<0>:hf {$0.dst}"
+            }
+          }
+        },
+        {
+          "op": "ReciprocalFp32",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) math.inv (1|M0) r5.0<1>:f r4.0<0;1,0>:f {$0}"
+            }
+          }
+        },
+        {
+          "op": "SqrtFp32",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) math.sqt (1|M0) r5.0<1>:f r4.0<0;1,0>:f {$0}"
+            }
+          }
+        },
+        {
+          "op": "Exp2Fp32",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) math.exp (1|M0) r5.0<1>:f r4.0<0;1,0>:f {$0}"
+            }
+          }
+        },
+        {
+          "op": "Popcount",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) cbit (1|M0) r3.1<1>:ud r4.0<0;1,0>:ud {$0.dst}"
+            }
+          }
+        },
+        {
+          "op": "Logic3",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) bfn.0x8F (1|M0) r5.0<1>:ud r4.0<0;0>:ud r1.2<0;0>:ud r3.1<0>:ud {I@1} // s0&s1|~s2"
+            }
+          }
+        },
+        {
+          "op": "AtomicAddFp32",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "send.ugm (16|M0) null r3 r7:2 0x0 0x08000593 {A@1,$0} // wr:4+2, rd:0; atomic_fadd.ugm.d32.a64"
+            }
+          }
+        },
+        {
+          "op": "AtomicAddFp64",
+          "fact": {
+            "unsupported": {
+              "evidence": "unknown type name 'atomic_double'"
+            }
+          }
+        },
+        {
+          "op": "AtomicMinFp32",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "send.ugm (16|M0) null r3 r7:2 0x0 0x08000595 {A@1,$0} // wr:4+2, rd:0; atomic_fmin.ugm.d32.a64"
+            }
+          }
+        },
+        {
+          "op": "AtomicMaxUint64",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "send.ugm (16|M0) null r4 r8:4 0x0 0x08000791 {A@1,$0} // wr:4+4, rd:0; atomic_umax.ugm.d64.a64"
+            }
+          }
+        }
       ]
     },
     {
@@ -1914,6 +3912,152 @@
         {
           "lanes": 32,
           "tiles": []
+        }
+      ],
+      "instructions": [
+        {
+          "op": "DotInt8",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "dp4a (32|M0) r2.0<1>:d 0:w r1.2<0;0>:d r1.3<0>:d"
+            }
+          }
+        },
+        {
+          "op": "DotUint8",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "dp4a (32|M0) r2.0<1>:d 0:w r1.2<0;0>:ud r1.3<0>:ud"
+            }
+          }
+        },
+        {
+          "op": "DotInt8Uint8",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "dp4a (32|M0) r2.0<1>:d 0:w r1.2<0;0>:d r1.3<0>:ud"
+            }
+          }
+        },
+        {
+          "op": "Fp32ToBf16",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) mov (1|M0) r2.0<1>:bf r1.2<0;1,0>:f {A@1,$0.dst}"
+            }
+          }
+        },
+        {
+          "op": "FmaFp32",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) mad (1|M0) r4.0<1>:f r1.2<0;0>:f r2.0<0;0>:f r1.2<0>:f {$1.dst}"
+            }
+          }
+        },
+        {
+          "op": "FmaFp64",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) mad (1|M0) r4.0<1>:df r1.1<0;0>:df r2.0<0;0>:df r1.1<0>:df {$1.dst}"
+            }
+          }
+        },
+        {
+          "op": "FmaFp16",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) mad (1|M0) r8.0<1>:hf r1.4<0;0>:hf r6.0<0;0>:hf r1.4<0>:hf {$1.dst}"
+            }
+          }
+        },
+        {
+          "op": "ReciprocalFp32",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) math.inv (1|M0) r4.0<1>:f r2.0<0;1,0>:f {$1.dst}"
+            }
+          }
+        },
+        {
+          "op": "SqrtFp32",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) math.sqt (1|M0) r4.0<1>:f r2.0<0;1,0>:f {$1.dst}"
+            }
+          }
+        },
+        {
+          "op": "Exp2Fp32",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) math.exp (1|M0) r4.0<1>:f r2.0<0;1,0>:f {$1.dst}"
+            }
+          }
+        },
+        {
+          "op": "Popcount",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) cbit (1|M0) r4.0<1>:ud r2.0<0;1,0>:ud {$1.dst}"
+            }
+          }
+        },
+        {
+          "op": "Logic3",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) bfn.0x8F (1|M0) r4.0<1>:ud r2.0<0;0>:ud r1.2<0;0>:ud r1.4<0>:ud {I@1} // s0&s1|~s2"
+            }
+          }
+        },
+        {
+          "op": "AtomicAddFp32",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "send.ugm (32|M0) null r2 r6:2 0x0 0x08000593 {A@1,$1} // wr:4+2, rd:0; atomic_fadd.ugm.d32.a64"
+            }
+          }
+        },
+        {
+          "op": "AtomicAddFp64",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "send.ugm (32|M0) null r2 r6:4 0x0 0x08000793 {A@1,$1} // wr:4+4, rd:0; atomic_fadd.ugm.d64.a64"
+            }
+          }
+        },
+        {
+          "op": "AtomicMinFp32",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "send.ugm (32|M0) null r2 r6:2 0x0 0x08000595 {A@1,$1} // wr:4+2, rd:0; atomic_fmin.ugm.d32.a64"
+            }
+          }
+        },
+        {
+          "op": "AtomicMaxUint64",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "send.ugm (32|M0) null r2 r6:4 0x0 0x08000791 {A@1,$1} // wr:4+4, rd:0; atomic_umax.ugm.d64.a64"
+            }
+          }
         }
       ]
     },
@@ -2001,6 +4145,152 @@
         {
           "lanes": 32,
           "tiles": []
+        }
+      ],
+      "instructions": [
+        {
+          "op": "DotInt8",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "dp4a (32|M0) r2.0<1>:d 0:w r1.2<0;0>:d r1.3<0>:d"
+            }
+          }
+        },
+        {
+          "op": "DotUint8",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "dp4a (32|M0) r2.0<1>:d 0:w r1.2<0;0>:ud r1.3<0>:ud"
+            }
+          }
+        },
+        {
+          "op": "DotInt8Uint8",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "dp4a (32|M0) r2.0<1>:d 0:w r1.2<0;0>:d r1.3<0>:ud"
+            }
+          }
+        },
+        {
+          "op": "Fp32ToBf16",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) mov (1|M0) r2.0<1>:bf r1.2<0;1,0>:f {A@1,$0.dst}"
+            }
+          }
+        },
+        {
+          "op": "FmaFp32",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) mad (1|M0) r4.0<1>:f r1.2<0;0>:f r2.0<0;0>:f r1.2<0>:f {$1.dst}"
+            }
+          }
+        },
+        {
+          "op": "FmaFp64",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) mad (1|M0) r4.0<1>:df r1.1<0;0>:df r2.0<0;0>:df r1.1<0>:df {$1.dst}"
+            }
+          }
+        },
+        {
+          "op": "FmaFp16",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) mad (1|M0) r8.0<1>:hf r1.4<0;0>:hf r6.0<0;0>:hf r1.4<0>:hf {$1.dst}"
+            }
+          }
+        },
+        {
+          "op": "ReciprocalFp32",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) math.inv (1|M0) r4.0<1>:f r2.0<0;1,0>:f {$1.dst}"
+            }
+          }
+        },
+        {
+          "op": "SqrtFp32",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) math.sqt (1|M0) r4.0<1>:f r2.0<0;1,0>:f {$1.dst}"
+            }
+          }
+        },
+        {
+          "op": "Exp2Fp32",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) math.exp (1|M0) r4.0<1>:f r2.0<0;1,0>:f {$1.dst}"
+            }
+          }
+        },
+        {
+          "op": "Popcount",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) cbit (1|M0) r4.0<1>:ud r2.0<0;1,0>:ud {$1.dst}"
+            }
+          }
+        },
+        {
+          "op": "Logic3",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) bfn.0x8F (1|M0) r4.0<1>:ud r2.0<0;0>:ud r1.2<0;0>:ud r1.4<0>:ud {I@1} // s0&s1|~s2"
+            }
+          }
+        },
+        {
+          "op": "AtomicAddFp32",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "send.ugm (32|M0) null r2 r6:2 0x0 0x08000593 {A@1,$1} // wr:4+2, rd:0; atomic_fadd.ugm.d32.a64"
+            }
+          }
+        },
+        {
+          "op": "AtomicAddFp64",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "send.ugm (32|M0) null r2 r6:4 0x0 0x08000793 {A@1,$1} // wr:4+4, rd:0; atomic_fadd.ugm.d64.a64"
+            }
+          }
+        },
+        {
+          "op": "AtomicMinFp32",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "send.ugm (32|M0) null r2 r6:2 0x0 0x08000595 {A@1,$1} // wr:4+2, rd:0; atomic_fmin.ugm.d32.a64"
+            }
+          }
+        },
+        {
+          "op": "AtomicMaxUint64",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "send.ugm (32|M0) null r2 r6:4 0x0 0x08000791 {A@1,$1} // wr:4+4, rd:0; atomic_umax.ugm.d64.a64"
+            }
+          }
         }
       ]
     },
@@ -2094,6 +4384,152 @@
         {
           "lanes": 32,
           "tiles": []
+        }
+      ],
+      "instructions": [
+        {
+          "op": "DotInt8",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "dp4a (32|M0) r2.0<1>:d 0:w r1.2<0;0>:d r1.3<0>:d"
+            }
+          }
+        },
+        {
+          "op": "DotUint8",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "dp4a (32|M0) r2.0<1>:d 0:w r1.2<0;0>:ud r1.3<0>:ud"
+            }
+          }
+        },
+        {
+          "op": "DotInt8Uint8",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "dp4a (32|M0) r2.0<1>:d 0:w r1.2<0;0>:d r1.3<0>:ud"
+            }
+          }
+        },
+        {
+          "op": "Fp32ToBf16",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) mov (1|M0) r2.0<1>:bf r1.2<0;1,0>:f {Compacted,A@1,$0.dst}"
+            }
+          }
+        },
+        {
+          "op": "FmaFp32",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) mad (1|M0) r4.0<1>:f r1.2<0;0>:f r3.0<0;0>:f r1.2<0>:f {$1.dst}"
+            }
+          }
+        },
+        {
+          "op": "FmaFp64",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) mad (1|M0) r4.0<1>:df r1.1<0;0>:df r3.0<0;0>:df r1.1<0>:df {$1.dst}"
+            }
+          }
+        },
+        {
+          "op": "FmaFp16",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) mad (1|M0) r6.0<1>:hf r1.4<0;0>:hf r4.0<0;0>:hf r1.4<0>:hf {$1.dst}"
+            }
+          }
+        },
+        {
+          "op": "ReciprocalFp32",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) math.inv (1|M0) r4.0<1>:f r2.0<0;1,0>:f {$1.dst}"
+            }
+          }
+        },
+        {
+          "op": "SqrtFp32",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) math.sqt (1|M0) r4.0<1>:f r2.0<0;1,0>:f {$1.dst}"
+            }
+          }
+        },
+        {
+          "op": "Exp2Fp32",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) math.exp (1|M0) r4.0<1>:f r2.0<0;1,0>:f {$1.dst}"
+            }
+          }
+        },
+        {
+          "op": "Popcount",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) cbit (1|M0) r4.0<1>:ud r2.0<0;1,0>:ud {Compacted,$1.dst}"
+            }
+          }
+        },
+        {
+          "op": "Logic3",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) bfn.0x8F (1|M0) r4.0<1>:ud r3.0<0;0>:ud r1.2<0;0>:ud r2.2<0>:ud {I@1} // s0&s1|~s2"
+            }
+          }
+        },
+        {
+          "op": "AtomicAddFp32",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "send.ugm (32|M0) null r2 r6:2 0x0 0x08000593 {A@1,$1} // wr:4+2, rd:0; atomic_fadd.ugm.d32.a64"
+            }
+          }
+        },
+        {
+          "op": "AtomicAddFp64",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "send.ugm (32|M0) null r2 r6:4 0x0 0x08000793 {A@1,$1} // wr:4+4, rd:0; atomic_fadd.ugm.d64.a64"
+            }
+          }
+        },
+        {
+          "op": "AtomicMinFp32",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "send.ugm (32|M0) null r2 r6:2 0x0 0x08000595 {A@1,$1} // wr:4+2, rd:0; atomic_fmin.ugm.d32.a64"
+            }
+          }
+        },
+        {
+          "op": "AtomicMaxUint64",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "send.ugm (32|M0) null r2 r6:4 0x0 0x08000791 {A@1,$1} // wr:4+4, rd:0; atomic_umax.ugm.d64.a64"
+            }
+          }
         }
       ]
     },
@@ -2189,6 +4625,152 @@
           "lanes": 32,
           "tiles": []
         }
+      ],
+      "instructions": [
+        {
+          "op": "DotInt8",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "dp4a (32|M0) r2.0<1>:d 0:w r1.2<0;0>:d r1.3<0>:d"
+            }
+          }
+        },
+        {
+          "op": "DotUint8",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "dp4a (32|M0) r2.0<1>:d 0:w r1.2<0;0>:ud r1.3<0>:ud"
+            }
+          }
+        },
+        {
+          "op": "DotInt8Uint8",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "dp4a (32|M0) r2.0<1>:d 0:w r1.2<0;0>:d r1.3<0>:ud"
+            }
+          }
+        },
+        {
+          "op": "Fp32ToBf16",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) mov (1|M0) r2.0<1>:bf r1.2<0;1,0>:f {Compacted,A@1,$0.dst}"
+            }
+          }
+        },
+        {
+          "op": "FmaFp32",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) mad (1|M0) r4.0<1>:f r1.2<0;0>:f r3.0<0;0>:f r1.2<0>:f {$1.dst}"
+            }
+          }
+        },
+        {
+          "op": "FmaFp64",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) mad (1|M0) r4.0<1>:df r1.1<0;0>:df r3.0<0;0>:df r1.1<0>:df {$1.dst}"
+            }
+          }
+        },
+        {
+          "op": "FmaFp16",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) mad (1|M0) r6.0<1>:hf r1.4<0;0>:hf r4.0<0;0>:hf r1.4<0>:hf {$1.dst}"
+            }
+          }
+        },
+        {
+          "op": "ReciprocalFp32",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) math.inv (1|M0) r4.0<1>:f r2.0<0;1,0>:f {$1.dst}"
+            }
+          }
+        },
+        {
+          "op": "SqrtFp32",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) math.sqt (1|M0) r4.0<1>:f r2.0<0;1,0>:f {$1.dst}"
+            }
+          }
+        },
+        {
+          "op": "Exp2Fp32",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) math.exp (1|M0) r4.0<1>:f r2.0<0;1,0>:f {$1.dst}"
+            }
+          }
+        },
+        {
+          "op": "Popcount",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) cbit (1|M0) r4.0<1>:ud r2.0<0;1,0>:ud {Compacted,$1.dst}"
+            }
+          }
+        },
+        {
+          "op": "Logic3",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) bfn.0x8F (1|M0) r4.0<1>:ud r3.0<0;0>:ud r1.2<0;0>:ud r2.2<0>:ud {I@1} // s0&s1|~s2"
+            }
+          }
+        },
+        {
+          "op": "AtomicAddFp32",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "send.ugm (32|M0) null r2 r6:2 0x0 0x08000593 {A@1,$1} // wr:4+2, rd:0; atomic_fadd.ugm.d32.a64"
+            }
+          }
+        },
+        {
+          "op": "AtomicAddFp64",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "send.ugm (32|M0) null r2 r6:4 0x0 0x08000793 {A@1,$1} // wr:4+4, rd:0; atomic_fadd.ugm.d64.a64"
+            }
+          }
+        },
+        {
+          "op": "AtomicMinFp32",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "send.ugm (32|M0) null r2 r6:2 0x0 0x08000595 {A@1,$1} // wr:4+2, rd:0; atomic_fmin.ugm.d32.a64"
+            }
+          }
+        },
+        {
+          "op": "AtomicMaxUint64",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "send.ugm (32|M0) null r2 r6:4 0x0 0x08000791 {A@1,$1} // wr:4+4, rd:0; atomic_umax.ugm.d64.a64"
+            }
+          }
+        }
       ]
     },
     {
@@ -2282,6 +4864,152 @@
         {
           "lanes": 32,
           "tiles": []
+        }
+      ],
+      "instructions": [
+        {
+          "op": "DotInt8",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "dp4a (32|M0) r2.0<1>:d 0:w r1.2<0;0>:d r1.3<0>:d"
+            }
+          }
+        },
+        {
+          "op": "DotUint8",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "dp4a (32|M0) r2.0<1>:d 0:w r1.2<0;0>:ud r1.3<0>:ud"
+            }
+          }
+        },
+        {
+          "op": "DotInt8Uint8",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "dp4a (32|M0) r2.0<1>:d 0:w r1.2<0;0>:d r1.3<0>:ud"
+            }
+          }
+        },
+        {
+          "op": "Fp32ToBf16",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) mov (1|M0) r2.0<1>:bf r1.2<0;1,0>:f {Compacted,A@1,$0.dst}"
+            }
+          }
+        },
+        {
+          "op": "FmaFp32",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) mad (1|M0) r4.0<1>:f r1.2<0;0>:f r3.0<0;0>:f r1.2<0>:f {$1.dst}"
+            }
+          }
+        },
+        {
+          "op": "FmaFp64",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) mad (1|M0) r4.0<1>:df r1.1<0;0>:df r3.0<0;0>:df r1.1<0>:df {$1.dst}"
+            }
+          }
+        },
+        {
+          "op": "FmaFp16",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) mad (1|M0) r6.0<1>:hf r1.4<0;0>:hf r4.0<0;0>:hf r1.4<0>:hf {$1.dst}"
+            }
+          }
+        },
+        {
+          "op": "ReciprocalFp32",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) math.inv (1|M0) r4.0<1>:f r2.0<0;1,0>:f {$1.dst}"
+            }
+          }
+        },
+        {
+          "op": "SqrtFp32",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) math.sqt (1|M0) r4.0<1>:f r2.0<0;1,0>:f {$1.dst}"
+            }
+          }
+        },
+        {
+          "op": "Exp2Fp32",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) math.exp (1|M0) r4.0<1>:f r2.0<0;1,0>:f {$1.dst}"
+            }
+          }
+        },
+        {
+          "op": "Popcount",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) cbit (1|M0) r4.0<1>:ud r2.0<0;1,0>:ud {Compacted,$1.dst}"
+            }
+          }
+        },
+        {
+          "op": "Logic3",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) bfn.0x8F (1|M0) r4.0<1>:ud r3.0<0;0>:ud r1.2<0;0>:ud r2.2<0>:ud {I@1} // s0&s1|~s2"
+            }
+          }
+        },
+        {
+          "op": "AtomicAddFp32",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "send.ugm (32|M0) null r2 r6:2 0x0 0x08000593 {A@1,$1} // wr:4+2, rd:0; atomic_fadd.ugm.d32.a64"
+            }
+          }
+        },
+        {
+          "op": "AtomicAddFp64",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "send.ugm (32|M0) null r2 r6:4 0x0 0x08000793 {A@1,$1} // wr:4+4, rd:0; atomic_fadd.ugm.d64.a64"
+            }
+          }
+        },
+        {
+          "op": "AtomicMinFp32",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "send.ugm (32|M0) null r2 r6:2 0x0 0x08000595 {A@1,$1} // wr:4+2, rd:0; atomic_fmin.ugm.d32.a64"
+            }
+          }
+        },
+        {
+          "op": "AtomicMaxUint64",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "send.ugm (32|M0) null r2 r6:4 0x0 0x08000791 {A@1,$1} // wr:4+4, rd:0; atomic_umax.ugm.d64.a64"
+            }
+          }
         }
       ]
     },
@@ -2379,6 +5107,152 @@
           "lanes": 32,
           "tiles": []
         }
+      ],
+      "instructions": [
+        {
+          "op": "DotInt8",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "dp4a (32|M0) r2.0<1>:d 0:w r1.2<0;0>:d r1.3<0>:d"
+            }
+          }
+        },
+        {
+          "op": "DotUint8",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "dp4a (32|M0) r2.0<1>:d 0:w r1.2<0;0>:ud r1.3<0>:ud"
+            }
+          }
+        },
+        {
+          "op": "DotInt8Uint8",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "dp4a (32|M0) r2.0<1>:d 0:w r1.2<0;0>:d r1.3<0>:ud"
+            }
+          }
+        },
+        {
+          "op": "Fp32ToBf16",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) mov (1|M0) r2.0<1>:bf r1.2<0;1,0>:f {Compacted,A@1,$0.dst}"
+            }
+          }
+        },
+        {
+          "op": "FmaFp32",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) mad (1|M0) r4.0<1>:f r1.2<0;0>:f r3.0<0;0>:f r1.2<0>:f {$1.dst}"
+            }
+          }
+        },
+        {
+          "op": "FmaFp64",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) mad (1|M0) r4.0<1>:df r1.1<0;0>:df r3.0<0;0>:df r1.1<0>:df {$1.dst}"
+            }
+          }
+        },
+        {
+          "op": "FmaFp16",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) mad (1|M0) r6.0<1>:hf r1.4<0;0>:hf r4.0<0;0>:hf r1.4<0>:hf {$1.dst}"
+            }
+          }
+        },
+        {
+          "op": "ReciprocalFp32",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) math.inv (1|M0) r4.0<1>:f r2.0<0;1,0>:f {$1.dst}"
+            }
+          }
+        },
+        {
+          "op": "SqrtFp32",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) math.sqt (1|M0) r4.0<1>:f r2.0<0;1,0>:f {$1.dst}"
+            }
+          }
+        },
+        {
+          "op": "Exp2Fp32",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) math.exp (1|M0) r4.0<1>:f r2.0<0;1,0>:f {$1.dst}"
+            }
+          }
+        },
+        {
+          "op": "Popcount",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) cbit (1|M0) r4.0<1>:ud r2.0<0;1,0>:ud {Compacted,$1.dst}"
+            }
+          }
+        },
+        {
+          "op": "Logic3",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) bfn.0x8F (1|M0) r4.0<1>:ud r3.0<0;0>:ud r1.2<0;0>:ud r2.2<0>:ud {I@1} // s0&s1|~s2"
+            }
+          }
+        },
+        {
+          "op": "AtomicAddFp32",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "send.ugm (32|M0) null r2 r6:2 0x0 0x08000593 {A@1,$1} // wr:4+2, rd:0; atomic_fadd.ugm.d32.a64"
+            }
+          }
+        },
+        {
+          "op": "AtomicAddFp64",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "send.ugm (32|M0) null r2 r6:4 0x0 0x08000793 {A@1,$1} // wr:4+4, rd:0; atomic_fadd.ugm.d64.a64"
+            }
+          }
+        },
+        {
+          "op": "AtomicMinFp32",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "send.ugm (32|M0) null r2 r6:2 0x0 0x08000595 {A@1,$1} // wr:4+2, rd:0; atomic_fmin.ugm.d32.a64"
+            }
+          }
+        },
+        {
+          "op": "AtomicMaxUint64",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "send.ugm (32|M0) null r2 r6:4 0x0 0x08000791 {A@1,$1} // wr:4+4, rd:0; atomic_umax.ugm.d64.a64"
+            }
+          }
+        }
       ]
     },
     {
@@ -2463,6 +5337,151 @@
         {
           "lanes": 32,
           "tiles": []
+        }
+      ],
+      "instructions": [
+        {
+          "op": "DotInt8",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "dp4a (32|M0) r2.0<1>:d 0:w r1.2<0;0>:d r1.3<0>:d"
+            }
+          }
+        },
+        {
+          "op": "DotUint8",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "dp4a (32|M0) r2.0<1>:d 0:w r1.2<0;0>:ud r1.3<0>:ud"
+            }
+          }
+        },
+        {
+          "op": "DotInt8Uint8",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "dp4a (32|M0) r2.0<1>:d 0:w r1.2<0;0>:d r1.3<0>:ud"
+            }
+          }
+        },
+        {
+          "op": "Fp32ToBf16",
+          "fact": {
+            "unsupported": {
+              "evidence": "in kernel 'k': bf conversion instruction not supported!"
+            }
+          }
+        },
+        {
+          "op": "FmaFp32",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) mad (1|M0) r4.0<1>:f r1.2<0;0>:f r3.0<0;0>:f r1.2<0>:f {$1.dst}"
+            }
+          }
+        },
+        {
+          "op": "FmaFp64",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) mad (1|M0) r4.0<1>:df r1.1<0;0>:df r3.0<0;0>:df r1.1<0>:df {$1.dst}"
+            }
+          }
+        },
+        {
+          "op": "FmaFp16",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) mad (1|M0) r6.0<1>:hf r1.4<0;0>:hf r4.0<0;0>:hf r1.4<0>:hf {$1.dst}"
+            }
+          }
+        },
+        {
+          "op": "ReciprocalFp32",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) math.inv (1|M0) r4.0<1>:f r2.0<0;1,0>:f {$1.dst}"
+            }
+          }
+        },
+        {
+          "op": "SqrtFp32",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) math.sqt (1|M0) r4.0<1>:f r2.0<0;1,0>:f {$1.dst}"
+            }
+          }
+        },
+        {
+          "op": "Exp2Fp32",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) math.exp (1|M0) r4.0<1>:f r2.0<0;1,0>:f {$1.dst}"
+            }
+          }
+        },
+        {
+          "op": "Popcount",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) cbit (1|M0) r4.0<1>:ud r2.0<0;1,0>:ud {Compacted,$1.dst}"
+            }
+          }
+        },
+        {
+          "op": "Logic3",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) bfn.0x8F (1|M0) r4.0<1>:ud r3.0<0;0>:ud r1.2<0;0>:ud r2.2<0>:ud {I@1} // s0&s1|~s2"
+            }
+          }
+        },
+        {
+          "op": "AtomicAddFp32",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "send.ugm (32|M0) null r2 r6:2 0x0 0x08000593 {A@1,$1} // wr:4+2, rd:0; atomic_fadd.ugm.d32.a64"
+            }
+          }
+        },
+        {
+          "op": "AtomicAddFp64",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "send.ugm (32|M0) null r2 r6:4 0x0 0x08000793 {A@1,$1} // wr:4+4, rd:0; atomic_fadd.ugm.d64.a64"
+            }
+          }
+        },
+        {
+          "op": "AtomicMinFp32",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "send.ugm (32|M0) null r2 r6:2 0x0 0x08000595 {A@1,$1} // wr:4+2, rd:0; atomic_fmin.ugm.d32.a64"
+            }
+          }
+        },
+        {
+          "op": "AtomicMaxUint64",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "send.ugm (32|M0) null r2 r6:4 0x0 0x08000791 {A@1,$1} // wr:4+4, rd:0; atomic_umax.ugm.d64.a64"
+            }
+          }
         }
       ]
     },
@@ -2582,6 +5601,150 @@
         {
           "lanes": 32,
           "tiles": []
+        }
+      ],
+      "instructions": [
+        {
+          "op": "DotInt8",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "dp4a (16|M0) r3.0<1>:d 0:w r1.2<0;0>:d r1.3<0>:d"
+            }
+          }
+        },
+        {
+          "op": "DotUint8",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "dp4a (16|M0) r3.0<1>:d 0:w r1.2<0;0>:ud r1.3<0>:ud"
+            }
+          }
+        },
+        {
+          "op": "DotInt8Uint8",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "dp4a (16|M0) r3.0<1>:d 0:w r1.2<0;0>:d r1.3<0>:ud"
+            }
+          }
+        },
+        {
+          "op": "Fp32ToBf16",
+          "fact": {
+            "emulated": {
+              "evidence": "compiles without :bf"
+            }
+          }
+        },
+        {
+          "op": "FmaFp32",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) mad (1|M0) r4.0<1>:f r1.2<0;0>:f r6.0<0;0>:f r1.2<0>:f {$0.dst}"
+            }
+          }
+        },
+        {
+          "op": "FmaFp64",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) mad (1|M0) r4.0<1>:df r1.1<0;0>:df r6.0<0;0>:df r1.1<0>:df {$0}"
+            }
+          }
+        },
+        {
+          "op": "FmaFp16",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) mad (1|M0) r3.2<1>:hf r1.4<0;0>:hf r6.0<0;0>:hf r1.4<0>:hf {$0.dst}"
+            }
+          }
+        },
+        {
+          "op": "ReciprocalFp32",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) math.inv (1|M0) r5.0<1>:f r4.0<0;1,0>:f {$0}"
+            }
+          }
+        },
+        {
+          "op": "SqrtFp32",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) math.sqt (1|M0) r5.0<1>:f r4.0<0;1,0>:f {$0}"
+            }
+          }
+        },
+        {
+          "op": "Exp2Fp32",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) math.exp (1|M0) r5.0<1>:f r4.0<0;1,0>:f {$0}"
+            }
+          }
+        },
+        {
+          "op": "Popcount",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) cbit (1|M0) r3.1<1>:ud r4.0<0;1,0>:ud {$0.dst}"
+            }
+          }
+        },
+        {
+          "op": "Logic3",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) bfn.0x8F (1|M0) r5.0<1>:ud r4.0<0;0>:ud r1.2<0;0>:ud r4.1<0>:ud {I@1} // s0&s1|~s2"
+            }
+          }
+        },
+        {
+          "op": "AtomicAddFp32",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "send.ugm (16|M0) null r3 r7:2 0x0 0x08000593 {A@1,$0} // wr:4+2, rd:0; atomic_fadd.ugm.d32.a64"
+            }
+          }
+        },
+        {
+          "op": "AtomicAddFp64",
+          "fact": {
+            "emulated": {
+              "evidence": "compiles without atomic_fadd.ugm.d64"
+            }
+          }
+        },
+        {
+          "op": "AtomicMinFp32",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "send.ugm (16|M0) null r3 r7:2 0x0 0x08000595 {A@1,$0} // wr:4+2, rd:0; atomic_fmin.ugm.d32.a64"
+            }
+          }
+        },
+        {
+          "op": "AtomicMaxUint64",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "send.ugm (16|M0) null r4 r8:4 0x0 0x08000791 {A@1,$0} // wr:4+4, rd:0; atomic_umax.ugm.d64.a64"
+            }
+          }
         }
       ]
     },
@@ -2709,6 +5872,150 @@
           "lanes": 32,
           "tiles": []
         }
+      ],
+      "instructions": [
+        {
+          "op": "DotInt8",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "dp4a (16|M0) r3.0<1>:d 0:w r1.2<0;0>:d r1.3<0>:d"
+            }
+          }
+        },
+        {
+          "op": "DotUint8",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "dp4a (16|M0) r3.0<1>:d 0:w r1.2<0;0>:ud r1.3<0>:ud"
+            }
+          }
+        },
+        {
+          "op": "DotInt8Uint8",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "dp4a (16|M0) r3.0<1>:d 0:w r1.2<0;0>:d r1.3<0>:ud"
+            }
+          }
+        },
+        {
+          "op": "Fp32ToBf16",
+          "fact": {
+            "emulated": {
+              "evidence": "compiles without :bf"
+            }
+          }
+        },
+        {
+          "op": "FmaFp32",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) mad (1|M0) r4.0<1>:f r1.2<0;0>:f r6.0<0;0>:f r1.2<0>:f {$0.dst}"
+            }
+          }
+        },
+        {
+          "op": "FmaFp64",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) mad (1|M0) r4.0<1>:df r1.1<0;0>:df r6.0<0;0>:df r1.1<0>:df {$0}"
+            }
+          }
+        },
+        {
+          "op": "FmaFp16",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) mad (1|M0) r3.2<1>:hf r1.4<0;0>:hf r6.0<0;0>:hf r1.4<0>:hf {$0.dst}"
+            }
+          }
+        },
+        {
+          "op": "ReciprocalFp32",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) math.inv (1|M0) r5.0<1>:f r4.0<0;1,0>:f {$0}"
+            }
+          }
+        },
+        {
+          "op": "SqrtFp32",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) math.sqt (1|M0) r5.0<1>:f r4.0<0;1,0>:f {$0}"
+            }
+          }
+        },
+        {
+          "op": "Exp2Fp32",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) math.exp (1|M0) r5.0<1>:f r4.0<0;1,0>:f {$0}"
+            }
+          }
+        },
+        {
+          "op": "Popcount",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) cbit (1|M0) r3.1<1>:ud r4.0<0;1,0>:ud {$0.dst}"
+            }
+          }
+        },
+        {
+          "op": "Logic3",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) bfn.0x8F (1|M0) r5.0<1>:ud r4.0<0;0>:ud r1.2<0;0>:ud r4.1<0>:ud {I@1} // s0&s1|~s2"
+            }
+          }
+        },
+        {
+          "op": "AtomicAddFp32",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "send.ugm (16|M0) null r3 r7:2 0x0 0x08000593 {A@4,$0} // wr:4+2, rd:0; atomic_fadd.ugm.d32.a64"
+            }
+          }
+        },
+        {
+          "op": "AtomicAddFp64",
+          "fact": {
+            "emulated": {
+              "evidence": "compiles without atomic_fadd.ugm.d64"
+            }
+          }
+        },
+        {
+          "op": "AtomicMinFp32",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "send.ugm (16|M0) null r3 r7:2 0x0 0x08000595 {A@4,$0} // wr:4+2, rd:0; atomic_fmin.ugm.d32.a64"
+            }
+          }
+        },
+        {
+          "op": "AtomicMaxUint64",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "send.ugm (16|M0) null r4 r8:4 0x0 0x08000791 {A@1,$0} // wr:4+4, rd:0; atomic_umax.ugm.d64.a64"
+            }
+          }
+        }
       ]
     },
     {
@@ -2825,6 +6132,150 @@
         {
           "lanes": 32,
           "tiles": []
+        }
+      ],
+      "instructions": [
+        {
+          "op": "DotInt8",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "dp4a (16|M0) r3.0<1>:d 0:w r1.2<0;0>:d r1.3<0>:d"
+            }
+          }
+        },
+        {
+          "op": "DotUint8",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "dp4a (16|M0) r3.0<1>:d 0:w r1.2<0;0>:ud r1.3<0>:ud"
+            }
+          }
+        },
+        {
+          "op": "DotInt8Uint8",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "dp4a (16|M0) r3.0<1>:d 0:w r1.2<0;0>:d r1.3<0>:ud"
+            }
+          }
+        },
+        {
+          "op": "Fp32ToBf16",
+          "fact": {
+            "emulated": {
+              "evidence": "compiles without :bf"
+            }
+          }
+        },
+        {
+          "op": "FmaFp32",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) mad (1|M0) r4.0<1>:f r1.2<0;0>:f r6.0<0;0>:f r1.2<0>:f {$0.dst}"
+            }
+          }
+        },
+        {
+          "op": "FmaFp64",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) mad (1|M0) r4.0<1>:df r1.1<0;0>:df r6.0<0;0>:df r1.1<0>:df {$0}"
+            }
+          }
+        },
+        {
+          "op": "FmaFp16",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) mad (1|M0) r3.2<1>:hf r1.4<0;0>:hf r6.0<0;0>:hf r1.4<0>:hf {$0.dst}"
+            }
+          }
+        },
+        {
+          "op": "ReciprocalFp32",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) math.inv (1|M0) r5.0<1>:f r4.0<0;1,0>:f {$0}"
+            }
+          }
+        },
+        {
+          "op": "SqrtFp32",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) math.sqt (1|M0) r5.0<1>:f r4.0<0;1,0>:f {$0}"
+            }
+          }
+        },
+        {
+          "op": "Exp2Fp32",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) math.exp (1|M0) r5.0<1>:f r4.0<0;1,0>:f {$0}"
+            }
+          }
+        },
+        {
+          "op": "Popcount",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) cbit (1|M0) r3.1<1>:ud r4.0<0;1,0>:ud {$0.dst}"
+            }
+          }
+        },
+        {
+          "op": "Logic3",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) bfn.0x8F (1|M0) r5.0<1>:ud r4.0<0;0>:ud r1.2<0;0>:ud r4.1<0>:ud {I@1} // s0&s1|~s2"
+            }
+          }
+        },
+        {
+          "op": "AtomicAddFp32",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "send.ugm (16|M0) null r3 r7:2 0x0 0x08000593 {A@1,$0} // wr:4+2, rd:0; atomic_fadd.ugm.d32.a64"
+            }
+          }
+        },
+        {
+          "op": "AtomicAddFp64",
+          "fact": {
+            "emulated": {
+              "evidence": "compiles without atomic_fadd.ugm.d64"
+            }
+          }
+        },
+        {
+          "op": "AtomicMinFp32",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "send.ugm (16|M0) null r3 r7:2 0x0 0x08000595 {A@1,$0} // wr:4+2, rd:0; atomic_fmin.ugm.d32.a64"
+            }
+          }
+        },
+        {
+          "op": "AtomicMaxUint64",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "send.ugm (16|M0) null r4 r8:4 0x0 0x08000791 {A@1,$0} // wr:4+4, rd:0; atomic_umax.ugm.d64.a64"
+            }
+          }
         }
       ]
     },
@@ -2946,6 +6397,150 @@
           "lanes": 32,
           "tiles": []
         }
+      ],
+      "instructions": [
+        {
+          "op": "DotInt8",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "dp4a (16|M0) r3.0<1>:d 0:w r1.2<0;0>:d r1.3<0>:d"
+            }
+          }
+        },
+        {
+          "op": "DotUint8",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "dp4a (16|M0) r3.0<1>:d 0:w r1.2<0;0>:ud r1.3<0>:ud"
+            }
+          }
+        },
+        {
+          "op": "DotInt8Uint8",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "dp4a (16|M0) r3.0<1>:d 0:w r1.2<0;0>:d r1.3<0>:ud"
+            }
+          }
+        },
+        {
+          "op": "Fp32ToBf16",
+          "fact": {
+            "emulated": {
+              "evidence": "compiles without :bf"
+            }
+          }
+        },
+        {
+          "op": "FmaFp32",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) mad (1|M0) r4.0<1>:f r1.2<0;0>:f r6.0<0;0>:f r1.2<0>:f {$0.dst}"
+            }
+          }
+        },
+        {
+          "op": "FmaFp64",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) mad (1|M0) r4.0<1>:df r1.1<0;0>:df r6.0<0;0>:df r1.1<0>:df {$0}"
+            }
+          }
+        },
+        {
+          "op": "FmaFp16",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) mad (1|M0) r3.2<1>:hf r1.4<0;0>:hf r6.0<0;0>:hf r1.4<0>:hf {$0.dst}"
+            }
+          }
+        },
+        {
+          "op": "ReciprocalFp32",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) math.inv (1|M0) r5.0<1>:f r4.0<0;1,0>:f {$0}"
+            }
+          }
+        },
+        {
+          "op": "SqrtFp32",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) math.sqt (1|M0) r5.0<1>:f r4.0<0;1,0>:f {$0}"
+            }
+          }
+        },
+        {
+          "op": "Exp2Fp32",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) math.exp (1|M0) r5.0<1>:f r4.0<0;1,0>:f {$0}"
+            }
+          }
+        },
+        {
+          "op": "Popcount",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) cbit (1|M0) r3.1<1>:ud r4.0<0;1,0>:ud {$0.dst}"
+            }
+          }
+        },
+        {
+          "op": "Logic3",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) bfn.0x8F (1|M0) r5.0<1>:ud r4.0<0;0>:ud r1.2<0;0>:ud r4.1<0>:ud {I@1} // s0&s1|~s2"
+            }
+          }
+        },
+        {
+          "op": "AtomicAddFp32",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "send.ugm (16|M0) null r3 r7:2 0x0 0x08000593 {A@4,$0} // wr:4+2, rd:0; atomic_fadd.ugm.d32.a64"
+            }
+          }
+        },
+        {
+          "op": "AtomicAddFp64",
+          "fact": {
+            "emulated": {
+              "evidence": "compiles without atomic_fadd.ugm.d64"
+            }
+          }
+        },
+        {
+          "op": "AtomicMinFp32",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "send.ugm (16|M0) null r3 r7:2 0x0 0x08000595 {A@4,$0} // wr:4+2, rd:0; atomic_fmin.ugm.d32.a64"
+            }
+          }
+        },
+        {
+          "op": "AtomicMaxUint64",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "send.ugm (16|M0) null r4 r8:4 0x0 0x08000791 {A@1,$0} // wr:4+4, rd:0; atomic_umax.ugm.d64.a64"
+            }
+          }
+        }
       ]
     },
     {
@@ -3064,6 +6659,151 @@
         {
           "lanes": 32,
           "tiles": []
+        }
+      ],
+      "instructions": [
+        {
+          "op": "DotInt8",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "dp4a (16|M0) r3.0<1>:d 0:w r1.2<0;0>:d r1.3<0>:d"
+            }
+          }
+        },
+        {
+          "op": "DotUint8",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "dp4a (16|M0) r3.0<1>:d 0:w r1.2<0;0>:ud r1.3<0>:ud"
+            }
+          }
+        },
+        {
+          "op": "DotInt8Uint8",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "dp4a (16|M0) r3.0<1>:d 0:w r1.2<0;0>:d r1.3<0>:ud"
+            }
+          }
+        },
+        {
+          "op": "Fp32ToBf16",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) mov (1|M0) r3.0<1>:bf r1.2<0;1,0>:f {A@1}"
+            }
+          }
+        },
+        {
+          "op": "FmaFp32",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) mad (1|M0) r4.0<1>:f r1.2<0;0>:f r6.0<0;0>:f r1.2<0>:f {$0.dst}"
+            }
+          }
+        },
+        {
+          "op": "FmaFp64",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) mad (1|M0) r4.0<1>:df r1.1<0;0>:df r6.0<0;0>:df r1.1<0>:df {$0}"
+            }
+          }
+        },
+        {
+          "op": "FmaFp16",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) mad (1|M0) r3.2<1>:hf r1.4<0;0>:hf r6.0<0;0>:hf r1.4<0>:hf {$0.dst}"
+            }
+          }
+        },
+        {
+          "op": "ReciprocalFp32",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) math.inv (1|M0) r5.0<1>:f r4.0<0;1,0>:f {$0}"
+            }
+          }
+        },
+        {
+          "op": "SqrtFp32",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) math.sqt (1|M0) r5.0<1>:f r4.0<0;1,0>:f {$0}"
+            }
+          }
+        },
+        {
+          "op": "Exp2Fp32",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) math.exp (1|M0) r5.0<1>:f r4.0<0;1,0>:f {$0}"
+            }
+          }
+        },
+        {
+          "op": "Popcount",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) cbit (1|M0) r3.1<1>:ud r4.0<0;1,0>:ud {$0.dst}"
+            }
+          }
+        },
+        {
+          "op": "Logic3",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) bfn.0x8F (1|M0) r5.0<1>:ud r4.0<0;0>:ud r1.2<0;0>:ud r4.1<0>:ud {I@1} // s0&s1|~s2"
+            }
+          }
+        },
+        {
+          "op": "AtomicAddFp32",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "send.ugm (16|M0) null r3 r7:2 0x0 0x08000593 {A@4,$0} // wr:4+2, rd:0; atomic_fadd.ugm.d32.a64"
+            }
+          }
+        },
+        {
+          "op": "AtomicAddFp64",
+          "fact": {
+            "emulated": {
+              "evidence": "compiles without atomic_fadd.ugm.d64"
+            }
+          }
+        },
+        {
+          "op": "AtomicMinFp32",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "send.ugm (16|M0) null r3 r7:2 0x0 0x08000595 {A@4,$0} // wr:4+2, rd:0; atomic_fmin.ugm.d32.a64"
+            }
+          }
+        },
+        {
+          "op": "AtomicMaxUint64",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "send.ugm (16|M0) null r4 r8:4 0x0 0x08000791 {A@1,$0} // wr:4+4, rd:0; atomic_umax.ugm.d64.a64"
+            }
+          }
         }
       ]
     },
@@ -3186,6 +6926,151 @@
           "lanes": 32,
           "tiles": []
         }
+      ],
+      "instructions": [
+        {
+          "op": "DotInt8",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "dp4a (16|M0) r3.0<1>:d 0:w r1.2<0;0>:d r1.3<0>:d"
+            }
+          }
+        },
+        {
+          "op": "DotUint8",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "dp4a (16|M0) r3.0<1>:d 0:w r1.2<0;0>:ud r1.3<0>:ud"
+            }
+          }
+        },
+        {
+          "op": "DotInt8Uint8",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "dp4a (16|M0) r3.0<1>:d 0:w r1.2<0;0>:d r1.3<0>:ud"
+            }
+          }
+        },
+        {
+          "op": "Fp32ToBf16",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) mov (1|M0) r3.0<1>:bf r1.2<0;1,0>:f {A@1}"
+            }
+          }
+        },
+        {
+          "op": "FmaFp32",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) mad (1|M0) r4.0<1>:f r1.2<0;0>:f r6.0<0;0>:f r1.2<0>:f {$0.dst}"
+            }
+          }
+        },
+        {
+          "op": "FmaFp64",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) mad (1|M0) r4.0<1>:df r1.1<0;0>:df r6.0<0;0>:df r1.1<0>:df {$0}"
+            }
+          }
+        },
+        {
+          "op": "FmaFp16",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) mad (1|M0) r3.2<1>:hf r1.4<0;0>:hf r6.0<0;0>:hf r1.4<0>:hf {$0.dst}"
+            }
+          }
+        },
+        {
+          "op": "ReciprocalFp32",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) math.inv (1|M0) r5.0<1>:f r4.0<0;1,0>:f {$0}"
+            }
+          }
+        },
+        {
+          "op": "SqrtFp32",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) math.sqt (1|M0) r5.0<1>:f r4.0<0;1,0>:f {$0}"
+            }
+          }
+        },
+        {
+          "op": "Exp2Fp32",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) math.exp (1|M0) r5.0<1>:f r4.0<0;1,0>:f {$0}"
+            }
+          }
+        },
+        {
+          "op": "Popcount",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) cbit (1|M0) r3.1<1>:ud r4.0<0;1,0>:ud {$0.dst}"
+            }
+          }
+        },
+        {
+          "op": "Logic3",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) bfn.0x8F (1|M0) r5.0<1>:ud r4.0<0;0>:ud r1.2<0;0>:ud r4.1<0>:ud {I@1} // s0&s1|~s2"
+            }
+          }
+        },
+        {
+          "op": "AtomicAddFp32",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "send.ugm (16|M0) null r3 r7:2 0x0 0x08000593 {A@4,$0} // wr:4+2, rd:0; atomic_fadd.ugm.d32.a64"
+            }
+          }
+        },
+        {
+          "op": "AtomicAddFp64",
+          "fact": {
+            "emulated": {
+              "evidence": "compiles without atomic_fadd.ugm.d64"
+            }
+          }
+        },
+        {
+          "op": "AtomicMinFp32",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "send.ugm (16|M0) null r3 r7:2 0x0 0x08000595 {A@4,$0} // wr:4+2, rd:0; atomic_fmin.ugm.d32.a64"
+            }
+          }
+        },
+        {
+          "op": "AtomicMaxUint64",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "send.ugm (16|M0) null r4 r8:4 0x0 0x08000791 {A@1,$0} // wr:4+4, rd:0; atomic_umax.ugm.d64.a64"
+            }
+          }
+        }
       ]
     },
     {
@@ -3284,6 +7169,152 @@
           "lanes": 32,
           "tiles": []
         }
+      ],
+      "instructions": [
+        {
+          "op": "DotInt8",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "dp4a (32|M0) r3.0<1>:d 0:w r1.2<0;0>:d r1.3<0>:d"
+            }
+          }
+        },
+        {
+          "op": "DotUint8",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "dp4a (32|M0) r3.0<1>:d 0:w r1.2<0;0>:ud r1.3<0>:ud"
+            }
+          }
+        },
+        {
+          "op": "DotInt8Uint8",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "dp4a (32|M0) r3.0<1>:d 0:w r1.2<0;0>:d r1.3<0>:ud"
+            }
+          }
+        },
+        {
+          "op": "Fp32ToBf16",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) mov (1|M0) r4.0<1>:bf r1.2<0;1,0>:f {A@1}"
+            }
+          }
+        },
+        {
+          "op": "FmaFp32",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) mad (1|M0) r6.0<1>:f r1.2<0;0>:f r3.0<0;0>:f r1.2<0>:f {Compacted,$0.dst}"
+            }
+          }
+        },
+        {
+          "op": "FmaFp64",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) mad (1|M0) r6.0<1>:df r1.1<0;0>:df r3.0<0;0>:df r1.1<0>:df {$0.dst}"
+            }
+          }
+        },
+        {
+          "op": "FmaFp16",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) mad (1|M0) r6.0<1>:hf r1.4<0;0>:hf r3.0<0;0>:hf r1.4<0>:hf {$0.dst}"
+            }
+          }
+        },
+        {
+          "op": "ReciprocalFp32",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) math.inv (1|M0) r6.0<1>:f r3.0<0;1,0>:f {$0.dst}"
+            }
+          }
+        },
+        {
+          "op": "SqrtFp32",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) math.sqt (1|M0) r6.0<1>:f r3.0<0;1,0>:f {$0.dst}"
+            }
+          }
+        },
+        {
+          "op": "Exp2Fp32",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) math.exp (1|M0) r6.0<1>:f r3.0<0;1,0>:f {$0.dst}"
+            }
+          }
+        },
+        {
+          "op": "Popcount",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) cbit (1|M0) r6.0<1>:ud r3.0<0;1,0>:ud {Compacted,$0.dst}"
+            }
+          }
+        },
+        {
+          "op": "Logic3",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) bfn.0x8F (1|M0) r6.0<1>:ud r3.0<0;0>:ud r1.2<0;0>:ud r4.2<0>:ud {I@1} // s0&s1|~s2"
+            }
+          }
+        },
+        {
+          "op": "AtomicAddFp32",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "send.ugm (32|M0) null r3 r7:2 0x0 0x08000593 {A@1,$0} // wr:4+2, rd:0; atomic_fadd.ugm.d32.a64"
+            }
+          }
+        },
+        {
+          "op": "AtomicAddFp64",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "send.ugm (32|M0) null r3 r7:4 0x0 0x08000793 {A@1,$0} // wr:4+4, rd:0; atomic_fadd.ugm.d64.a64"
+            }
+          }
+        },
+        {
+          "op": "AtomicMinFp32",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "send.ugm (32|M0) null r3 r7:2 0x0 0x08000595 {A@1,$0} // wr:4+2, rd:0; atomic_fmin.ugm.d32.a64"
+            }
+          }
+        },
+        {
+          "op": "AtomicMaxUint64",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "send.ugm (32|M0) null r3 r7:4 0x0 0x08000791 {A@1,$0} // wr:4+4, rd:0; atomic_umax.ugm.d64.a64"
+            }
+          }
+        }
       ]
     },
     {
@@ -3375,6 +7406,152 @@
           "lanes": 32,
           "tiles": []
         }
+      ],
+      "instructions": [
+        {
+          "op": "DotInt8",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "dp4a (32|M0) r3.0<1>:d 0:w r1.2<0;0>:d r1.3<0>:d"
+            }
+          }
+        },
+        {
+          "op": "DotUint8",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "dp4a (32|M0) r3.0<1>:d 0:w r1.2<0;0>:ud r1.3<0>:ud"
+            }
+          }
+        },
+        {
+          "op": "DotInt8Uint8",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "dp4a (32|M0) r3.0<1>:d 0:w r1.2<0;0>:d r1.3<0>:ud"
+            }
+          }
+        },
+        {
+          "op": "Fp32ToBf16",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) mov (1|M0) r4.0<1>:bf r1.2<0;1,0>:f {A@1}"
+            }
+          }
+        },
+        {
+          "op": "FmaFp32",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) mad (1|M0) r6.0<1>:f r1.2<0;0>:f r3.0<0;0>:f r1.2<0>:f {Compacted,$0.dst}"
+            }
+          }
+        },
+        {
+          "op": "FmaFp64",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) mad (1|M0) r6.0<1>:df r1.1<0;0>:df r3.0<0;0>:df r1.1<0>:df {$0.dst}"
+            }
+          }
+        },
+        {
+          "op": "FmaFp16",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) mad (1|M0) r6.0<1>:hf r1.4<0;0>:hf r3.0<0;0>:hf r1.4<0>:hf {$0.dst}"
+            }
+          }
+        },
+        {
+          "op": "ReciprocalFp32",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) math.inv (1|M0) r6.0<1>:f r3.0<0;1,0>:f {$0.dst}"
+            }
+          }
+        },
+        {
+          "op": "SqrtFp32",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) math.sqt (1|M0) r6.0<1>:f r3.0<0;1,0>:f {$0.dst}"
+            }
+          }
+        },
+        {
+          "op": "Exp2Fp32",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) math.exp (1|M0) r6.0<1>:f r3.0<0;1,0>:f {$0.dst}"
+            }
+          }
+        },
+        {
+          "op": "Popcount",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) cbit (1|M0) r6.0<1>:ud r3.0<0;1,0>:ud {Compacted,$0.dst}"
+            }
+          }
+        },
+        {
+          "op": "Logic3",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) bfn.0x8F (1|M0) r6.0<1>:ud r3.0<0;0>:ud r1.2<0;0>:ud r4.2<0>:ud {I@1} // s0&s1|~s2"
+            }
+          }
+        },
+        {
+          "op": "AtomicAddFp32",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "send.ugm (32|M0) null r3 r7:2 0x0 0x08000593 {A@1,$0} // wr:4+2, rd:0; atomic_fadd.ugm.d32.a64"
+            }
+          }
+        },
+        {
+          "op": "AtomicAddFp64",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "send.ugm (32|M0) null r3 r7:4 0x0 0x08000793 {A@1,$0} // wr:4+4, rd:0; atomic_fadd.ugm.d64.a64"
+            }
+          }
+        },
+        {
+          "op": "AtomicMinFp32",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "send.ugm (32|M0) null r3 r7:2 0x0 0x08000595 {A@1,$0} // wr:4+2, rd:0; atomic_fmin.ugm.d32.a64"
+            }
+          }
+        },
+        {
+          "op": "AtomicMaxUint64",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "send.ugm (32|M0) null r3 r7:4 0x0 0x08000791 {A@1,$0} // wr:4+4, rd:0; atomic_umax.ugm.d64.a64"
+            }
+          }
+        }
       ]
     },
     {
@@ -3463,6 +7640,152 @@
           "lanes": 32,
           "tiles": []
         }
+      ],
+      "instructions": [
+        {
+          "op": "DotInt8",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "dp4a (32|M0) r3.0<1>:d 0:w r1.2<0;0>:d r1.3<0>:d"
+            }
+          }
+        },
+        {
+          "op": "DotUint8",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "dp4a (32|M0) r3.0<1>:d 0:w r1.2<0;0>:ud r1.3<0>:ud"
+            }
+          }
+        },
+        {
+          "op": "DotInt8Uint8",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "dp4a (32|M0) r3.0<1>:d 0:w r1.2<0;0>:d r1.3<0>:ud"
+            }
+          }
+        },
+        {
+          "op": "Fp32ToBf16",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) mov (1|M0) r4.0<1>:bf r1.2<0;1,0>:f {A@1}"
+            }
+          }
+        },
+        {
+          "op": "FmaFp32",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) mad (1|M0) r6.0<1>:f r1.2<0;0>:f r3.0<0;0>:f r1.2<0>:f {Compacted,$0.dst}"
+            }
+          }
+        },
+        {
+          "op": "FmaFp64",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) mad (1|M0) r6.0<1>:df r1.1<0;0>:df r3.0<0;0>:df r1.1<0>:df {$0.dst}"
+            }
+          }
+        },
+        {
+          "op": "FmaFp16",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) mad (1|M0) r6.0<1>:hf r1.4<0;0>:hf r3.0<0;0>:hf r1.4<0>:hf {$0.dst}"
+            }
+          }
+        },
+        {
+          "op": "ReciprocalFp32",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) math.inv (1|M0) r6.0<1>:f r3.0<0;1,0>:f {$0.dst}"
+            }
+          }
+        },
+        {
+          "op": "SqrtFp32",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) math.sqt (1|M0) r6.0<1>:f r3.0<0;1,0>:f {$0.dst}"
+            }
+          }
+        },
+        {
+          "op": "Exp2Fp32",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) math.exp (1|M0) r6.0<1>:f r3.0<0;1,0>:f {$0.dst}"
+            }
+          }
+        },
+        {
+          "op": "Popcount",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) cbit (1|M0) r6.0<1>:ud r3.0<0;1,0>:ud {Compacted,$0.dst}"
+            }
+          }
+        },
+        {
+          "op": "Logic3",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) bfn.0x8F (1|M0) r6.0<1>:ud r3.0<0;0>:ud r1.2<0;0>:ud r4.2<0>:ud {I@1} // s0&s1|~s2"
+            }
+          }
+        },
+        {
+          "op": "AtomicAddFp32",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "send.ugm (32|M0) null r3 r7:2 0x0 0x08000593 {A@1,$0} // wr:4+2, rd:0; atomic_fadd.ugm.d32.a64"
+            }
+          }
+        },
+        {
+          "op": "AtomicAddFp64",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "send.ugm (32|M0) null r3 r7:4 0x0 0x08000793 {A@1,$0} // wr:4+4, rd:0; atomic_fadd.ugm.d64.a64"
+            }
+          }
+        },
+        {
+          "op": "AtomicMinFp32",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "send.ugm (32|M0) null r3 r7:2 0x0 0x08000595 {A@1,$0} // wr:4+2, rd:0; atomic_fmin.ugm.d32.a64"
+            }
+          }
+        },
+        {
+          "op": "AtomicMaxUint64",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "send.ugm (32|M0) null r3 r7:4 0x0 0x08000791 {A@1,$0} // wr:4+4, rd:0; atomic_umax.ugm.d64.a64"
+            }
+          }
+        }
       ]
     },
     {
@@ -3550,6 +7873,152 @@
         {
           "lanes": 32,
           "tiles": []
+        }
+      ],
+      "instructions": [
+        {
+          "op": "DotInt8",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "dp4a (32|M0) r3.0<1>:d 0:w r1.2<0;0>:d r1.3<0>:d"
+            }
+          }
+        },
+        {
+          "op": "DotUint8",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "dp4a (32|M0) r3.0<1>:d 0:w r1.2<0;0>:ud r1.3<0>:ud"
+            }
+          }
+        },
+        {
+          "op": "DotInt8Uint8",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "dp4a (32|M0) r3.0<1>:d 0:w r1.2<0;0>:d r1.3<0>:ud"
+            }
+          }
+        },
+        {
+          "op": "Fp32ToBf16",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) mov (1|M0) r4.0<1>:bf r1.2<0;1,0>:f {A@1}"
+            }
+          }
+        },
+        {
+          "op": "FmaFp32",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) mad (1|M0) r6.0<1>:f r1.2<0;0>:f r3.0<0;0>:f r1.2<0>:f {Compacted,$0.dst}"
+            }
+          }
+        },
+        {
+          "op": "FmaFp64",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) mad (1|M0) r6.0<1>:df r1.1<0;0>:df r3.0<0;0>:df r1.1<0>:df {$0.dst}"
+            }
+          }
+        },
+        {
+          "op": "FmaFp16",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) mad (1|M0) r6.0<1>:hf r1.4<0;0>:hf r3.0<0;0>:hf r1.4<0>:hf {$0.dst}"
+            }
+          }
+        },
+        {
+          "op": "ReciprocalFp32",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) math.inv (1|M0) r6.0<1>:f r3.0<0;1,0>:f {$0.dst}"
+            }
+          }
+        },
+        {
+          "op": "SqrtFp32",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) math.sqt (1|M0) r6.0<1>:f r3.0<0;1,0>:f {$0.dst}"
+            }
+          }
+        },
+        {
+          "op": "Exp2Fp32",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) math.exp (1|M0) r6.0<1>:f r3.0<0;1,0>:f {$0.dst}"
+            }
+          }
+        },
+        {
+          "op": "Popcount",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) cbit (1|M0) r6.0<1>:ud r3.0<0;1,0>:ud {Compacted,$0.dst}"
+            }
+          }
+        },
+        {
+          "op": "Logic3",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) bfn.0x8F (1|M0) r6.0<1>:ud r3.0<0;0>:ud r1.2<0;0>:ud r4.2<0>:ud {I@1} // s0&s1|~s2"
+            }
+          }
+        },
+        {
+          "op": "AtomicAddFp32",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "send.ugm (32|M0) null r3 r7:2 0x0 0x08000593 {A@1,$0} // wr:4+2, rd:0; atomic_fadd.ugm.d32.a64"
+            }
+          }
+        },
+        {
+          "op": "AtomicAddFp64",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "send.ugm (32|M0) null r3 r7:4 0x0 0x08000793 {A@1,$0} // wr:4+4, rd:0; atomic_fadd.ugm.d64.a64"
+            }
+          }
+        },
+        {
+          "op": "AtomicMinFp32",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "send.ugm (32|M0) null r3 r7:2 0x0 0x08000595 {A@1,$0} // wr:4+2, rd:0; atomic_fmin.ugm.d32.a64"
+            }
+          }
+        },
+        {
+          "op": "AtomicMaxUint64",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "send.ugm (32|M0) null r3 r7:4 0x0 0x08000791 {A@1,$0} // wr:4+4, rd:0; atomic_umax.ugm.d64.a64"
+            }
+          }
         }
       ]
     },
@@ -3640,6 +8109,152 @@
         {
           "lanes": 32,
           "tiles": []
+        }
+      ],
+      "instructions": [
+        {
+          "op": "DotInt8",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "dp4a (32|M0) r3.0<1>:d 0:w r1.2<0;0>:d r1.3<0>:d"
+            }
+          }
+        },
+        {
+          "op": "DotUint8",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "dp4a (32|M0) r3.0<1>:d 0:w r1.2<0;0>:ud r1.3<0>:ud"
+            }
+          }
+        },
+        {
+          "op": "DotInt8Uint8",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "dp4a (32|M0) r3.0<1>:d 0:w r1.2<0;0>:d r1.3<0>:ud"
+            }
+          }
+        },
+        {
+          "op": "Fp32ToBf16",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) mov (1|M0) r4.0<1>:bf r1.2<0;1,0>:f {A@1}"
+            }
+          }
+        },
+        {
+          "op": "FmaFp32",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) mad (1|M0) r6.0<1>:f r1.2<0;0>:f r3.0<0;0>:f r1.2<0>:f {Compacted,$0.dst}"
+            }
+          }
+        },
+        {
+          "op": "FmaFp64",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) mad (1|M0) r6.0<1>:df r1.1<0;0>:df r3.0<0;0>:df r1.1<0>:df {$0.dst}"
+            }
+          }
+        },
+        {
+          "op": "FmaFp16",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) mad (1|M0) r6.0<1>:hf r1.4<0;0>:hf r3.0<0;0>:hf r1.4<0>:hf {$0.dst}"
+            }
+          }
+        },
+        {
+          "op": "ReciprocalFp32",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) math.inv (1|M0) r6.0<1>:f r3.0<0;1,0>:f {$0.dst}"
+            }
+          }
+        },
+        {
+          "op": "SqrtFp32",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) math.sqt (1|M0) r6.0<1>:f r3.0<0;1,0>:f {$0.dst}"
+            }
+          }
+        },
+        {
+          "op": "Exp2Fp32",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) math.exp (1|M0) r6.0<1>:f r3.0<0;1,0>:f {$0.dst}"
+            }
+          }
+        },
+        {
+          "op": "Popcount",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) cbit (1|M0) r6.0<1>:ud r3.0<0;1,0>:ud {Compacted,$0.dst}"
+            }
+          }
+        },
+        {
+          "op": "Logic3",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) bfn.0x8F (1|M0) r6.0<1>:ud r3.0<0;0>:ud r1.2<0;0>:ud r4.2<0>:ud {I@1} // s0&s1|~s2"
+            }
+          }
+        },
+        {
+          "op": "AtomicAddFp32",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "send.ugm (32|M0) null r3 r7:2 0x0 0x08000593 {A@1,$0} // wr:4+2, rd:0; atomic_fadd.ugm.d32.a64"
+            }
+          }
+        },
+        {
+          "op": "AtomicAddFp64",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "send.ugm (32|M0) null r3 r7:4 0x0 0x08000793 {A@1,$0} // wr:4+4, rd:0; atomic_fadd.ugm.d64.a64"
+            }
+          }
+        },
+        {
+          "op": "AtomicMinFp32",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "send.ugm (32|M0) null r3 r7:2 0x0 0x08000595 {A@1,$0} // wr:4+2, rd:0; atomic_fmin.ugm.d32.a64"
+            }
+          }
+        },
+        {
+          "op": "AtomicMaxUint64",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "send.ugm (32|M0) null r3 r7:4 0x0 0x08000791 {A@1,$0} // wr:4+4, rd:0; atomic_umax.ugm.d64.a64"
+            }
+          }
         }
       ]
     },
@@ -3737,6 +8352,152 @@
         {
           "lanes": 32,
           "tiles": []
+        }
+      ],
+      "instructions": [
+        {
+          "op": "DotInt8",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "dp4a (32|M0) r3.0<1>:d 0:w r1.2<0;0>:d r1.3<0>:d"
+            }
+          }
+        },
+        {
+          "op": "DotUint8",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "dp4a (32|M0) r3.0<1>:d 0:w r1.2<0;0>:ud r1.3<0>:ud"
+            }
+          }
+        },
+        {
+          "op": "DotInt8Uint8",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "dp4a (32|M0) r3.0<1>:d 0:w r1.2<0;0>:d r1.3<0>:ud"
+            }
+          }
+        },
+        {
+          "op": "Fp32ToBf16",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) mov (1|M0) r4.0<1>:bf r1.2<0;1,0>:f {A@1}"
+            }
+          }
+        },
+        {
+          "op": "FmaFp32",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) mad (1|M0) r6.0<1>:f r1.2<0;0>:f r3.0<0;0>:f r1.2<0>:f {Compacted,$0.dst}"
+            }
+          }
+        },
+        {
+          "op": "FmaFp64",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) mad (1|M0) r6.0<1>:df r1.1<0;0>:df r3.0<0;0>:df r1.1<0>:df {$0.dst}"
+            }
+          }
+        },
+        {
+          "op": "FmaFp16",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) mad (1|M0) r6.0<1>:hf r1.4<0;0>:hf r3.0<0;0>:hf r1.4<0>:hf {$0.dst}"
+            }
+          }
+        },
+        {
+          "op": "ReciprocalFp32",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) math.inv (1|M0) r6.0<1>:f r3.0<0;1,0>:f {$0.dst}"
+            }
+          }
+        },
+        {
+          "op": "SqrtFp32",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) math.sqt (1|M0) r6.0<1>:f r3.0<0;1,0>:f {$0.dst}"
+            }
+          }
+        },
+        {
+          "op": "Exp2Fp32",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) math.exp (1|M0) r6.0<1>:f r3.0<0;1,0>:f {$0.dst}"
+            }
+          }
+        },
+        {
+          "op": "Popcount",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) cbit (1|M0) r6.0<1>:ud r3.0<0;1,0>:ud {Compacted,$0.dst}"
+            }
+          }
+        },
+        {
+          "op": "Logic3",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) bfn.0x8F (1|M0) r6.0<1>:ud r3.0<0;0>:ud r1.2<0;0>:ud r4.2<0>:ud {I@1} // s0&s1|~s2"
+            }
+          }
+        },
+        {
+          "op": "AtomicAddFp32",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "send.ugm (32|M0) null r3 r7:2 0x0 0x08000593 {A@1,$0} // wr:4+2, rd:0; atomic_fadd.ugm.d32.a64"
+            }
+          }
+        },
+        {
+          "op": "AtomicAddFp64",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "send.ugm (32|M0) null r3 r7:4 0x0 0x08000793 {A@1,$0} // wr:4+4, rd:0; atomic_fadd.ugm.d64.a64"
+            }
+          }
+        },
+        {
+          "op": "AtomicMinFp32",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "send.ugm (32|M0) null r3 r7:2 0x0 0x08000595 {A@1,$0} // wr:4+2, rd:0; atomic_fmin.ugm.d32.a64"
+            }
+          }
+        },
+        {
+          "op": "AtomicMaxUint64",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "send.ugm (32|M0) null r3 r7:4 0x0 0x08000791 {A@1,$0} // wr:4+4, rd:0; atomic_umax.ugm.d64.a64"
+            }
+          }
         }
       ]
     },
@@ -3838,6 +8599,152 @@
           "lanes": 32,
           "tiles": []
         }
+      ],
+      "instructions": [
+        {
+          "op": "DotInt8",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "dp4a (32|M0) r3.0<1>:d 0:w r1.2<0;0>:d r1.3<0>:d"
+            }
+          }
+        },
+        {
+          "op": "DotUint8",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "dp4a (32|M0) r3.0<1>:d 0:w r1.2<0;0>:ud r1.3<0>:ud"
+            }
+          }
+        },
+        {
+          "op": "DotInt8Uint8",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "dp4a (32|M0) r3.0<1>:d 0:w r1.2<0;0>:d r1.3<0>:ud"
+            }
+          }
+        },
+        {
+          "op": "Fp32ToBf16",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) mov (1|M0) r4.0<1>:bf r1.2<0;1,0>:f {A@1}"
+            }
+          }
+        },
+        {
+          "op": "FmaFp32",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) mad (1|M0) r6.0<1>:f r1.2<0;0>:f r3.0<0;0>:f r1.2<0>:f {Compacted,$0.dst}"
+            }
+          }
+        },
+        {
+          "op": "FmaFp64",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) mad (1|M0) r6.0<1>:df r1.1<0;0>:df r3.0<0;0>:df r1.1<0>:df {$0.dst}"
+            }
+          }
+        },
+        {
+          "op": "FmaFp16",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) mad (1|M0) r6.0<1>:hf r1.4<0;0>:hf r3.0<0;0>:hf r1.4<0>:hf {$0.dst}"
+            }
+          }
+        },
+        {
+          "op": "ReciprocalFp32",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) math.inv (1|M0) r6.0<1>:f r3.0<0;1,0>:f {$0.dst}"
+            }
+          }
+        },
+        {
+          "op": "SqrtFp32",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) math.sqt (1|M0) r6.0<1>:f r3.0<0;1,0>:f {$0.dst}"
+            }
+          }
+        },
+        {
+          "op": "Exp2Fp32",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) math.exp (1|M0) r6.0<1>:f r3.0<0;1,0>:f {$0.dst}"
+            }
+          }
+        },
+        {
+          "op": "Popcount",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) cbit (1|M0) r6.0<1>:ud r3.0<0;1,0>:ud {Compacted,$0.dst}"
+            }
+          }
+        },
+        {
+          "op": "Logic3",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) bfn.0x8F (1|M0) r6.0<1>:ud r3.0<0;0>:ud r1.2<0;0>:ud r4.2<0>:ud {I@1} // s0&s1|~s2"
+            }
+          }
+        },
+        {
+          "op": "AtomicAddFp32",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "send.ugm (32|M0) null r3 r7:2 0x0 0x08000593 {A@1,$0} // wr:4+2, rd:0; atomic_fadd.ugm.d32.a64"
+            }
+          }
+        },
+        {
+          "op": "AtomicAddFp64",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "send.ugm (32|M0) null r3 r7:4 0x0 0x08000793 {A@1,$0} // wr:4+4, rd:0; atomic_fadd.ugm.d64.a64"
+            }
+          }
+        },
+        {
+          "op": "AtomicMinFp32",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "send.ugm (32|M0) null r3 r7:2 0x0 0x08000595 {A@1,$0} // wr:4+2, rd:0; atomic_fmin.ugm.d32.a64"
+            }
+          }
+        },
+        {
+          "op": "AtomicMaxUint64",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "send.ugm (32|M0) null r3 r7:4 0x0 0x08000791 {A@1,$0} // wr:4+4, rd:0; atomic_umax.ugm.d64.a64"
+            }
+          }
+        }
       ]
     },
     {
@@ -3926,6 +8833,152 @@
           "lanes": 32,
           "tiles": []
         }
+      ],
+      "instructions": [
+        {
+          "op": "DotInt8",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "dp4a (32|M0) r3.0<1>:d 0:w r1.2<0;0>:d r1.3<0>:d"
+            }
+          }
+        },
+        {
+          "op": "DotUint8",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "dp4a (32|M0) r3.0<1>:d 0:w r1.2<0;0>:ud r1.3<0>:ud"
+            }
+          }
+        },
+        {
+          "op": "DotInt8Uint8",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "dp4a (32|M0) r3.0<1>:d 0:w r1.2<0;0>:d r1.3<0>:ud"
+            }
+          }
+        },
+        {
+          "op": "Fp32ToBf16",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) mov (1|M0) r4.0<1>:bf r1.2<0;1,0>:f {A@1}"
+            }
+          }
+        },
+        {
+          "op": "FmaFp32",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) mad (1|M0) r6.0<1>:f r1.2<0;0>:f r3.0<0;0>:f r1.2<0>:f {Compacted,$0.dst}"
+            }
+          }
+        },
+        {
+          "op": "FmaFp64",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) mad (1|M0) r6.0<1>:df r1.1<0;0>:df r3.0<0;0>:df r1.1<0>:df {$0.dst}"
+            }
+          }
+        },
+        {
+          "op": "FmaFp16",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) mad (1|M0) r6.0<1>:hf r1.4<0;0>:hf r3.0<0;0>:hf r1.4<0>:hf {$0.dst}"
+            }
+          }
+        },
+        {
+          "op": "ReciprocalFp32",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) math.inv (1|M0) r6.0<1>:f r3.0<0;1,0>:f {$0.dst}"
+            }
+          }
+        },
+        {
+          "op": "SqrtFp32",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) math.sqt (1|M0) r6.0<1>:f r3.0<0;1,0>:f {$0.dst}"
+            }
+          }
+        },
+        {
+          "op": "Exp2Fp32",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) math.exp (1|M0) r6.0<1>:f r3.0<0;1,0>:f {$0.dst}"
+            }
+          }
+        },
+        {
+          "op": "Popcount",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) cbit (1|M0) r6.0<1>:ud r3.0<0;1,0>:ud {Compacted,$0.dst}"
+            }
+          }
+        },
+        {
+          "op": "Logic3",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) bfn.0x8F (1|M0) r6.0<1>:ud r3.0<0;0>:ud r1.2<0;0>:ud r4.2<0>:ud {I@1} // s0&s1|~s2"
+            }
+          }
+        },
+        {
+          "op": "AtomicAddFp32",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "send.ugm (32|M0) null r3 r7:2 0x0 0x08000593 {A@1,$0} // wr:4+2, rd:0; atomic_fadd.ugm.d32.a64"
+            }
+          }
+        },
+        {
+          "op": "AtomicAddFp64",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "send.ugm (32|M0) null r3 r7:4 0x0 0x08000793 {A@1,$0} // wr:4+4, rd:0; atomic_fadd.ugm.d64.a64"
+            }
+          }
+        },
+        {
+          "op": "AtomicMinFp32",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "send.ugm (32|M0) null r3 r7:2 0x0 0x08000595 {A@1,$0} // wr:4+2, rd:0; atomic_fmin.ugm.d32.a64"
+            }
+          }
+        },
+        {
+          "op": "AtomicMaxUint64",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "send.ugm (32|M0) null r3 r7:4 0x0 0x08000791 {A@1,$0} // wr:4+4, rd:0; atomic_umax.ugm.d64.a64"
+            }
+          }
+        }
       ]
     },
     {
@@ -4012,6 +9065,152 @@
         {
           "lanes": 32,
           "tiles": []
+        }
+      ],
+      "instructions": [
+        {
+          "op": "DotInt8",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "dp4a (32|M0) r3.0<1>:d 0:w r1.2<0;0>:d r1.3<0>:d"
+            }
+          }
+        },
+        {
+          "op": "DotUint8",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "dp4a (32|M0) r3.0<1>:d 0:w r1.2<0;0>:ud r1.3<0>:ud"
+            }
+          }
+        },
+        {
+          "op": "DotInt8Uint8",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "dp4a (32|M0) r3.0<1>:d 0:w r1.2<0;0>:d r1.3<0>:ud"
+            }
+          }
+        },
+        {
+          "op": "Fp32ToBf16",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) mov (1|M0) r4.0<1>:bf r1.2<0;1,0>:f {A@1}"
+            }
+          }
+        },
+        {
+          "op": "FmaFp32",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) mad (1|M0) r6.0<1>:f r1.2<0;0>:f r3.0<0;0>:f r1.2<0>:f {Compacted,$0.dst}"
+            }
+          }
+        },
+        {
+          "op": "FmaFp64",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) mad (1|M0) r6.0<1>:df r1.1<0;0>:df r3.0<0;0>:df r1.1<0>:df {$0.dst}"
+            }
+          }
+        },
+        {
+          "op": "FmaFp16",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) mad (1|M0) r6.0<1>:hf r1.4<0;0>:hf r3.0<0;0>:hf r1.4<0>:hf {$0.dst}"
+            }
+          }
+        },
+        {
+          "op": "ReciprocalFp32",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) math.inv (1|M0) r6.0<1>:f r3.0<0;1,0>:f {$0.dst}"
+            }
+          }
+        },
+        {
+          "op": "SqrtFp32",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) math.sqt (1|M0) r6.0<1>:f r3.0<0;1,0>:f {$0.dst}"
+            }
+          }
+        },
+        {
+          "op": "Exp2Fp32",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) math.exp (1|M0) r6.0<1>:f r3.0<0;1,0>:f {$0.dst}"
+            }
+          }
+        },
+        {
+          "op": "Popcount",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) cbit (1|M0) r6.0<1>:ud r3.0<0;1,0>:ud {Compacted,$0.dst}"
+            }
+          }
+        },
+        {
+          "op": "Logic3",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) bfn.0x8F (1|M0) r6.0<1>:ud r3.0<0;0>:ud r1.2<0;0>:ud r4.2<0>:ud {I@1} // s0&s1|~s2"
+            }
+          }
+        },
+        {
+          "op": "AtomicAddFp32",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "send.ugm (32|M0) null r3 r7:2 0x0 0x08000593 {A@1,$0} // wr:4+2, rd:0; atomic_fadd.ugm.d32.a64"
+            }
+          }
+        },
+        {
+          "op": "AtomicAddFp64",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "send.ugm (32|M0) null r3 r7:4 0x0 0x08000793 {A@1,$0} // wr:4+4, rd:0; atomic_fadd.ugm.d64.a64"
+            }
+          }
+        },
+        {
+          "op": "AtomicMinFp32",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "send.ugm (32|M0) null r3 r7:2 0x0 0x08000595 {A@1,$0} // wr:4+2, rd:0; atomic_fmin.ugm.d32.a64"
+            }
+          }
+        },
+        {
+          "op": "AtomicMaxUint64",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "send.ugm (32|M0) null r3 r7:4 0x0 0x08000791 {A@1,$0} // wr:4+4, rd:0; atomic_umax.ugm.d64.a64"
+            }
+          }
         }
       ]
     },
@@ -4102,6 +9301,152 @@
           "lanes": 32,
           "tiles": []
         }
+      ],
+      "instructions": [
+        {
+          "op": "DotInt8",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "dp4a (32|M0) r3.0<1>:d 0:w r1.2<0;0>:d r1.3<0>:d"
+            }
+          }
+        },
+        {
+          "op": "DotUint8",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "dp4a (32|M0) r3.0<1>:d 0:w r1.2<0;0>:ud r1.3<0>:ud"
+            }
+          }
+        },
+        {
+          "op": "DotInt8Uint8",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "dp4a (32|M0) r3.0<1>:d 0:w r1.2<0;0>:d r1.3<0>:ud"
+            }
+          }
+        },
+        {
+          "op": "Fp32ToBf16",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) mov (1|M0) r4.0<1>:bf r1.2<0;1,0>:f {A@1}"
+            }
+          }
+        },
+        {
+          "op": "FmaFp32",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) mad (1|M0) r6.0<1>:f r1.2<0;0>:f r3.0<0;0>:f r1.2<0>:f {Compacted,$0.dst}"
+            }
+          }
+        },
+        {
+          "op": "FmaFp64",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) mad (1|M0) r6.0<1>:df r1.1<0;0>:df r3.0<0;0>:df r1.1<0>:df {$0.dst}"
+            }
+          }
+        },
+        {
+          "op": "FmaFp16",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) mad (1|M0) r6.0<1>:hf r1.4<0;0>:hf r3.0<0;0>:hf r1.4<0>:hf {$0.dst}"
+            }
+          }
+        },
+        {
+          "op": "ReciprocalFp32",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) math.inv (1|M0) r6.0<1>:f r3.0<0;1,0>:f {$0.dst}"
+            }
+          }
+        },
+        {
+          "op": "SqrtFp32",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) math.sqt (1|M0) r6.0<1>:f r3.0<0;1,0>:f {$0.dst}"
+            }
+          }
+        },
+        {
+          "op": "Exp2Fp32",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) math.exp (1|M0) r6.0<1>:f r3.0<0;1,0>:f {$0.dst}"
+            }
+          }
+        },
+        {
+          "op": "Popcount",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) cbit (1|M0) r6.0<1>:ud r3.0<0;1,0>:ud {Compacted,$0.dst}"
+            }
+          }
+        },
+        {
+          "op": "Logic3",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) bfn.0x8F (1|M0) r6.0<1>:ud r3.0<0;0>:ud r1.2<0;0>:ud r4.2<0>:ud {I@1} // s0&s1|~s2"
+            }
+          }
+        },
+        {
+          "op": "AtomicAddFp32",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "send.ugm (32|M0) null r3 r7:2 0x0 0x08000593 {A@1,$0} // wr:4+2, rd:0; atomic_fadd.ugm.d32.a64"
+            }
+          }
+        },
+        {
+          "op": "AtomicAddFp64",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "send.ugm (32|M0) null r3 r7:4 0x0 0x08000793 {A@1,$0} // wr:4+4, rd:0; atomic_fadd.ugm.d64.a64"
+            }
+          }
+        },
+        {
+          "op": "AtomicMinFp32",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "send.ugm (32|M0) null r3 r7:2 0x0 0x08000595 {A@1,$0} // wr:4+2, rd:0; atomic_fmin.ugm.d32.a64"
+            }
+          }
+        },
+        {
+          "op": "AtomicMaxUint64",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "send.ugm (32|M0) null r3 r7:4 0x0 0x08000791 {A@1,$0} // wr:4+4, rd:0; atomic_umax.ugm.d64.a64"
+            }
+          }
+        }
       ]
     },
     {
@@ -4189,6 +9534,152 @@
         {
           "lanes": 32,
           "tiles": []
+        }
+      ],
+      "instructions": [
+        {
+          "op": "DotInt8",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "dp4a (32|M0) r3.0<1>:d 0:w r1.2<0;0>:d r1.3<0>:d"
+            }
+          }
+        },
+        {
+          "op": "DotUint8",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "dp4a (32|M0) r3.0<1>:d 0:w r1.2<0;0>:ud r1.3<0>:ud"
+            }
+          }
+        },
+        {
+          "op": "DotInt8Uint8",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "dp4a (32|M0) r3.0<1>:d 0:w r1.2<0;0>:d r1.3<0>:ud"
+            }
+          }
+        },
+        {
+          "op": "Fp32ToBf16",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) mov (1|M0) r4.0<1>:bf r1.2<0;1,0>:f {A@1}"
+            }
+          }
+        },
+        {
+          "op": "FmaFp32",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) mad (1|M0) r6.0<1>:f r1.2<0;0>:f r3.0<0;0>:f r1.2<0>:f {Compacted,$0.dst}"
+            }
+          }
+        },
+        {
+          "op": "FmaFp64",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) mad (1|M0) r6.0<1>:df r1.1<0;0>:df r3.0<0;0>:df r1.1<0>:df {$0.dst}"
+            }
+          }
+        },
+        {
+          "op": "FmaFp16",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) mad (1|M0) r6.0<1>:hf r1.4<0;0>:hf r3.0<0;0>:hf r1.4<0>:hf {$0.dst}"
+            }
+          }
+        },
+        {
+          "op": "ReciprocalFp32",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) math.inv (1|M0) r6.0<1>:f r3.0<0;1,0>:f {$0.dst}"
+            }
+          }
+        },
+        {
+          "op": "SqrtFp32",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) math.sqt (1|M0) r6.0<1>:f r3.0<0;1,0>:f {$0.dst}"
+            }
+          }
+        },
+        {
+          "op": "Exp2Fp32",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) math.exp (1|M0) r6.0<1>:f r3.0<0;1,0>:f {$0.dst}"
+            }
+          }
+        },
+        {
+          "op": "Popcount",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) cbit (1|M0) r6.0<1>:ud r3.0<0;1,0>:ud {Compacted,$0.dst}"
+            }
+          }
+        },
+        {
+          "op": "Logic3",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) bfn.0x8F (1|M0) r6.0<1>:ud r3.0<0;0>:ud r1.2<0;0>:ud r4.2<0>:ud {I@1} // s0&s1|~s2"
+            }
+          }
+        },
+        {
+          "op": "AtomicAddFp32",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "send.ugm (32|M0) null r3 r7:2 0x0 0x08000593 {A@1,$0} // wr:4+2, rd:0; atomic_fadd.ugm.d32.a64"
+            }
+          }
+        },
+        {
+          "op": "AtomicAddFp64",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "send.ugm (32|M0) null r3 r7:4 0x0 0x08000793 {A@1,$0} // wr:4+4, rd:0; atomic_fadd.ugm.d64.a64"
+            }
+          }
+        },
+        {
+          "op": "AtomicMinFp32",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "send.ugm (32|M0) null r3 r7:2 0x0 0x08000595 {A@1,$0} // wr:4+2, rd:0; atomic_fmin.ugm.d32.a64"
+            }
+          }
+        },
+        {
+          "op": "AtomicMaxUint64",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "send.ugm (32|M0) null r3 r7:4 0x0 0x08000791 {A@1,$0} // wr:4+4, rd:0; atomic_umax.ugm.d64.a64"
+            }
+          }
         }
       ]
     },
@@ -4282,6 +9773,152 @@
           "lanes": 32,
           "tiles": []
         }
+      ],
+      "instructions": [
+        {
+          "op": "DotInt8",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "dp4a (32|M0) r3.0<1>:d 0:w r1.2<0;0>:d r1.3<0>:d"
+            }
+          }
+        },
+        {
+          "op": "DotUint8",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "dp4a (32|M0) r3.0<1>:d 0:w r1.2<0;0>:ud r1.3<0>:ud"
+            }
+          }
+        },
+        {
+          "op": "DotInt8Uint8",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "dp4a (32|M0) r3.0<1>:d 0:w r1.2<0;0>:d r1.3<0>:ud"
+            }
+          }
+        },
+        {
+          "op": "Fp32ToBf16",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) mov (1|M0) r4.0<1>:bf r1.2<0;1,0>:f {A@1}"
+            }
+          }
+        },
+        {
+          "op": "FmaFp32",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) mad (1|M0) r6.0<1>:f r1.2<0;0>:f r3.0<0;0>:f r1.2<0>:f {Compacted,$0.dst}"
+            }
+          }
+        },
+        {
+          "op": "FmaFp64",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) mad (1|M0) r6.0<1>:df r1.1<0;0>:df r3.0<0;0>:df r1.1<0>:df {$0.dst}"
+            }
+          }
+        },
+        {
+          "op": "FmaFp16",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) mad (1|M0) r6.0<1>:hf r1.4<0;0>:hf r3.0<0;0>:hf r1.4<0>:hf {$0.dst}"
+            }
+          }
+        },
+        {
+          "op": "ReciprocalFp32",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) math.inv (1|M0) r6.0<1>:f r3.0<0;1,0>:f {$0.dst}"
+            }
+          }
+        },
+        {
+          "op": "SqrtFp32",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) math.sqt (1|M0) r6.0<1>:f r3.0<0;1,0>:f {$0.dst}"
+            }
+          }
+        },
+        {
+          "op": "Exp2Fp32",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) math.exp (1|M0) r6.0<1>:f r3.0<0;1,0>:f {$0.dst}"
+            }
+          }
+        },
+        {
+          "op": "Popcount",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) cbit (1|M0) r6.0<1>:ud r3.0<0;1,0>:ud {Compacted,$0.dst}"
+            }
+          }
+        },
+        {
+          "op": "Logic3",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) bfn.0x8F (1|M0) r6.0<1>:ud r3.0<0;0>:ud r1.2<0;0>:ud r4.2<0>:ud {I@1} // s0&s1|~s2"
+            }
+          }
+        },
+        {
+          "op": "AtomicAddFp32",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "send.ugm (32|M0) null r3 r7:2 0x0 0x08000593 {A@1,$0} // wr:4+2, rd:0; atomic_fadd.ugm.d32.a64"
+            }
+          }
+        },
+        {
+          "op": "AtomicAddFp64",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "send.ugm (32|M0) null r3 r7:4 0x0 0x08000793 {A@1,$0} // wr:4+4, rd:0; atomic_fadd.ugm.d64.a64"
+            }
+          }
+        },
+        {
+          "op": "AtomicMinFp32",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "send.ugm (32|M0) null r3 r7:2 0x0 0x08000595 {A@1,$0} // wr:4+2, rd:0; atomic_fmin.ugm.d32.a64"
+            }
+          }
+        },
+        {
+          "op": "AtomicMaxUint64",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "send.ugm (32|M0) null r3 r7:4 0x0 0x08000791 {A@1,$0} // wr:4+4, rd:0; atomic_umax.ugm.d64.a64"
+            }
+          }
+        }
       ]
     },
     {
@@ -4370,6 +10007,152 @@
           "lanes": 32,
           "tiles": []
         }
+      ],
+      "instructions": [
+        {
+          "op": "DotInt8",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "dp4a (32|M0) r3.0<1>:d 0:w r1.2<0;0>:d r1.3<0>:d"
+            }
+          }
+        },
+        {
+          "op": "DotUint8",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "dp4a (32|M0) r3.0<1>:d 0:w r1.2<0;0>:ud r1.3<0>:ud"
+            }
+          }
+        },
+        {
+          "op": "DotInt8Uint8",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "dp4a (32|M0) r3.0<1>:d 0:w r1.2<0;0>:d r1.3<0>:ud"
+            }
+          }
+        },
+        {
+          "op": "Fp32ToBf16",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) mov (1|M0) r4.0<1>:bf r1.2<0;1,0>:f {A@1}"
+            }
+          }
+        },
+        {
+          "op": "FmaFp32",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) mad (1|M0) r6.0<1>:f r1.2<0;0>:f r3.0<0;0>:f r1.2<0>:f {Compacted,$0.dst}"
+            }
+          }
+        },
+        {
+          "op": "FmaFp64",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) mad (1|M0) r6.0<1>:df r1.1<0;0>:df r3.0<0;0>:df r1.1<0>:df {$0.dst}"
+            }
+          }
+        },
+        {
+          "op": "FmaFp16",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) mad (1|M0) r6.0<1>:hf r1.4<0;0>:hf r3.0<0;0>:hf r1.4<0>:hf {$0.dst}"
+            }
+          }
+        },
+        {
+          "op": "ReciprocalFp32",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) math.inv (1|M0) r6.0<1>:f r3.0<0;1,0>:f {$0.dst}"
+            }
+          }
+        },
+        {
+          "op": "SqrtFp32",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) math.sqt (1|M0) r6.0<1>:f r3.0<0;1,0>:f {$0.dst}"
+            }
+          }
+        },
+        {
+          "op": "Exp2Fp32",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) math.exp (1|M0) r6.0<1>:f r3.0<0;1,0>:f {$0.dst}"
+            }
+          }
+        },
+        {
+          "op": "Popcount",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) cbit (1|M0) r6.0<1>:ud r3.0<0;1,0>:ud {Compacted,$0.dst}"
+            }
+          }
+        },
+        {
+          "op": "Logic3",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) bfn.0x8F (1|M0) r6.0<1>:ud r3.0<0;0>:ud r1.2<0;0>:ud r4.2<0>:ud {I@1} // s0&s1|~s2"
+            }
+          }
+        },
+        {
+          "op": "AtomicAddFp32",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "send.ugm (32|M0) null r3 r7:2 0x0 0x08000593 {A@1,$0} // wr:4+2, rd:0; atomic_fadd.ugm.d32.a64"
+            }
+          }
+        },
+        {
+          "op": "AtomicAddFp64",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "send.ugm (32|M0) null r3 r7:4 0x0 0x08000793 {A@1,$0} // wr:4+4, rd:0; atomic_fadd.ugm.d64.a64"
+            }
+          }
+        },
+        {
+          "op": "AtomicMinFp32",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "send.ugm (32|M0) null r3 r7:2 0x0 0x08000595 {A@1,$0} // wr:4+2, rd:0; atomic_fmin.ugm.d32.a64"
+            }
+          }
+        },
+        {
+          "op": "AtomicMaxUint64",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "send.ugm (32|M0) null r3 r7:4 0x0 0x08000791 {A@1,$0} // wr:4+4, rd:0; atomic_umax.ugm.d64.a64"
+            }
+          }
+        }
       ]
     },
     {
@@ -4457,6 +10240,152 @@
         {
           "lanes": 32,
           "tiles": []
+        }
+      ],
+      "instructions": [
+        {
+          "op": "DotInt8",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "dp4a (32|M0) r3.0<1>:d 0:w r1.2<0;0>:d r1.3<0>:d"
+            }
+          }
+        },
+        {
+          "op": "DotUint8",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "dp4a (32|M0) r3.0<1>:d 0:w r1.2<0;0>:ud r1.3<0>:ud"
+            }
+          }
+        },
+        {
+          "op": "DotInt8Uint8",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "dp4a (32|M0) r3.0<1>:d 0:w r1.2<0;0>:d r1.3<0>:ud"
+            }
+          }
+        },
+        {
+          "op": "Fp32ToBf16",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) mov (1|M0) r4.0<1>:bf r1.2<0;1,0>:f {A@1}"
+            }
+          }
+        },
+        {
+          "op": "FmaFp32",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) mad (1|M0) r6.0<1>:f r1.2<0;0>:f r3.0<0;0>:f r1.2<0>:f {Compacted,$0.dst}"
+            }
+          }
+        },
+        {
+          "op": "FmaFp64",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) mad (1|M0) r6.0<1>:df r1.1<0;0>:df r3.0<0;0>:df r1.1<0>:df {$0.dst}"
+            }
+          }
+        },
+        {
+          "op": "FmaFp16",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) mad (1|M0) r6.0<1>:hf r1.4<0;0>:hf r3.0<0;0>:hf r1.4<0>:hf {$0.dst}"
+            }
+          }
+        },
+        {
+          "op": "ReciprocalFp32",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) math.inv (1|M0) r6.0<1>:f r3.0<0;1,0>:f {$0.dst}"
+            }
+          }
+        },
+        {
+          "op": "SqrtFp32",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) math.sqt (1|M0) r6.0<1>:f r3.0<0;1,0>:f {$0.dst}"
+            }
+          }
+        },
+        {
+          "op": "Exp2Fp32",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) math.exp (1|M0) r6.0<1>:f r3.0<0;1,0>:f {$0.dst}"
+            }
+          }
+        },
+        {
+          "op": "Popcount",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) cbit (1|M0) r6.0<1>:ud r3.0<0;1,0>:ud {Compacted,$0.dst}"
+            }
+          }
+        },
+        {
+          "op": "Logic3",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) bfn.0x8F (1|M0) r6.0<1>:ud r3.0<0;0>:ud r1.2<0;0>:ud r4.2<0>:ud {I@1} // s0&s1|~s2"
+            }
+          }
+        },
+        {
+          "op": "AtomicAddFp32",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "send.ugm (32|M0) null r3 r7:2 0x0 0x08000593 {A@1,$0} // wr:4+2, rd:0; atomic_fadd.ugm.d32.a64"
+            }
+          }
+        },
+        {
+          "op": "AtomicAddFp64",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "send.ugm (32|M0) null r3 r7:4 0x0 0x08000793 {A@1,$0} // wr:4+4, rd:0; atomic_fadd.ugm.d64.a64"
+            }
+          }
+        },
+        {
+          "op": "AtomicMinFp32",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "send.ugm (32|M0) null r3 r7:2 0x0 0x08000595 {A@1,$0} // wr:4+2, rd:0; atomic_fmin.ugm.d32.a64"
+            }
+          }
+        },
+        {
+          "op": "AtomicMaxUint64",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "send.ugm (32|M0) null r3 r7:4 0x0 0x08000791 {A@1,$0} // wr:4+4, rd:0; atomic_umax.ugm.d64.a64"
+            }
+          }
         }
       ]
     },
@@ -4548,6 +10477,152 @@
         {
           "lanes": 32,
           "tiles": []
+        }
+      ],
+      "instructions": [
+        {
+          "op": "DotInt8",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "dp4a (32|M0) r3.0<1>:d 0:w r1.2<0;0>:d r1.3<0>:d"
+            }
+          }
+        },
+        {
+          "op": "DotUint8",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "dp4a (32|M0) r3.0<1>:d 0:w r1.2<0;0>:ud r1.3<0>:ud"
+            }
+          }
+        },
+        {
+          "op": "DotInt8Uint8",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "dp4a (32|M0) r3.0<1>:d 0:w r1.2<0;0>:d r1.3<0>:ud"
+            }
+          }
+        },
+        {
+          "op": "Fp32ToBf16",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) mov (1|M0) r4.0<1>:bf r1.2<0;1,0>:f {A@1}"
+            }
+          }
+        },
+        {
+          "op": "FmaFp32",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) mad (1|M0) r6.0<1>:f r1.2<0;0>:f r3.0<0;0>:f r1.2<0>:f {Compacted,$0.dst}"
+            }
+          }
+        },
+        {
+          "op": "FmaFp64",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) mad (1|M0) r6.0<1>:df r1.1<0;0>:df r3.0<0;0>:df r1.1<0>:df {$0.dst}"
+            }
+          }
+        },
+        {
+          "op": "FmaFp16",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) mad (1|M0) r6.0<1>:hf r1.4<0;0>:hf r3.0<0;0>:hf r1.4<0>:hf {$0.dst}"
+            }
+          }
+        },
+        {
+          "op": "ReciprocalFp32",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) math.inv (1|M0) r6.0<1>:f r3.0<0;1,0>:f {$0.dst}"
+            }
+          }
+        },
+        {
+          "op": "SqrtFp32",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) math.sqt (1|M0) r6.0<1>:f r3.0<0;1,0>:f {$0.dst}"
+            }
+          }
+        },
+        {
+          "op": "Exp2Fp32",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) math.exp (1|M0) r6.0<1>:f r3.0<0;1,0>:f {$0.dst}"
+            }
+          }
+        },
+        {
+          "op": "Popcount",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) cbit (1|M0) r6.0<1>:ud r3.0<0;1,0>:ud {Compacted,$0.dst}"
+            }
+          }
+        },
+        {
+          "op": "Logic3",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) bfn.0x8F (1|M0) r6.0<1>:ud r3.0<0;0>:ud r1.2<0;0>:ud r4.2<0>:ud {I@1} // s0&s1|~s2"
+            }
+          }
+        },
+        {
+          "op": "AtomicAddFp32",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "send.ugm (32|M0) null r3 r7:2 0x0 0x08000593 {A@1,$0} // wr:4+2, rd:0; atomic_fadd.ugm.d32.a64"
+            }
+          }
+        },
+        {
+          "op": "AtomicAddFp64",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "send.ugm (32|M0) null r3 r7:4 0x0 0x08000793 {A@1,$0} // wr:4+4, rd:0; atomic_fadd.ugm.d64.a64"
+            }
+          }
+        },
+        {
+          "op": "AtomicMinFp32",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "send.ugm (32|M0) null r3 r7:2 0x0 0x08000595 {A@1,$0} // wr:4+2, rd:0; atomic_fmin.ugm.d32.a64"
+            }
+          }
+        },
+        {
+          "op": "AtomicMaxUint64",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "send.ugm (32|M0) null r3 r7:4 0x0 0x08000791 {A@1,$0} // wr:4+4, rd:0; atomic_umax.ugm.d64.a64"
+            }
+          }
         }
       ]
     },
@@ -4644,6 +10719,152 @@
         {
           "lanes": 32,
           "tiles": []
+        }
+      ],
+      "instructions": [
+        {
+          "op": "DotInt8",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "dp4a (32|M0) r3.0<1>:d 0:w r1.6<0;0>:d r1.7<0>:d"
+            }
+          }
+        },
+        {
+          "op": "DotUint8",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "dp4a (32|M0) r3.0<1>:d 0:w r1.6<0;0>:ud r1.7<0>:ud"
+            }
+          }
+        },
+        {
+          "op": "DotInt8Uint8",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "dp4a (32|M0) r3.0<1>:d 0:w r1.6<0;0>:d r1.7<0>:ud"
+            }
+          }
+        },
+        {
+          "op": "Fp32ToBf16",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) mov (1|M0) r4.0<1>:bf r1.6<0;1,0>:f {A@1}"
+            }
+          }
+        },
+        {
+          "op": "FmaFp32",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) mad (1|M0) r6.0<1>:f r1.6<0;0>:f r3.0<0;0>:f r1.6<0>:f {$0.dst}"
+            }
+          }
+        },
+        {
+          "op": "FmaFp64",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) mad (1|M0) r6.0<1>:df r1.3<0;0>:df r3.0<0;0>:df r1.3<0>:df {$0.dst}"
+            }
+          }
+        },
+        {
+          "op": "FmaFp16",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) mad (1|M0) r6.0<1>:hf r1.12<0;0>:hf r3.0<0;0>:hf r1.12<0>:hf {$0.dst}"
+            }
+          }
+        },
+        {
+          "op": "ReciprocalFp32",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) math.inv (1|M0) r6.0<1>:f r3.0<0;1,0>:f {$0.dst}"
+            }
+          }
+        },
+        {
+          "op": "SqrtFp32",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) math.sqt (1|M0) r6.0<1>:f r3.0<0;1,0>:f {$0.dst}"
+            }
+          }
+        },
+        {
+          "op": "Exp2Fp32",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) math.exp (1|M0) r6.0<1>:f r3.0<0;1,0>:f {$0.dst}"
+            }
+          }
+        },
+        {
+          "op": "Popcount",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) cbit (1|M0) r6.0<1>:ud r3.0<0;1,0>:ud {$0.dst}"
+            }
+          }
+        },
+        {
+          "op": "Logic3",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) bfn.0x8F (1|M0) r6.0<1>:ud r3.0<0;0>:ud r1.6<0;0>:ud r4.2<0>:ud {I@1} // s0&s1|~s2"
+            }
+          }
+        },
+        {
+          "op": "AtomicAddFp32",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "sendg.ugm (32|M0) null r3:4 r7:2 0x9013 {A@1,$0} // rd:0 B; atomic_fadd.ugm.d32.a64 [src0]"
+            }
+          }
+        },
+        {
+          "op": "AtomicAddFp64",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "sendg.ugm (32|M0) null r3:4 r7:4 0x9813 {A@1,$0} // rd:0 B; atomic_fadd.ugm.d64.a64 [src0]"
+            }
+          }
+        },
+        {
+          "op": "AtomicMinFp32",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "sendg.ugm (32|M0) null r3:4 r7:2 0x9015 {A@1,$0} // rd:0 B; atomic_fmin.ugm.d32.a64 [src0]"
+            }
+          }
+        },
+        {
+          "op": "AtomicMaxUint64",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "sendg.ugm (32|M0) null r3:4 r7:4 0x9811 {I@1,$0} // rd:0 B; atomic_umax.ugm.d64.a64 [src0]"
+            }
+          }
         }
       ]
     },
@@ -4743,6 +10964,152 @@
           "lanes": 32,
           "tiles": []
         }
+      ],
+      "instructions": [
+        {
+          "op": "DotInt8",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "dp4a (32|M0) r3.0<1>:d 0:w r1.6<0;0>:d r1.7<0>:d"
+            }
+          }
+        },
+        {
+          "op": "DotUint8",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "dp4a (32|M0) r3.0<1>:d 0:w r1.6<0;0>:ud r1.7<0>:ud"
+            }
+          }
+        },
+        {
+          "op": "DotInt8Uint8",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "dp4a (32|M0) r3.0<1>:d 0:w r1.6<0;0>:d r1.7<0>:ud"
+            }
+          }
+        },
+        {
+          "op": "Fp32ToBf16",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) mov (1|M0) r4.0<1>:bf r1.6<0;1,0>:f {A@1}"
+            }
+          }
+        },
+        {
+          "op": "FmaFp32",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) mad (1|M0) r6.0<1>:f r1.6<0;0>:f r3.0<0;0>:f r1.6<0>:f {$0.dst}"
+            }
+          }
+        },
+        {
+          "op": "FmaFp64",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) mad (1|M0) r6.0<1>:df r1.3<0;0>:df r3.0<0;0>:df r1.3<0>:df {$0.dst}"
+            }
+          }
+        },
+        {
+          "op": "FmaFp16",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) mad (1|M0) r6.0<1>:hf r1.12<0;0>:hf r3.0<0;0>:hf r1.12<0>:hf {$0.dst}"
+            }
+          }
+        },
+        {
+          "op": "ReciprocalFp32",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) math.inv (1|M0) r6.0<1>:f r3.0<0;1,0>:f {$0.dst}"
+            }
+          }
+        },
+        {
+          "op": "SqrtFp32",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) math.sqt (1|M0) r6.0<1>:f r3.0<0;1,0>:f {$0.dst}"
+            }
+          }
+        },
+        {
+          "op": "Exp2Fp32",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) math.exp (1|M0) r6.0<1>:f r3.0<0;1,0>:f {$0.dst}"
+            }
+          }
+        },
+        {
+          "op": "Popcount",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) cbit (1|M0) r6.0<1>:ud r3.0<0;1,0>:ud {$0.dst}"
+            }
+          }
+        },
+        {
+          "op": "Logic3",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) bfn.0x8F (1|M0) r6.0<1>:ud r3.0<0;0>:ud r1.6<0;0>:ud r4.2<0>:ud {I@1} // s0&s1|~s2"
+            }
+          }
+        },
+        {
+          "op": "AtomicAddFp32",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "sendg.ugm (32|M0) null r3:4 r7:2 0x9013 {A@1,$0} // rd:0 B; atomic_fadd.ugm.d32.a64 [src0]"
+            }
+          }
+        },
+        {
+          "op": "AtomicAddFp64",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "sendg.ugm (32|M0) null r3:4 r7:4 0x9813 {A@1,$0} // rd:0 B; atomic_fadd.ugm.d64.a64 [src0]"
+            }
+          }
+        },
+        {
+          "op": "AtomicMinFp32",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "sendg.ugm (32|M0) null r3:4 r7:2 0x9015 {A@1,$0} // rd:0 B; atomic_fmin.ugm.d32.a64 [src0]"
+            }
+          }
+        },
+        {
+          "op": "AtomicMaxUint64",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "sendg.ugm (32|M0) null r3:4 r7:4 0x9811 {I@1,$0} // rd:0 B; atomic_umax.ugm.d64.a64 [src0]"
+            }
+          }
+        }
       ]
     },
     {
@@ -4835,6 +11202,152 @@
         {
           "lanes": 32,
           "tiles": []
+        }
+      ],
+      "instructions": [
+        {
+          "op": "DotInt8",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "dp4a (32|M0) r3.0<1>:d 0:w r1.6<0;0>:d r1.7<0>:d"
+            }
+          }
+        },
+        {
+          "op": "DotUint8",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "dp4a (32|M0) r3.0<1>:d 0:w r1.6<0;0>:ud r1.7<0>:ud"
+            }
+          }
+        },
+        {
+          "op": "DotInt8Uint8",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "dp4a (32|M0) r3.0<1>:d 0:w r1.6<0;0>:d r1.7<0>:ud"
+            }
+          }
+        },
+        {
+          "op": "Fp32ToBf16",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) mov (1|M0) r4.0<1>:bf r1.6<0;1,0>:f {A@1}"
+            }
+          }
+        },
+        {
+          "op": "FmaFp32",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) mad (1|M0) r6.0<1>:f r1.6<0;0>:f r3.0<0;0>:f r1.6<0>:f {$0.dst}"
+            }
+          }
+        },
+        {
+          "op": "FmaFp64",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) mad (1|M0) r6.0<1>:df r1.3<0;0>:df r3.0<0;0>:df r1.3<0>:df {$0.dst}"
+            }
+          }
+        },
+        {
+          "op": "FmaFp16",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) mad (1|M0) r6.0<1>:hf r1.12<0;0>:hf r3.0<0;0>:hf r1.12<0>:hf {$0.dst}"
+            }
+          }
+        },
+        {
+          "op": "ReciprocalFp32",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) math.inv (1|M0) r6.0<1>:f r3.0<0;1,0>:f {$0.dst}"
+            }
+          }
+        },
+        {
+          "op": "SqrtFp32",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) math.sqt (1|M0) r6.0<1>:f r3.0<0;1,0>:f {$0.dst}"
+            }
+          }
+        },
+        {
+          "op": "Exp2Fp32",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) math.exp (1|M0) r6.0<1>:f r3.0<0;1,0>:f {$0.dst}"
+            }
+          }
+        },
+        {
+          "op": "Popcount",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) cbit (1|M0) r6.0<1>:ud r3.0<0;1,0>:ud {$0.dst}"
+            }
+          }
+        },
+        {
+          "op": "Logic3",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "(W) bfn.0x8F (1|M0) r6.0<1>:ud r3.0<0;0>:ud r1.6<0;0>:ud r4.2<0>:ud {I@1} // s0&s1|~s2"
+            }
+          }
+        },
+        {
+          "op": "AtomicAddFp32",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "sendg.ugm (32|M0) null r3:4 r7:2 0x9013 {A@1,$0} // rd:0 B; atomic_fadd.ugm.d32.a64 [src0]"
+            }
+          }
+        },
+        {
+          "op": "AtomicAddFp64",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "sendg.ugm (32|M0) null r3:4 r7:4 0x9813 {A@1,$0} // rd:0 B; atomic_fadd.ugm.d64.a64 [src0]"
+            }
+          }
+        },
+        {
+          "op": "AtomicMinFp32",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "sendg.ugm (32|M0) null r3:4 r7:2 0x9015 {A@1,$0} // rd:0 B; atomic_fmin.ugm.d32.a64 [src0]"
+            }
+          }
+        },
+        {
+          "op": "AtomicMaxUint64",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "sendg.ugm (32|M0) null r3:4 r7:4 0x9811 {I@1,$0} // rd:0 B; atomic_umax.ugm.d64.a64 [src0]"
+            }
+          }
         }
       ]
     }

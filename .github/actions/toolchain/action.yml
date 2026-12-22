@@ -2,7 +2,7 @@ name: toolchain
 description: Installs the compilers for one platform and names them for the prober
 inputs:
   platform:
-    description: rocm, cuda, intel or axera
+    description: rocm, cuda, intel, axera or metal
     required: true
 runs:
   using: composite
@@ -18,8 +18,9 @@ runs:
         echo "deb [signed-by=/etc/apt/keyrings/llvm.asc] https://apt.llvm.org/$VERSION_CODENAME/ llvm-toolchain-$VERSION_CODENAME-$MAJOR main" \
           | sudo tee /etc/apt/sources.list.d/llvm.list
         sudo apt-get update -q
-        sudo apt-get install -y -q --no-install-recommends "clang-$MAJOR"
+        sudo apt-get install -y -q --no-install-recommends "clang-$MAJOR" "llvm-$MAJOR"
         echo "CLANG=/usr/bin/clang-$MAJOR" >> "$GITHUB_ENV"
+        echo "LLVM_MCA=/usr/bin/llvm-mca-$MAJOR" >> "$GITHUB_ENV"
     - if: inputs.platform == 'cuda'
       shell: bash
       env:
@@ -83,3 +84,12 @@ runs:
         python3 -m venv env
         env/bin/pip install -q --extra-index-url https://download.pytorch.org/whl/cpu "./$wheel[cpu]"
         echo "AXNN_PYTHON=$PWD/env/bin/python3" >> "$GITHUB_ENV"
+    - if: inputs.platform == 'metal'
+      shell: bash
+      env:
+        XCODE: '26.3'
+      run: |
+        set -euo pipefail
+        export DEVELOPER_DIR="/Applications/Xcode_$XCODE.app/Contents/Developer"
+        xcrun metal --version || xcodebuild -downloadComponent MetalToolchain
+        echo "DEVELOPER_DIR=$DEVELOPER_DIR" >> "$GITHUB_ENV"
