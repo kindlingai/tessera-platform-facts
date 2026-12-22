@@ -1,7 +1,7 @@
 //! Writes the facts as Rust tables.
 
 use crate::facts::{Fact, Facts, Instruction, Tile};
-use crate::{axera, cuda, intel, rocm};
+use crate::{axera, cuda, intel, metal, rocm};
 
 /// A chip that has a row in a Rust table.
 pub trait Row {
@@ -194,6 +194,29 @@ impl Row for intel::Chip {
             fact(&self.registers, grf),
             fact(&self.large_registers, grf),
             instructions(&self.instructions, unit)
+        )
+    }
+}
+
+impl Row for metal::Chip {
+    const TYPE: &str = "Metal";
+    const USES: &str = "Fact, Instruction, Metal, Op";
+    const TABLE: &str = "METAL";
+
+    fn key(&self) -> &str {
+        &self.arch
+    }
+
+    fn row(&self) -> String {
+        format!(
+            "    Metal {{
+        arch: {:?},
+        group_bytes: {},
+        kernels: {},
+    }},\n",
+            self.arch,
+            number(&self.group_bytes),
+            instructions(&self.kernels, usize::to_string)
         )
     }
 }

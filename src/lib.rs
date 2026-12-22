@@ -9,11 +9,14 @@ mod cuda;
 #[rustfmt::skip]
 mod intel;
 #[rustfmt::skip]
+mod metal;
+#[rustfmt::skip]
 mod rocm;
 
 pub use axera::{AXERA, AXERA_TOOLCHAIN};
 pub use cuda::{CUDA, CUDA_TOOLCHAIN};
 pub use intel::{INTEL, INTEL_TOOLCHAIN};
+pub use metal::{METAL, METAL_TOOLCHAIN};
 pub use rocm::{ROCM, ROCM_TOOLCHAIN};
 
 /// The Axera facts with the simulator output that supports each one.
@@ -22,6 +25,8 @@ pub const AXERA_JSON: &str = include_str!("../facts/axera.json");
 pub const CUDA_JSON: &str = include_str!("../facts/cuda.json");
 /// The Intel facts with the compiler output that supports each one.
 pub const INTEL_JSON: &str = include_str!("../facts/intel.json");
+/// The Metal facts with the compiler output that supports each one.
+pub const METAL_JSON: &str = include_str!("../facts/metal.json");
 /// The ROCm facts with the compiler output that supports each one.
 pub const ROCM_JSON: &str = include_str!("../facts/rocm.json");
 
@@ -158,6 +163,14 @@ pub enum Op {
     MessageBarrier,
     /// Lets the next kernel start before this one ends.
     DependentLaunch,
+    /// An 8x8 matrix product through the Metal matrix types.
+    MatrixFp32,
+    MatrixFp16,
+    MatrixBf16,
+    /// A 16x16x16 matrix product through the Metal 4 tensor operations.
+    MatrixTensorFp16,
+    /// Reads a value from any lane.
+    LaneShuffle,
 }
 
 /// Whether a chip has one instruction for an operation.
@@ -313,6 +326,32 @@ pub fn intel(device_id: u32) -> impl Iterator<Item = &'static Intel> {
     INTEL
         .iter()
         .filter(move |c| c.device_ids.contains(&device_id))
+}
+
+/// One Apple chip.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct Metal {
+    /// The compiler's name, such as `applegpu_g15s`.
+    pub arch: &'static str,
+    /// The most group memory one kernel may declare, in bytes.
+    pub group_bytes: Fact<usize>,
+    /// The machine code bytes of a small kernel for each operation.
+    ///
+    /// A known size shows that the compiler accepts the operation. It does not
+    /// show that the chip has one instruction for it, because the toolchain
+    /// has no disassembler.
+    pub kernels: &'static [Instruction<usize>],
+}
+
+impl Metal {
+    pub fn kernel(&self, op: Op) -> Fact<usize> {
+        answer(self.kernels, op)
+    }
+}
+
+/// The facts for one chip, such as `applegpu_g15s`.
+pub fn metal(arch: &str) -> Option<&'static Metal> {
+    METAL.iter().find(|c| c.arch == arch)
 }
 
 /// The type of a matmul operand on an Axera chip.
