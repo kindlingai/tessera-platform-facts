@@ -91,8 +91,8 @@ const KERNELS: [Kernel; 12] = [
     ),
 ];
 
-const TENSOR: &str =
-    "constexpr auto shape = matmul2d_descriptor(16, 16, 16, false, false, false);
+const TENSOR: &str = "using namespace mpp::tensor_ops;
+    constexpr auto shape = matmul2d_descriptor(16, 16, 16, false, false, false);
     matmul2d<shape, execution_simdgroups<1>> multiply;
     using extents = dextents<int32_t, 2>;
     tensor<device half, extents, tensor_inline> a(p, extents(16, 16));
