@@ -335,7 +335,8 @@ pub struct Metal {
     pub arch: &'static str,
     /// The most group memory one kernel may declare, in bytes.
     pub group_bytes: Fact<usize>,
-    /// The machine code bytes of a small kernel for each operation.
+    /// The machine code bytes of a small kernel for each operation. The size
+    /// includes a fixed part of more than 1000 bytes.
     ///
     /// A known size shows that the compiler accepts the operation. It does not
     /// show that the chip has one instruction for it, because the toolchain
@@ -446,6 +447,13 @@ mod tests {
         assert_eq!(has("gfx1151", Op::Fp8ToFp32), Some(false));
         let chip = rocm("gfx1201").expect("gfx1201 is in the table");
         assert_eq!(chip.instruction(Op::BulkCopy), Fact::Undetermined);
+    }
+
+    #[test]
+    fn metal_kernels_depend_on_the_chip() {
+        let size = |arch, op| metal(arch).and_then(|c| c.kernel(op).known());
+        assert_eq!(size("applegpu_g13s", Op::AtomicMaxUint64), None);
+        assert!(size("applegpu_g15s", Op::AtomicMaxUint64).is_some());
     }
 
     #[test]

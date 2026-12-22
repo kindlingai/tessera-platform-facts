@@ -12,6 +12,11 @@ pub fn path(variable: &str) -> String {
 
 /// Standard output then standard error, or the first error message.
 pub fn run(path: &str, args: &[&str], input: &str) -> Result<String, String> {
+    output(path, args, input).map_err(|text| first_error(&text))
+}
+
+/// Standard output then standard error, for success and for failure.
+pub fn output(path: &str, args: &[&str], input: &str) -> Result<String, String> {
     let mut child = Command::new(path)
         .args(args)
         .stdin(Stdio::piped())
@@ -30,7 +35,7 @@ pub fn run(path: &str, args: &[&str], input: &str) -> Result<String, String> {
     text.push_str(&String::from_utf8_lossy(&output.stderr));
     match output.status.success() {
         true => Ok(text),
-        false => Err(first_error(&text)),
+        false => Err(text),
     }
 }
 

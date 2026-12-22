@@ -1,0 +1,1668 @@
+{
+  "toolchain": "metal 32023.864",
+  "chips": [
+    {
+      "arch": "applegpu_g13g",
+      "group_bytes": {
+        "known": {
+          "value": 32768,
+          "evidence": "32784 bytes: cannot emit pipeline"
+        }
+      },
+      "kernels": [
+        {
+          "op": "MatrixFp32",
+          "fact": {
+            "known": {
+              "value": 1472,
+              "evidence": "compiles"
+            }
+          }
+        },
+        {
+          "op": "MatrixFp16",
+          "fact": {
+            "known": {
+              "value": 1472,
+              "evidence": "compiles"
+            }
+          }
+        },
+        {
+          "op": "MatrixBf16",
+          "fact": {
+            "known": {
+              "value": 1648,
+              "evidence": "compiles"
+            }
+          }
+        },
+        {
+          "op": "MatrixTensorFp16",
+          "fact": {
+            "known": {
+              "value": 2176,
+              "evidence": "compiles"
+            }
+          }
+        },
+        {
+          "op": "Fp32ToBf16",
+          "fact": {
+            "known": {
+              "value": 1488,
+              "evidence": "compiles"
+            }
+          }
+        },
+        {
+          "op": "AtomicAddFp32",
+          "fact": {
+            "known": {
+              "value": 1456,
+              "evidence": "compiles"
+            }
+          }
+        },
+        {
+          "op": "AtomicMaxUint64",
+          "fact": {
+            "unsupported": {
+              "evidence": "Unsupported float atomic operation for given target."
+            }
+          }
+        },
+        {
+          "op": "Popcount",
+          "fact": {
+            "known": {
+              "value": 1376,
+              "evidence": "compiles"
+            }
+          }
+        },
+        {
+          "op": "MulInt64",
+          "fact": {
+            "known": {
+              "value": 1408,
+              "evidence": "compiles"
+            }
+          }
+        },
+        {
+          "op": "ReduceFp32",
+          "fact": {
+            "known": {
+              "value": 1376,
+              "evidence": "compiles"
+            }
+          }
+        },
+        {
+          "op": "ReduceInt32",
+          "fact": {
+            "known": {
+              "value": 1376,
+              "evidence": "compiles"
+            }
+          }
+        },
+        {
+          "op": "LaneShuffle",
+          "fact": {
+            "known": {
+              "value": 1488,
+              "evidence": "compiles"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "arch": "applegpu_g13s",
+      "group_bytes": {
+        "known": {
+          "value": 32768,
+          "evidence": "32784 bytes: cannot emit pipeline"
+        }
+      },
+      "kernels": [
+        {
+          "op": "MatrixFp32",
+          "fact": {
+            "known": {
+              "value": 1472,
+              "evidence": "compiles"
+            }
+          }
+        },
+        {
+          "op": "MatrixFp16",
+          "fact": {
+            "known": {
+              "value": 1472,
+              "evidence": "compiles"
+            }
+          }
+        },
+        {
+          "op": "MatrixBf16",
+          "fact": {
+            "known": {
+              "value": 1648,
+              "evidence": "compiles"
+            }
+          }
+        },
+        {
+          "op": "MatrixTensorFp16",
+          "fact": {
+            "known": {
+              "value": 2176,
+              "evidence": "compiles"
+            }
+          }
+        },
+        {
+          "op": "Fp32ToBf16",
+          "fact": {
+            "known": {
+              "value": 1488,
+              "evidence": "compiles"
+            }
+          }
+        },
+        {
+          "op": "AtomicAddFp32",
+          "fact": {
+            "known": {
+              "value": 1456,
+              "evidence": "compiles"
+            }
+          }
+        },
+        {
+          "op": "AtomicMaxUint64",
+          "fact": {
+            "unsupported": {
+              "evidence": "Unsupported float atomic operation for given target."
+            }
+          }
+        },
+        {
+          "op": "Popcount",
+          "fact": {
+            "known": {
+              "value": 1376,
+              "evidence": "compiles"
+            }
+          }
+        },
+        {
+          "op": "MulInt64",
+          "fact": {
+            "known": {
+              "value": 1408,
+              "evidence": "compiles"
+            }
+          }
+        },
+        {
+          "op": "ReduceFp32",
+          "fact": {
+            "known": {
+              "value": 1376,
+              "evidence": "compiles"
+            }
+          }
+        },
+        {
+          "op": "ReduceInt32",
+          "fact": {
+            "known": {
+              "value": 1376,
+              "evidence": "compiles"
+            }
+          }
+        },
+        {
+          "op": "LaneShuffle",
+          "fact": {
+            "known": {
+              "value": 1488,
+              "evidence": "compiles"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "arch": "applegpu_g13d",
+      "group_bytes": {
+        "known": {
+          "value": 32768,
+          "evidence": "32784 bytes: cannot emit pipeline"
+        }
+      },
+      "kernels": [
+        {
+          "op": "MatrixFp32",
+          "fact": {
+            "known": {
+              "value": 1472,
+              "evidence": "compiles"
+            }
+          }
+        },
+        {
+          "op": "MatrixFp16",
+          "fact": {
+            "known": {
+              "value": 1472,
+              "evidence": "compiles"
+            }
+          }
+        },
+        {
+          "op": "MatrixBf16",
+          "fact": {
+            "known": {
+              "value": 1648,
+              "evidence": "compiles"
+            }
+          }
+        },
+        {
+          "op": "MatrixTensorFp16",
+          "fact": {
+            "known": {
+              "value": 2176,
+              "evidence": "compiles"
+            }
+          }
+        },
+        {
+          "op": "Fp32ToBf16",
+          "fact": {
+            "known": {
+              "value": 1488,
+              "evidence": "compiles"
+            }
+          }
+        },
+        {
+          "op": "AtomicAddFp32",
+          "fact": {
+            "known": {
+              "value": 1456,
+              "evidence": "compiles"
+            }
+          }
+        },
+        {
+          "op": "AtomicMaxUint64",
+          "fact": {
+            "unsupported": {
+              "evidence": "Unsupported float atomic operation for given target."
+            }
+          }
+        },
+        {
+          "op": "Popcount",
+          "fact": {
+            "known": {
+              "value": 1376,
+              "evidence": "compiles"
+            }
+          }
+        },
+        {
+          "op": "MulInt64",
+          "fact": {
+            "known": {
+              "value": 1408,
+              "evidence": "compiles"
+            }
+          }
+        },
+        {
+          "op": "ReduceFp32",
+          "fact": {
+            "known": {
+              "value": 1376,
+              "evidence": "compiles"
+            }
+          }
+        },
+        {
+          "op": "ReduceInt32",
+          "fact": {
+            "known": {
+              "value": 1376,
+              "evidence": "compiles"
+            }
+          }
+        },
+        {
+          "op": "LaneShuffle",
+          "fact": {
+            "known": {
+              "value": 1488,
+              "evidence": "compiles"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "arch": "applegpu_g14g",
+      "group_bytes": {
+        "known": {
+          "value": 32768,
+          "evidence": "32784 bytes: cannot emit pipeline"
+        }
+      },
+      "kernels": [
+        {
+          "op": "MatrixFp32",
+          "fact": {
+            "known": {
+              "value": 1472,
+              "evidence": "compiles"
+            }
+          }
+        },
+        {
+          "op": "MatrixFp16",
+          "fact": {
+            "known": {
+              "value": 1472,
+              "evidence": "compiles"
+            }
+          }
+        },
+        {
+          "op": "MatrixBf16",
+          "fact": {
+            "known": {
+              "value": 1648,
+              "evidence": "compiles"
+            }
+          }
+        },
+        {
+          "op": "MatrixTensorFp16",
+          "fact": {
+            "known": {
+              "value": 2176,
+              "evidence": "compiles"
+            }
+          }
+        },
+        {
+          "op": "Fp32ToBf16",
+          "fact": {
+            "known": {
+              "value": 1488,
+              "evidence": "compiles"
+            }
+          }
+        },
+        {
+          "op": "AtomicAddFp32",
+          "fact": {
+            "known": {
+              "value": 1456,
+              "evidence": "compiles"
+            }
+          }
+        },
+        {
+          "op": "AtomicMaxUint64",
+          "fact": {
+            "known": {
+              "value": 1568,
+              "evidence": "compiles"
+            }
+          }
+        },
+        {
+          "op": "Popcount",
+          "fact": {
+            "known": {
+              "value": 1376,
+              "evidence": "compiles"
+            }
+          }
+        },
+        {
+          "op": "MulInt64",
+          "fact": {
+            "known": {
+              "value": 1408,
+              "evidence": "compiles"
+            }
+          }
+        },
+        {
+          "op": "ReduceFp32",
+          "fact": {
+            "known": {
+              "value": 1376,
+              "evidence": "compiles"
+            }
+          }
+        },
+        {
+          "op": "ReduceInt32",
+          "fact": {
+            "known": {
+              "value": 1376,
+              "evidence": "compiles"
+            }
+          }
+        },
+        {
+          "op": "LaneShuffle",
+          "fact": {
+            "known": {
+              "value": 1488,
+              "evidence": "compiles"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "arch": "applegpu_g14s",
+      "group_bytes": {
+        "known": {
+          "value": 32768,
+          "evidence": "32784 bytes: cannot emit pipeline"
+        }
+      },
+      "kernels": [
+        {
+          "op": "MatrixFp32",
+          "fact": {
+            "known": {
+              "value": 1472,
+              "evidence": "compiles"
+            }
+          }
+        },
+        {
+          "op": "MatrixFp16",
+          "fact": {
+            "known": {
+              "value": 1472,
+              "evidence": "compiles"
+            }
+          }
+        },
+        {
+          "op": "MatrixBf16",
+          "fact": {
+            "known": {
+              "value": 1648,
+              "evidence": "compiles"
+            }
+          }
+        },
+        {
+          "op": "MatrixTensorFp16",
+          "fact": {
+            "known": {
+              "value": 2176,
+              "evidence": "compiles"
+            }
+          }
+        },
+        {
+          "op": "Fp32ToBf16",
+          "fact": {
+            "known": {
+              "value": 1488,
+              "evidence": "compiles"
+            }
+          }
+        },
+        {
+          "op": "AtomicAddFp32",
+          "fact": {
+            "known": {
+              "value": 1392,
+              "evidence": "compiles"
+            }
+          }
+        },
+        {
+          "op": "AtomicMaxUint64",
+          "fact": {
+            "known": {
+              "value": 1568,
+              "evidence": "compiles"
+            }
+          }
+        },
+        {
+          "op": "Popcount",
+          "fact": {
+            "known": {
+              "value": 1376,
+              "evidence": "compiles"
+            }
+          }
+        },
+        {
+          "op": "MulInt64",
+          "fact": {
+            "known": {
+              "value": 1408,
+              "evidence": "compiles"
+            }
+          }
+        },
+        {
+          "op": "ReduceFp32",
+          "fact": {
+            "known": {
+              "value": 1376,
+              "evidence": "compiles"
+            }
+          }
+        },
+        {
+          "op": "ReduceInt32",
+          "fact": {
+            "known": {
+              "value": 1376,
+              "evidence": "compiles"
+            }
+          }
+        },
+        {
+          "op": "LaneShuffle",
+          "fact": {
+            "known": {
+              "value": 1488,
+              "evidence": "compiles"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "arch": "applegpu_g14d",
+      "group_bytes": {
+        "known": {
+          "value": 32768,
+          "evidence": "32784 bytes: cannot emit pipeline"
+        }
+      },
+      "kernels": [
+        {
+          "op": "MatrixFp32",
+          "fact": {
+            "known": {
+              "value": 1472,
+              "evidence": "compiles"
+            }
+          }
+        },
+        {
+          "op": "MatrixFp16",
+          "fact": {
+            "known": {
+              "value": 1472,
+              "evidence": "compiles"
+            }
+          }
+        },
+        {
+          "op": "MatrixBf16",
+          "fact": {
+            "known": {
+              "value": 1648,
+              "evidence": "compiles"
+            }
+          }
+        },
+        {
+          "op": "MatrixTensorFp16",
+          "fact": {
+            "known": {
+              "value": 2176,
+              "evidence": "compiles"
+            }
+          }
+        },
+        {
+          "op": "Fp32ToBf16",
+          "fact": {
+            "known": {
+              "value": 1488,
+              "evidence": "compiles"
+            }
+          }
+        },
+        {
+          "op": "AtomicAddFp32",
+          "fact": {
+            "known": {
+              "value": 1392,
+              "evidence": "compiles"
+            }
+          }
+        },
+        {
+          "op": "AtomicMaxUint64",
+          "fact": {
+            "known": {
+              "value": 1568,
+              "evidence": "compiles"
+            }
+          }
+        },
+        {
+          "op": "Popcount",
+          "fact": {
+            "known": {
+              "value": 1376,
+              "evidence": "compiles"
+            }
+          }
+        },
+        {
+          "op": "MulInt64",
+          "fact": {
+            "known": {
+              "value": 1408,
+              "evidence": "compiles"
+            }
+          }
+        },
+        {
+          "op": "ReduceFp32",
+          "fact": {
+            "known": {
+              "value": 1376,
+              "evidence": "compiles"
+            }
+          }
+        },
+        {
+          "op": "ReduceInt32",
+          "fact": {
+            "known": {
+              "value": 1376,
+              "evidence": "compiles"
+            }
+          }
+        },
+        {
+          "op": "LaneShuffle",
+          "fact": {
+            "known": {
+              "value": 1488,
+              "evidence": "compiles"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "arch": "applegpu_g15g",
+      "group_bytes": {
+        "known": {
+          "value": 32768,
+          "evidence": "32784 bytes: cannot emit pipeline"
+        }
+      },
+      "kernels": [
+        {
+          "op": "MatrixFp32",
+          "fact": {
+            "known": {
+              "value": 1984,
+              "evidence": "compiles"
+            }
+          }
+        },
+        {
+          "op": "MatrixFp16",
+          "fact": {
+            "known": {
+              "value": 1984,
+              "evidence": "compiles"
+            }
+          }
+        },
+        {
+          "op": "MatrixBf16",
+          "fact": {
+            "known": {
+              "value": 2000,
+              "evidence": "compiles"
+            }
+          }
+        },
+        {
+          "op": "MatrixTensorFp16",
+          "fact": {
+            "known": {
+              "value": 3408,
+              "evidence": "compiles"
+            }
+          }
+        },
+        {
+          "op": "Fp32ToBf16",
+          "fact": {
+            "known": {
+              "value": 1536,
+              "evidence": "compiles"
+            }
+          }
+        },
+        {
+          "op": "AtomicAddFp32",
+          "fact": {
+            "known": {
+              "value": 1520,
+              "evidence": "compiles"
+            }
+          }
+        },
+        {
+          "op": "AtomicMaxUint64",
+          "fact": {
+            "known": {
+              "value": 1696,
+              "evidence": "compiles"
+            }
+          }
+        },
+        {
+          "op": "Popcount",
+          "fact": {
+            "known": {
+              "value": 1536,
+              "evidence": "compiles"
+            }
+          }
+        },
+        {
+          "op": "MulInt64",
+          "fact": {
+            "known": {
+              "value": 1584,
+              "evidence": "compiles"
+            }
+          }
+        },
+        {
+          "op": "ReduceFp32",
+          "fact": {
+            "known": {
+              "value": 1536,
+              "evidence": "compiles"
+            }
+          }
+        },
+        {
+          "op": "ReduceInt32",
+          "fact": {
+            "known": {
+              "value": 1536,
+              "evidence": "compiles"
+            }
+          }
+        },
+        {
+          "op": "LaneShuffle",
+          "fact": {
+            "known": {
+              "value": 1664,
+              "evidence": "compiles"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "arch": "applegpu_g15s",
+      "group_bytes": {
+        "known": {
+          "value": 32768,
+          "evidence": "32784 bytes: cannot emit pipeline"
+        }
+      },
+      "kernels": [
+        {
+          "op": "MatrixFp32",
+          "fact": {
+            "known": {
+              "value": 1984,
+              "evidence": "compiles"
+            }
+          }
+        },
+        {
+          "op": "MatrixFp16",
+          "fact": {
+            "known": {
+              "value": 1984,
+              "evidence": "compiles"
+            }
+          }
+        },
+        {
+          "op": "MatrixBf16",
+          "fact": {
+            "known": {
+              "value": 2000,
+              "evidence": "compiles"
+            }
+          }
+        },
+        {
+          "op": "MatrixTensorFp16",
+          "fact": {
+            "known": {
+              "value": 3328,
+              "evidence": "compiles"
+            }
+          }
+        },
+        {
+          "op": "Fp32ToBf16",
+          "fact": {
+            "known": {
+              "value": 1520,
+              "evidence": "compiles"
+            }
+          }
+        },
+        {
+          "op": "AtomicAddFp32",
+          "fact": {
+            "known": {
+              "value": 1504,
+              "evidence": "compiles"
+            }
+          }
+        },
+        {
+          "op": "AtomicMaxUint64",
+          "fact": {
+            "known": {
+              "value": 1680,
+              "evidence": "compiles"
+            }
+          }
+        },
+        {
+          "op": "Popcount",
+          "fact": {
+            "known": {
+              "value": 1520,
+              "evidence": "compiles"
+            }
+          }
+        },
+        {
+          "op": "MulInt64",
+          "fact": {
+            "known": {
+              "value": 1568,
+              "evidence": "compiles"
+            }
+          }
+        },
+        {
+          "op": "ReduceFp32",
+          "fact": {
+            "known": {
+              "value": 1520,
+              "evidence": "compiles"
+            }
+          }
+        },
+        {
+          "op": "ReduceInt32",
+          "fact": {
+            "known": {
+              "value": 1520,
+              "evidence": "compiles"
+            }
+          }
+        },
+        {
+          "op": "LaneShuffle",
+          "fact": {
+            "known": {
+              "value": 1632,
+              "evidence": "compiles"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "arch": "applegpu_g15d",
+      "group_bytes": {
+        "known": {
+          "value": 32768,
+          "evidence": "32784 bytes: cannot emit pipeline"
+        }
+      },
+      "kernels": [
+        {
+          "op": "MatrixFp32",
+          "fact": {
+            "known": {
+              "value": 1984,
+              "evidence": "compiles"
+            }
+          }
+        },
+        {
+          "op": "MatrixFp16",
+          "fact": {
+            "known": {
+              "value": 1984,
+              "evidence": "compiles"
+            }
+          }
+        },
+        {
+          "op": "MatrixBf16",
+          "fact": {
+            "known": {
+              "value": 2000,
+              "evidence": "compiles"
+            }
+          }
+        },
+        {
+          "op": "MatrixTensorFp16",
+          "fact": {
+            "known": {
+              "value": 3328,
+              "evidence": "compiles"
+            }
+          }
+        },
+        {
+          "op": "Fp32ToBf16",
+          "fact": {
+            "known": {
+              "value": 1520,
+              "evidence": "compiles"
+            }
+          }
+        },
+        {
+          "op": "AtomicAddFp32",
+          "fact": {
+            "known": {
+              "value": 1504,
+              "evidence": "compiles"
+            }
+          }
+        },
+        {
+          "op": "AtomicMaxUint64",
+          "fact": {
+            "known": {
+              "value": 1680,
+              "evidence": "compiles"
+            }
+          }
+        },
+        {
+          "op": "Popcount",
+          "fact": {
+            "known": {
+              "value": 1520,
+              "evidence": "compiles"
+            }
+          }
+        },
+        {
+          "op": "MulInt64",
+          "fact": {
+            "known": {
+              "value": 1568,
+              "evidence": "compiles"
+            }
+          }
+        },
+        {
+          "op": "ReduceFp32",
+          "fact": {
+            "known": {
+              "value": 1520,
+              "evidence": "compiles"
+            }
+          }
+        },
+        {
+          "op": "ReduceInt32",
+          "fact": {
+            "known": {
+              "value": 1520,
+              "evidence": "compiles"
+            }
+          }
+        },
+        {
+          "op": "LaneShuffle",
+          "fact": {
+            "known": {
+              "value": 1632,
+              "evidence": "compiles"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "arch": "applegpu_g16g",
+      "group_bytes": {
+        "known": {
+          "value": 32768,
+          "evidence": "32784 bytes: cannot emit pipeline"
+        }
+      },
+      "kernels": [
+        {
+          "op": "MatrixFp32",
+          "fact": {
+            "known": {
+              "value": 1984,
+              "evidence": "compiles"
+            }
+          }
+        },
+        {
+          "op": "MatrixFp16",
+          "fact": {
+            "known": {
+              "value": 1984,
+              "evidence": "compiles"
+            }
+          }
+        },
+        {
+          "op": "MatrixBf16",
+          "fact": {
+            "known": {
+              "value": 2000,
+              "evidence": "compiles"
+            }
+          }
+        },
+        {
+          "op": "MatrixTensorFp16",
+          "fact": {
+            "known": {
+              "value": 3328,
+              "evidence": "compiles"
+            }
+          }
+        },
+        {
+          "op": "Fp32ToBf16",
+          "fact": {
+            "known": {
+              "value": 1520,
+              "evidence": "compiles"
+            }
+          }
+        },
+        {
+          "op": "AtomicAddFp32",
+          "fact": {
+            "known": {
+              "value": 1504,
+              "evidence": "compiles"
+            }
+          }
+        },
+        {
+          "op": "AtomicMaxUint64",
+          "fact": {
+            "known": {
+              "value": 1680,
+              "evidence": "compiles"
+            }
+          }
+        },
+        {
+          "op": "Popcount",
+          "fact": {
+            "known": {
+              "value": 1520,
+              "evidence": "compiles"
+            }
+          }
+        },
+        {
+          "op": "MulInt64",
+          "fact": {
+            "known": {
+              "value": 1568,
+              "evidence": "compiles"
+            }
+          }
+        },
+        {
+          "op": "ReduceFp32",
+          "fact": {
+            "known": {
+              "value": 1520,
+              "evidence": "compiles"
+            }
+          }
+        },
+        {
+          "op": "ReduceInt32",
+          "fact": {
+            "known": {
+              "value": 1520,
+              "evidence": "compiles"
+            }
+          }
+        },
+        {
+          "op": "LaneShuffle",
+          "fact": {
+            "known": {
+              "value": 1632,
+              "evidence": "compiles"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "arch": "applegpu_g16s",
+      "group_bytes": {
+        "known": {
+          "value": 32768,
+          "evidence": "32784 bytes: cannot emit pipeline"
+        }
+      },
+      "kernels": [
+        {
+          "op": "MatrixFp32",
+          "fact": {
+            "known": {
+              "value": 1984,
+              "evidence": "compiles"
+            }
+          }
+        },
+        {
+          "op": "MatrixFp16",
+          "fact": {
+            "known": {
+              "value": 1984,
+              "evidence": "compiles"
+            }
+          }
+        },
+        {
+          "op": "MatrixBf16",
+          "fact": {
+            "known": {
+              "value": 2000,
+              "evidence": "compiles"
+            }
+          }
+        },
+        {
+          "op": "MatrixTensorFp16",
+          "fact": {
+            "known": {
+              "value": 3328,
+              "evidence": "compiles"
+            }
+          }
+        },
+        {
+          "op": "Fp32ToBf16",
+          "fact": {
+            "known": {
+              "value": 1520,
+              "evidence": "compiles"
+            }
+          }
+        },
+        {
+          "op": "AtomicAddFp32",
+          "fact": {
+            "known": {
+              "value": 1504,
+              "evidence": "compiles"
+            }
+          }
+        },
+        {
+          "op": "AtomicMaxUint64",
+          "fact": {
+            "known": {
+              "value": 1680,
+              "evidence": "compiles"
+            }
+          }
+        },
+        {
+          "op": "Popcount",
+          "fact": {
+            "known": {
+              "value": 1520,
+              "evidence": "compiles"
+            }
+          }
+        },
+        {
+          "op": "MulInt64",
+          "fact": {
+            "known": {
+              "value": 1568,
+              "evidence": "compiles"
+            }
+          }
+        },
+        {
+          "op": "ReduceFp32",
+          "fact": {
+            "known": {
+              "value": 1520,
+              "evidence": "compiles"
+            }
+          }
+        },
+        {
+          "op": "ReduceInt32",
+          "fact": {
+            "known": {
+              "value": 1520,
+              "evidence": "compiles"
+            }
+          }
+        },
+        {
+          "op": "LaneShuffle",
+          "fact": {
+            "known": {
+              "value": 1632,
+              "evidence": "compiles"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "arch": "applegpu_g17p",
+      "group_bytes": {
+        "known": {
+          "value": 32768,
+          "evidence": "32784 bytes: cannot emit pipeline"
+        }
+      },
+      "kernels": [
+        {
+          "op": "MatrixFp32",
+          "fact": {
+            "known": {
+              "value": 1984,
+              "evidence": "compiles"
+            }
+          }
+        },
+        {
+          "op": "MatrixFp16",
+          "fact": {
+            "known": {
+              "value": 1984,
+              "evidence": "compiles"
+            }
+          }
+        },
+        {
+          "op": "MatrixBf16",
+          "fact": {
+            "known": {
+              "value": 2000,
+              "evidence": "compiles"
+            }
+          }
+        },
+        {
+          "op": "MatrixTensorFp16",
+          "fact": {
+            "known": {
+              "value": 3328,
+              "evidence": "compiles"
+            }
+          }
+        },
+        {
+          "op": "Fp32ToBf16",
+          "fact": {
+            "known": {
+              "value": 1520,
+              "evidence": "compiles"
+            }
+          }
+        },
+        {
+          "op": "AtomicAddFp32",
+          "fact": {
+            "known": {
+              "value": 1504,
+              "evidence": "compiles"
+            }
+          }
+        },
+        {
+          "op": "AtomicMaxUint64",
+          "fact": {
+            "known": {
+              "value": 1680,
+              "evidence": "compiles"
+            }
+          }
+        },
+        {
+          "op": "Popcount",
+          "fact": {
+            "known": {
+              "value": 1520,
+              "evidence": "compiles"
+            }
+          }
+        },
+        {
+          "op": "MulInt64",
+          "fact": {
+            "known": {
+              "value": 1568,
+              "evidence": "compiles"
+            }
+          }
+        },
+        {
+          "op": "ReduceFp32",
+          "fact": {
+            "known": {
+              "value": 1520,
+              "evidence": "compiles"
+            }
+          }
+        },
+        {
+          "op": "ReduceInt32",
+          "fact": {
+            "known": {
+              "value": 1520,
+              "evidence": "compiles"
+            }
+          }
+        },
+        {
+          "op": "LaneShuffle",
+          "fact": {
+            "known": {
+              "value": 1632,
+              "evidence": "compiles"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "arch": "applegpu_g17g",
+      "group_bytes": {
+        "known": {
+          "value": 32768,
+          "evidence": "32784 bytes: cannot emit pipeline"
+        }
+      },
+      "kernels": [
+        {
+          "op": "MatrixFp32",
+          "fact": {
+            "known": {
+              "value": 2016,
+              "evidence": "compiles"
+            }
+          }
+        },
+        {
+          "op": "MatrixFp16",
+          "fact": {
+            "known": {
+              "value": 2000,
+              "evidence": "compiles"
+            }
+          }
+        },
+        {
+          "op": "MatrixBf16",
+          "fact": {
+            "known": {
+              "value": 2016,
+              "evidence": "compiles"
+            }
+          }
+        },
+        {
+          "op": "MatrixTensorFp16",
+          "fact": {
+            "known": {
+              "value": 3088,
+              "evidence": "compiles"
+            }
+          }
+        },
+        {
+          "op": "Fp32ToBf16",
+          "fact": {
+            "known": {
+              "value": 1520,
+              "evidence": "compiles"
+            }
+          }
+        },
+        {
+          "op": "AtomicAddFp32",
+          "fact": {
+            "known": {
+              "value": 1504,
+              "evidence": "compiles"
+            }
+          }
+        },
+        {
+          "op": "AtomicMaxUint64",
+          "fact": {
+            "known": {
+              "value": 1680,
+              "evidence": "compiles"
+            }
+          }
+        },
+        {
+          "op": "Popcount",
+          "fact": {
+            "known": {
+              "value": 1520,
+              "evidence": "compiles"
+            }
+          }
+        },
+        {
+          "op": "MulInt64",
+          "fact": {
+            "known": {
+              "value": 1568,
+              "evidence": "compiles"
+            }
+          }
+        },
+        {
+          "op": "ReduceFp32",
+          "fact": {
+            "known": {
+              "value": 1520,
+              "evidence": "compiles"
+            }
+          }
+        },
+        {
+          "op": "ReduceInt32",
+          "fact": {
+            "known": {
+              "value": 1520,
+              "evidence": "compiles"
+            }
+          }
+        },
+        {
+          "op": "LaneShuffle",
+          "fact": {
+            "known": {
+              "value": 1632,
+              "evidence": "compiles"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "arch": "applegpu_g17s",
+      "group_bytes": {
+        "known": {
+          "value": 32768,
+          "evidence": "32784 bytes: cannot emit pipeline"
+        }
+      },
+      "kernels": [
+        {
+          "op": "MatrixFp32",
+          "fact": {
+            "known": {
+              "value": 2016,
+              "evidence": "compiles"
+            }
+          }
+        },
+        {
+          "op": "MatrixFp16",
+          "fact": {
+            "known": {
+              "value": 2000,
+              "evidence": "compiles"
+            }
+          }
+        },
+        {
+          "op": "MatrixBf16",
+          "fact": {
+            "known": {
+              "value": 2016,
+              "evidence": "compiles"
+            }
+          }
+        },
+        {
+          "op": "MatrixTensorFp16",
+          "fact": {
+            "known": {
+              "value": 3088,
+              "evidence": "compiles"
+            }
+          }
+        },
+        {
+          "op": "Fp32ToBf16",
+          "fact": {
+            "known": {
+              "value": 1520,
+              "evidence": "compiles"
+            }
+          }
+        },
+        {
+          "op": "AtomicAddFp32",
+          "fact": {
+            "known": {
+              "value": 1504,
+              "evidence": "compiles"
+            }
+          }
+        },
+        {
+          "op": "AtomicMaxUint64",
+          "fact": {
+            "known": {
+              "value": 1680,
+              "evidence": "compiles"
+            }
+          }
+        },
+        {
+          "op": "Popcount",
+          "fact": {
+            "known": {
+              "value": 1520,
+              "evidence": "compiles"
+            }
+          }
+        },
+        {
+          "op": "MulInt64",
+          "fact": {
+            "known": {
+              "value": 1568,
+              "evidence": "compiles"
+            }
+          }
+        },
+        {
+          "op": "ReduceFp32",
+          "fact": {
+            "known": {
+              "value": 1520,
+              "evidence": "compiles"
+            }
+          }
+        },
+        {
+          "op": "ReduceInt32",
+          "fact": {
+            "known": {
+              "value": 1520,
+              "evidence": "compiles"
+            }
+          }
+        },
+        {
+          "op": "LaneShuffle",
+          "fact": {
+            "known": {
+              "value": 1632,
+              "evidence": "compiles"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

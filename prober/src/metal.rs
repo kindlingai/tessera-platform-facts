@@ -153,18 +153,23 @@ impl Library {
             "-o",
             &output,
         ];
-        tool::run("xcrun", &args, "").map_err(|e| reason(&e))?;
+        tool::output("xcrun", &args, "").map_err(|e| reason(&e))?;
         let object = tool::run("xcrun", &["metal-readobj", "--all", &output], "");
         let object = object.unwrap_or_else(|e| panic!("{arch}: {e}"));
         Ok(code_bytes(&object).unwrap_or_else(|| panic!("{arch}: no code size in {object}")))
     }
 }
 
-/// The line that gives the known reason, without its file paths.
+/// The known reason, without the file paths before it. The compiler also gives
+/// a general error after a refusal, so refusals come first.
 fn reason(error: &str) -> String {
-    let known = [&NOT_TARGETS[..], &REFUSALS, &TOO_LARGE].concat();
-    let line = error.lines().find(|l| known.iter().any(|k| l.contains(k)));
-    line.unwrap_or(error).trim().to_string()
+    for known in [&REFUSALS[..], &NOT_TARGETS, &TOO_LARGE].concat() {
+        if let Some(at) = error.find(known) {
+            let line = error[at..].lines().next().expect("the text has a line");
+            return line.trim().to_string();
+        }
+    }
+    error.trim().to_string()
 }
 
 /// The size of the section that holds the machine code.
@@ -279,6 +284,13 @@ pub fn probe() -> Facts<Chip> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn a_refusal_comes_before_the_general_error() {
+        let refusal = REFUSALS[0];
+        let error = format!("nt: error: plugin '/x' cannot emit pipeline\nnt: note: {refusal}.\n");
+        assert_eq!(reason(&error), format!("{refusal}."));
+    }
 
     #[test]
     fn the_code_size_is_from_the_compute_section() {
