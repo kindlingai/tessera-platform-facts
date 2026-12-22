@@ -1,16 +1,75 @@
-//! Probes for AMD chips.
+//! Probes for AMD chips, through LLVM.
 
-use crate::clang::Clang;
-use crate::facts::{Chip, Fact, Facts, Mode, Registers, Tile};
-use std::sync::atomic::{AtomicUsize, Ordering};
+use crate::facts::{self, Fact, Facts, Tile, check_forms};
+use crate::tool::{self, parallel};
+use serde::{Deserialize, Serialize};
+
+const TARGET: &str = "--target=amdgcn-amd-amdhsa";
+
+/// The errors that name a missing feature.
+const REFUSALS: [&str; 2] = ["needs target feature", "Cannot select: intrinsic"];
+
+#[derive(Clone, Copy, Debug, PartialEq, Serialize, Deserialize)]
+pub struct Registers {
+    pub total: usize,
+    pub granule: usize,
+    pub waves: usize,
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+pub struct Mode {
+    pub lanes: usize,
+    pub registers: Fact<Registers>,
+    pub tiles: Vec<Tile>,
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+pub struct Chip {
+    pub arch: String,
+    pub default_lanes: Fact<usize>,
+    pub group_bytes: Fact<usize>,
+    pub modes: Vec<Mode>,
+}
+
+struct Clang {
+    path: String,
+}
+
+impl Clang {
+    /// The LLVM version, as `22.1.8`.
+    fn version(&self) -> String {
+        let out = tool::run(&self.path, &["-dumpversion"], "");
+        out.expect("clang -dumpversion failed").trim().to_string()
+    }
+
+    /// Every chip the compiler names, without the generic targets.
+    fn chips(&self) -> Vec<String> {
+        let out = tool::run(&self.path, &[TARGET, "--print-supported-cpus"], "");
+        let text = out.expect("clang does not list its chips");
+        let mut chips = Vec::new();
+        for word in text.lines().map(str::trim) {
+            if word.starts_with("gfx") && !word.contains('-') {
+                chips.push(word.to_string());
+            }
+        }
+        assert!(!chips.is_empty(), "clang lists no amdgcn chips:\n{text}");
+        chips
+    }
+
+    /// Compiles to assembly. This runs instruction selection.
+    fn assembly(&self, chip: &str, flags: &[&str], source: &str) -> Result<String, String> {
+        let cpu = format!("-mcpu={chip}");
+        let mut args = vec![TARGET, &cpu, "-nogpulib", "-O2", "-fno-crash-diagnostics"];
+        args.extend_from_slice(flags);
+        args.extend_from_slice(&["-x", "c", "-S", "-o", "-", "-"]);
+        tool::run(&self.path, &args, source)
+    }
+}
 
 /// The external call keeps the register count symbolic, so LLVM prints the
 /// limits it compares the count with.
 const CALLS: &str = "void other(void);
 __attribute__((amdgpu_kernel)) void k(void) { other(); }";
-
-/// More group memory than any chip has.
-const TOO_MUCH_GROUP: usize = 1 << 30;
 
 /// A matrix multiply builtin and its operand types.
 struct Wmma {
@@ -102,52 +161,16 @@ const WMMA: [Wmma; 10] = [
 ];
 
 /// Probes every chip the compiler names.
-pub fn probe(clang: &Clang) -> Facts {
-    let chips = parallel(&clang.chips(), |arch| chip(clang, arch.clone()));
-    let facts = Facts {
-        llvm: clang.version(),
+pub fn probe() -> Facts<Chip> {
+    let clang = Clang {
+        path: tool::path("CLANG"),
+    };
+    let chips = parallel(&clang.chips(), |arch| chip(&clang, arch.clone()));
+    let modes = chips.iter().flat_map(|c: &Chip| &c.modes);
+    check_forms(modes.flat_map(|m| &m.tiles));
+    Facts {
+        toolchain: format!("LLVM {}", clang.version()),
         chips,
-    };
-    check_builtins(&facts);
-    facts
-}
-
-/// Runs `work` on each item, one thread per CPU. Keeps the order.
-fn parallel<T: Sync, R: Send>(items: &[T], work: impl Fn(&T) -> R + Sync) -> Vec<R> {
-    let threads = std::thread::available_parallelism().expect("the CPU count is known");
-    let next = AtomicUsize::new(0);
-    let worker = || {
-        let mut done = Vec::new();
-        while let Some((at, item)) = {
-            let at = next.fetch_add(1, Ordering::Relaxed);
-            items.get(at).map(|item| (at, item))
-        } {
-            done.push((at, work(item)));
-        }
-        done
-    };
-    let mut results = std::thread::scope(|scope| {
-        let workers: Vec<_> = (0..threads.get()).map(|_| scope.spawn(worker)).collect();
-        let mut results = Vec::new();
-        for handle in workers {
-            results.extend(handle.join().expect("a probe thread panicked"));
-        }
-        results
-    });
-    results.sort_by_key(|(at, _)| *at);
-    results.into_iter().map(|(_, result)| result).collect()
-}
-
-/// A builtin that no chip accepts points to an error in its probe.
-fn check_builtins(facts: &Facts) {
-    for wmma in &WMMA {
-        let mut accepted = false;
-        for mode in facts.chips.iter().flat_map(|c| &c.modes) {
-            for tile in &mode.tiles {
-                accepted |= tile.builtin == wmma.builtin && matches!(tile.fact, Fact::Known { .. });
-            }
-        }
-        assert!(accepted, "no chip accepts {}", wmma.builtin);
     }
 }
 
@@ -232,27 +255,15 @@ __attribute__((amdgpu_kernel)) void k(__attribute__((address_space(1))) char *o,
     )
 }
 
-/// Takes the limit from the error, then compiles on each side of it.
 fn group_bytes(clang: &Clang, arch: &str) -> Fact<usize> {
-    let evidence = match clang.assembly(arch, &[], &group_source(TOO_MUCH_GROUP)) {
-        Ok(_) => "the compiler sets no limit".to_string(),
-        Err(evidence) => evidence,
+    let compile = |bytes| {
+        let compiled = clang.assembly(arch, &[], &group_source(bytes));
+        compiled.map(|_| ())
     };
-    let limit = evidence
-        .split_once("exceeds limit (")
-        .and_then(|(_, rest)| rest.split_once(')')?.0.parse::<usize>().ok());
-    let Some(value) = limit else {
-        return Fact::Undetermined { evidence };
-    };
-    if let Err(evidence) = clang.assembly(arch, &[], &group_source(value)) {
-        return Fact::Undetermined { evidence };
-    }
-    match clang.assembly(arch, &[], &group_source(value + 1)) {
-        Ok(_) => Fact::Undetermined {
-            evidence: format!("{} bytes compile above the limit {value}", value + 1),
-        },
-        Err(evidence) => Fact::Known { value, evidence },
-    }
+    facts::group_bytes(compile, |error| {
+        let (_, rest) = error.split_once("exceeds limit (")?;
+        rest.split_once(')')?.0.parse().ok()
+    })
 }
 
 fn tile(clang: &Clang, arch: &str, flag: &str, wmma: &Wmma) -> Tile {
@@ -274,51 +285,16 @@ __attribute__((amdgpu_kernel)) void k(__attribute__((address_space(1))) sums *o,
         wmma.builtin
     );
     Tile {
-        builtin: wmma.builtin.into(),
+        op: wmma.builtin.into(),
         input: wmma.input.into(),
         shape: SHAPE,
-        fact: tile_fact(clang.assembly(arch, &[flag], &source)),
-    }
-}
-
-/// Only a refusal that names the chip's features means "unsupported".
-fn tile_fact(compiled: Result<String, String>) -> Fact<()> {
-    match compiled {
-        Ok(asm) => match asm
-            .lines()
-            .map(str::trim)
-            .find(|l| l.starts_with("v_wmma_"))
-        {
-            Some(line) => Fact::Known {
-                value: (),
-                evidence: line.split_whitespace().collect::<Vec<_>>().join(" "),
-            },
-            None => Fact::Undetermined {
-                evidence: "no v_wmma instruction in the assembly".into(),
-            },
-        },
-        Err(evidence) => {
-            let refused = evidence.contains("needs target feature")
-                || evidence.contains("Cannot select: intrinsic");
-            match refused {
-                true => Fact::Unsupported { evidence },
-                false => Fact::Undetermined { evidence },
-            }
-        }
+        fact: facts::tile(clang.assembly(arch, &[flag], &source), "v_wmma_", &REFUSALS),
     }
 }
 
 #[cfg(test)]
 mod tests {
     use super::*;
-
-    #[test]
-    fn a_probe_error_is_not_a_refusal() {
-        let wrong_type = Err("initializing 'half16' with incompatible type".to_string());
-        assert!(matches!(tile_fact(wrong_type), Fact::Undetermined { .. }));
-        let refused = Err("Cannot select: intrinsic %llvm.amdgcn.wmma".to_string());
-        assert!(matches!(tile_fact(refused), Fact::Unsupported { .. }));
-    }
 
     #[test]
     fn an_unknown_occupancy_form_is_undetermined() {

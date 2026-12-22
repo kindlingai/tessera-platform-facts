@@ -1,0 +1,2743 @@
+{
+  "toolchain": "CUDA 13.5",
+  "chips": [
+    {
+      "arch": "sm_100",
+      "group_bytes": {
+        "known": {
+          "value": 49152,
+          "evidence": "Entry function 'k' uses too much shared data (0xc010 bytes, 0xc000 max)"
+        }
+      },
+      "registers": {
+        "known": {
+          "value": 255,
+          "evidence": "1024 live values: used 255 registers"
+        }
+      },
+      "tiles": [
+        {
+          "op": "mma.sync.aligned.m16n8k8.row.col.f32.f16.f16.f32",
+          "input": "Fp16",
+          "shape": [
+            16,
+            8,
+            8
+          ],
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "/*0020*/ HMMA.1688.F32 R4, R0, R0, R4 ;"
+            }
+          }
+        },
+        {
+          "op": "mma.sync.aligned.m16n8k8.row.col.f32.tf32.tf32.f32",
+          "input": "Tf32",
+          "shape": [
+            16,
+            8,
+            8
+          ],
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "/*0020*/ HMMA.1688.F32.TF32 R4, R4, R4, R4 ;"
+            }
+          }
+        },
+        {
+          "op": "mma.sync.aligned.m16n8k16.row.col.f32.f16.f16.f32",
+          "input": "Fp16",
+          "shape": [
+            16,
+            8,
+            16
+          ],
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "/*0020*/ HMMA.16816.F32 R4, R4, R4, R4 ;"
+            }
+          }
+        },
+        {
+          "op": "mma.sync.aligned.m16n8k16.row.col.f32.bf16.bf16.f32",
+          "input": "Bf16",
+          "shape": [
+            16,
+            8,
+            16
+          ],
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "/*0020*/ HMMA.16816.F32.BF16 R4, R4, R4, R4 ;"
+            }
+          }
+        },
+        {
+          "op": "mma.sync.aligned.m16n8k32.row.col.f32.e4m3.e4m3.f32",
+          "input": "Fp8",
+          "shape": [
+            16,
+            8,
+            32
+          ],
+          "fact": {
+            "emulated": {
+              "evidence": "compiles without QMMA.16832.F32.E4M3.E4M3"
+            }
+          }
+        },
+        {
+          "op": "mma.sync.aligned.kind::mxf8f6f4.block_scale.scale_vec::1X.m16n8k32.row.col.f32.e4m3.e4m3.f32.ue8m0",
+          "input": "Mxfp8",
+          "shape": [
+            16,
+            8,
+            32
+          ],
+          "fact": {
+            "unsupported": {
+              "evidence": "Instruction 'mma with block scale' not supported on .target 'sm_100'"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "arch": "sm_100a",
+      "group_bytes": {
+        "known": {
+          "value": 232448,
+          "evidence": "Entry function 'k' uses too much shared data (0x38c10 bytes, 0x38c00 max)"
+        }
+      },
+      "registers": {
+        "known": {
+          "value": 255,
+          "evidence": "1024 live values: used 255 registers"
+        }
+      },
+      "tiles": [
+        {
+          "op": "mma.sync.aligned.m16n8k8.row.col.f32.f16.f16.f32",
+          "input": "Fp16",
+          "shape": [
+            16,
+            8,
+            8
+          ],
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "/*0020*/ HMMA.1688.F32 R4, R0, R0, R4 ;"
+            }
+          }
+        },
+        {
+          "op": "mma.sync.aligned.m16n8k8.row.col.f32.tf32.tf32.f32",
+          "input": "Tf32",
+          "shape": [
+            16,
+            8,
+            8
+          ],
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "/*0020*/ HMMA.1688.F32.TF32 R4, R4, R4, R4 ;"
+            }
+          }
+        },
+        {
+          "op": "mma.sync.aligned.m16n8k16.row.col.f32.f16.f16.f32",
+          "input": "Fp16",
+          "shape": [
+            16,
+            8,
+            16
+          ],
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "/*0020*/ HMMA.16816.F32 R4, R4, R4, R4 ;"
+            }
+          }
+        },
+        {
+          "op": "mma.sync.aligned.m16n8k16.row.col.f32.bf16.bf16.f32",
+          "input": "Bf16",
+          "shape": [
+            16,
+            8,
+            16
+          ],
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "/*0020*/ HMMA.16816.F32.BF16 R4, R4, R4, R4 ;"
+            }
+          }
+        },
+        {
+          "op": "mma.sync.aligned.m16n8k32.row.col.f32.e4m3.e4m3.f32",
+          "input": "Fp8",
+          "shape": [
+            16,
+            8,
+            32
+          ],
+          "fact": {
+            "emulated": {
+              "evidence": "compiles without QMMA.16832.F32.E4M3.E4M3"
+            }
+          }
+        },
+        {
+          "op": "mma.sync.aligned.kind::mxf8f6f4.block_scale.scale_vec::1X.m16n8k32.row.col.f32.e4m3.e4m3.f32.ue8m0",
+          "input": "Mxfp8",
+          "shape": [
+            16,
+            8,
+            32
+          ],
+          "fact": {
+            "unsupported": {
+              "evidence": "Instruction 'mma with block scale' not supported on .target 'sm_100a'"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "arch": "sm_100f",
+      "group_bytes": {
+        "known": {
+          "value": 49152,
+          "evidence": "Entry function 'k' uses too much shared data (0xc010 bytes, 0xc000 max)"
+        }
+      },
+      "registers": {
+        "known": {
+          "value": 255,
+          "evidence": "1024 live values: used 255 registers"
+        }
+      },
+      "tiles": [
+        {
+          "op": "mma.sync.aligned.m16n8k8.row.col.f32.f16.f16.f32",
+          "input": "Fp16",
+          "shape": [
+            16,
+            8,
+            8
+          ],
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "/*0020*/ HMMA.1688.F32 R4, R0, R0, R4 ;"
+            }
+          }
+        },
+        {
+          "op": "mma.sync.aligned.m16n8k8.row.col.f32.tf32.tf32.f32",
+          "input": "Tf32",
+          "shape": [
+            16,
+            8,
+            8
+          ],
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "/*0020*/ HMMA.1688.F32.TF32 R4, R4, R4, R4 ;"
+            }
+          }
+        },
+        {
+          "op": "mma.sync.aligned.m16n8k16.row.col.f32.f16.f16.f32",
+          "input": "Fp16",
+          "shape": [
+            16,
+            8,
+            16
+          ],
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "/*0020*/ HMMA.16816.F32 R4, R4, R4, R4 ;"
+            }
+          }
+        },
+        {
+          "op": "mma.sync.aligned.m16n8k16.row.col.f32.bf16.bf16.f32",
+          "input": "Bf16",
+          "shape": [
+            16,
+            8,
+            16
+          ],
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "/*0020*/ HMMA.16816.F32.BF16 R4, R4, R4, R4 ;"
+            }
+          }
+        },
+        {
+          "op": "mma.sync.aligned.m16n8k32.row.col.f32.e4m3.e4m3.f32",
+          "input": "Fp8",
+          "shape": [
+            16,
+            8,
+            32
+          ],
+          "fact": {
+            "emulated": {
+              "evidence": "compiles without QMMA.16832.F32.E4M3.E4M3"
+            }
+          }
+        },
+        {
+          "op": "mma.sync.aligned.kind::mxf8f6f4.block_scale.scale_vec::1X.m16n8k32.row.col.f32.e4m3.e4m3.f32.ue8m0",
+          "input": "Mxfp8",
+          "shape": [
+            16,
+            8,
+            32
+          ],
+          "fact": {
+            "unsupported": {
+              "evidence": "Instruction 'mma with block scale' not supported on .target 'sm_100f'"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "arch": "sm_103",
+      "group_bytes": {
+        "known": {
+          "value": 49152,
+          "evidence": "Entry function 'k' uses too much shared data (0xc010 bytes, 0xc000 max)"
+        }
+      },
+      "registers": {
+        "known": {
+          "value": 255,
+          "evidence": "1024 live values: used 255 registers"
+        }
+      },
+      "tiles": [
+        {
+          "op": "mma.sync.aligned.m16n8k8.row.col.f32.f16.f16.f32",
+          "input": "Fp16",
+          "shape": [
+            16,
+            8,
+            8
+          ],
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "/*0020*/ HMMA.1688.F32 R4, R0, R0, R4 ;"
+            }
+          }
+        },
+        {
+          "op": "mma.sync.aligned.m16n8k8.row.col.f32.tf32.tf32.f32",
+          "input": "Tf32",
+          "shape": [
+            16,
+            8,
+            8
+          ],
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "/*0020*/ HMMA.1688.F32.TF32 R4, R4, R4, R4 ;"
+            }
+          }
+        },
+        {
+          "op": "mma.sync.aligned.m16n8k16.row.col.f32.f16.f16.f32",
+          "input": "Fp16",
+          "shape": [
+            16,
+            8,
+            16
+          ],
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "/*0020*/ HMMA.16816.F32 R4, R4, R4, R4 ;"
+            }
+          }
+        },
+        {
+          "op": "mma.sync.aligned.m16n8k16.row.col.f32.bf16.bf16.f32",
+          "input": "Bf16",
+          "shape": [
+            16,
+            8,
+            16
+          ],
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "/*0020*/ HMMA.16816.F32.BF16 R4, R4, R4, R4 ;"
+            }
+          }
+        },
+        {
+          "op": "mma.sync.aligned.m16n8k32.row.col.f32.e4m3.e4m3.f32",
+          "input": "Fp8",
+          "shape": [
+            16,
+            8,
+            32
+          ],
+          "fact": {
+            "emulated": {
+              "evidence": "compiles without QMMA.16832.F32.E4M3.E4M3"
+            }
+          }
+        },
+        {
+          "op": "mma.sync.aligned.kind::mxf8f6f4.block_scale.scale_vec::1X.m16n8k32.row.col.f32.e4m3.e4m3.f32.ue8m0",
+          "input": "Mxfp8",
+          "shape": [
+            16,
+            8,
+            32
+          ],
+          "fact": {
+            "unsupported": {
+              "evidence": "Instruction 'mma with block scale' not supported on .target 'sm_103'"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "arch": "sm_103a",
+      "group_bytes": {
+        "known": {
+          "value": 232448,
+          "evidence": "Entry function 'k' uses too much shared data (0x38c10 bytes, 0x38c00 max)"
+        }
+      },
+      "registers": {
+        "known": {
+          "value": 255,
+          "evidence": "1024 live values: used 255 registers"
+        }
+      },
+      "tiles": [
+        {
+          "op": "mma.sync.aligned.m16n8k8.row.col.f32.f16.f16.f32",
+          "input": "Fp16",
+          "shape": [
+            16,
+            8,
+            8
+          ],
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "/*0020*/ HMMA.1688.F32 R4, R0, R0, R4 ;"
+            }
+          }
+        },
+        {
+          "op": "mma.sync.aligned.m16n8k8.row.col.f32.tf32.tf32.f32",
+          "input": "Tf32",
+          "shape": [
+            16,
+            8,
+            8
+          ],
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "/*0020*/ HMMA.1688.F32.TF32 R4, R4, R4, R4 ;"
+            }
+          }
+        },
+        {
+          "op": "mma.sync.aligned.m16n8k16.row.col.f32.f16.f16.f32",
+          "input": "Fp16",
+          "shape": [
+            16,
+            8,
+            16
+          ],
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "/*0020*/ HMMA.16816.F32 R4, R4, R4, R4 ;"
+            }
+          }
+        },
+        {
+          "op": "mma.sync.aligned.m16n8k16.row.col.f32.bf16.bf16.f32",
+          "input": "Bf16",
+          "shape": [
+            16,
+            8,
+            16
+          ],
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "/*0020*/ HMMA.16816.F32.BF16 R4, R4, R4, R4 ;"
+            }
+          }
+        },
+        {
+          "op": "mma.sync.aligned.m16n8k32.row.col.f32.e4m3.e4m3.f32",
+          "input": "Fp8",
+          "shape": [
+            16,
+            8,
+            32
+          ],
+          "fact": {
+            "emulated": {
+              "evidence": "compiles without QMMA.16832.F32.E4M3.E4M3"
+            }
+          }
+        },
+        {
+          "op": "mma.sync.aligned.kind::mxf8f6f4.block_scale.scale_vec::1X.m16n8k32.row.col.f32.e4m3.e4m3.f32.ue8m0",
+          "input": "Mxfp8",
+          "shape": [
+            16,
+            8,
+            32
+          ],
+          "fact": {
+            "unsupported": {
+              "evidence": "Instruction 'mma with block scale' not supported on .target 'sm_103a'"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "arch": "sm_103f",
+      "group_bytes": {
+        "known": {
+          "value": 49152,
+          "evidence": "Entry function 'k' uses too much shared data (0xc010 bytes, 0xc000 max)"
+        }
+      },
+      "registers": {
+        "known": {
+          "value": 255,
+          "evidence": "1024 live values: used 255 registers"
+        }
+      },
+      "tiles": [
+        {
+          "op": "mma.sync.aligned.m16n8k8.row.col.f32.f16.f16.f32",
+          "input": "Fp16",
+          "shape": [
+            16,
+            8,
+            8
+          ],
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "/*0020*/ HMMA.1688.F32 R4, R0, R0, R4 ;"
+            }
+          }
+        },
+        {
+          "op": "mma.sync.aligned.m16n8k8.row.col.f32.tf32.tf32.f32",
+          "input": "Tf32",
+          "shape": [
+            16,
+            8,
+            8
+          ],
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "/*0020*/ HMMA.1688.F32.TF32 R4, R4, R4, R4 ;"
+            }
+          }
+        },
+        {
+          "op": "mma.sync.aligned.m16n8k16.row.col.f32.f16.f16.f32",
+          "input": "Fp16",
+          "shape": [
+            16,
+            8,
+            16
+          ],
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "/*0020*/ HMMA.16816.F32 R4, R4, R4, R4 ;"
+            }
+          }
+        },
+        {
+          "op": "mma.sync.aligned.m16n8k16.row.col.f32.bf16.bf16.f32",
+          "input": "Bf16",
+          "shape": [
+            16,
+            8,
+            16
+          ],
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "/*0020*/ HMMA.16816.F32.BF16 R4, R4, R4, R4 ;"
+            }
+          }
+        },
+        {
+          "op": "mma.sync.aligned.m16n8k32.row.col.f32.e4m3.e4m3.f32",
+          "input": "Fp8",
+          "shape": [
+            16,
+            8,
+            32
+          ],
+          "fact": {
+            "emulated": {
+              "evidence": "compiles without QMMA.16832.F32.E4M3.E4M3"
+            }
+          }
+        },
+        {
+          "op": "mma.sync.aligned.kind::mxf8f6f4.block_scale.scale_vec::1X.m16n8k32.row.col.f32.e4m3.e4m3.f32.ue8m0",
+          "input": "Mxfp8",
+          "shape": [
+            16,
+            8,
+            32
+          ],
+          "fact": {
+            "unsupported": {
+              "evidence": "Instruction 'mma with block scale' not supported on .target 'sm_103f'"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "arch": "sm_107",
+      "group_bytes": {
+        "known": {
+          "value": 49152,
+          "evidence": "Entry function 'k' uses too much shared data (0xc010 bytes, 0xc000 max)"
+        }
+      },
+      "registers": {
+        "known": {
+          "value": 255,
+          "evidence": "1024 live values: used 255 registers"
+        }
+      },
+      "tiles": [
+        {
+          "op": "mma.sync.aligned.m16n8k8.row.col.f32.f16.f16.f32",
+          "input": "Fp16",
+          "shape": [
+            16,
+            8,
+            8
+          ],
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "/*0010*/ HMMA.1688.F32 R4, R0, R0, R0 ;"
+            }
+          }
+        },
+        {
+          "op": "mma.sync.aligned.m16n8k8.row.col.f32.tf32.tf32.f32",
+          "input": "Tf32",
+          "shape": [
+            16,
+            8,
+            8
+          ],
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "/*0010*/ HMMA.1688.F32.TF32 R4, R0, R0, R0 ;"
+            }
+          }
+        },
+        {
+          "op": "mma.sync.aligned.m16n8k16.row.col.f32.f16.f16.f32",
+          "input": "Fp16",
+          "shape": [
+            16,
+            8,
+            16
+          ],
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "/*0010*/ HMMA.16816.F32 R4, R0, R0, R0 ;"
+            }
+          }
+        },
+        {
+          "op": "mma.sync.aligned.m16n8k16.row.col.f32.bf16.bf16.f32",
+          "input": "Bf16",
+          "shape": [
+            16,
+            8,
+            16
+          ],
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "/*0010*/ HMMA.16816.F32.BF16 R4, R0, R0, R0 ;"
+            }
+          }
+        },
+        {
+          "op": "mma.sync.aligned.m16n8k32.row.col.f32.e4m3.e4m3.f32",
+          "input": "Fp8",
+          "shape": [
+            16,
+            8,
+            32
+          ],
+          "fact": {
+            "emulated": {
+              "evidence": "compiles without QMMA.16832.F32.E4M3.E4M3"
+            }
+          }
+        },
+        {
+          "op": "mma.sync.aligned.kind::mxf8f6f4.block_scale.scale_vec::1X.m16n8k32.row.col.f32.e4m3.e4m3.f32.ue8m0",
+          "input": "Mxfp8",
+          "shape": [
+            16,
+            8,
+            32
+          ],
+          "fact": {
+            "unsupported": {
+              "evidence": "Instruction 'mma with block scale' not supported on .target 'sm_107'"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "arch": "sm_107a",
+      "group_bytes": {
+        "known": {
+          "value": 232448,
+          "evidence": "Entry function 'k' uses too much shared data (0x38c10 bytes, 0x38c00 max)"
+        }
+      },
+      "registers": {
+        "known": {
+          "value": 255,
+          "evidence": "1024 live values: used 255 registers"
+        }
+      },
+      "tiles": [
+        {
+          "op": "mma.sync.aligned.m16n8k8.row.col.f32.f16.f16.f32",
+          "input": "Fp16",
+          "shape": [
+            16,
+            8,
+            8
+          ],
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "/*0010*/ HMMA.1688.F32 R4, R0, R0, R0 ;"
+            }
+          }
+        },
+        {
+          "op": "mma.sync.aligned.m16n8k8.row.col.f32.tf32.tf32.f32",
+          "input": "Tf32",
+          "shape": [
+            16,
+            8,
+            8
+          ],
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "/*0010*/ HMMA.1688.F32.TF32 R4, R0, R0, R0 ;"
+            }
+          }
+        },
+        {
+          "op": "mma.sync.aligned.m16n8k16.row.col.f32.f16.f16.f32",
+          "input": "Fp16",
+          "shape": [
+            16,
+            8,
+            16
+          ],
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "/*0010*/ HMMA.16816.F32 R4, R0, R0, R0 ;"
+            }
+          }
+        },
+        {
+          "op": "mma.sync.aligned.m16n8k16.row.col.f32.bf16.bf16.f32",
+          "input": "Bf16",
+          "shape": [
+            16,
+            8,
+            16
+          ],
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "/*0010*/ HMMA.16816.F32.BF16 R4, R0, R0, R0 ;"
+            }
+          }
+        },
+        {
+          "op": "mma.sync.aligned.m16n8k32.row.col.f32.e4m3.e4m3.f32",
+          "input": "Fp8",
+          "shape": [
+            16,
+            8,
+            32
+          ],
+          "fact": {
+            "emulated": {
+              "evidence": "compiles without QMMA.16832.F32.E4M3.E4M3"
+            }
+          }
+        },
+        {
+          "op": "mma.sync.aligned.kind::mxf8f6f4.block_scale.scale_vec::1X.m16n8k32.row.col.f32.e4m3.e4m3.f32.ue8m0",
+          "input": "Mxfp8",
+          "shape": [
+            16,
+            8,
+            32
+          ],
+          "fact": {
+            "unsupported": {
+              "evidence": "Instruction 'mma with block scale' not supported on .target 'sm_107a'"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "arch": "sm_107f",
+      "group_bytes": {
+        "known": {
+          "value": 49152,
+          "evidence": "Entry function 'k' uses too much shared data (0xc010 bytes, 0xc000 max)"
+        }
+      },
+      "registers": {
+        "known": {
+          "value": 255,
+          "evidence": "1024 live values: used 255 registers"
+        }
+      },
+      "tiles": [
+        {
+          "op": "mma.sync.aligned.m16n8k8.row.col.f32.f16.f16.f32",
+          "input": "Fp16",
+          "shape": [
+            16,
+            8,
+            8
+          ],
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "/*0010*/ HMMA.1688.F32 R4, R0, R0, R0 ;"
+            }
+          }
+        },
+        {
+          "op": "mma.sync.aligned.m16n8k8.row.col.f32.tf32.tf32.f32",
+          "input": "Tf32",
+          "shape": [
+            16,
+            8,
+            8
+          ],
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "/*0010*/ HMMA.1688.F32.TF32 R4, R0, R0, R0 ;"
+            }
+          }
+        },
+        {
+          "op": "mma.sync.aligned.m16n8k16.row.col.f32.f16.f16.f32",
+          "input": "Fp16",
+          "shape": [
+            16,
+            8,
+            16
+          ],
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "/*0010*/ HMMA.16816.F32 R4, R0, R0, R0 ;"
+            }
+          }
+        },
+        {
+          "op": "mma.sync.aligned.m16n8k16.row.col.f32.bf16.bf16.f32",
+          "input": "Bf16",
+          "shape": [
+            16,
+            8,
+            16
+          ],
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "/*0010*/ HMMA.16816.F32.BF16 R4, R0, R0, R0 ;"
+            }
+          }
+        },
+        {
+          "op": "mma.sync.aligned.m16n8k32.row.col.f32.e4m3.e4m3.f32",
+          "input": "Fp8",
+          "shape": [
+            16,
+            8,
+            32
+          ],
+          "fact": {
+            "emulated": {
+              "evidence": "compiles without QMMA.16832.F32.E4M3.E4M3"
+            }
+          }
+        },
+        {
+          "op": "mma.sync.aligned.kind::mxf8f6f4.block_scale.scale_vec::1X.m16n8k32.row.col.f32.e4m3.e4m3.f32.ue8m0",
+          "input": "Mxfp8",
+          "shape": [
+            16,
+            8,
+            32
+          ],
+          "fact": {
+            "unsupported": {
+              "evidence": "Instruction 'mma with block scale' not supported on .target 'sm_107f'"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "arch": "sm_110",
+      "group_bytes": {
+        "known": {
+          "value": 49152,
+          "evidence": "Entry function 'k' uses too much shared data (0xc010 bytes, 0xc000 max)"
+        }
+      },
+      "registers": {
+        "known": {
+          "value": 255,
+          "evidence": "1024 live values: used 255 registers"
+        }
+      },
+      "tiles": [
+        {
+          "op": "mma.sync.aligned.m16n8k8.row.col.f32.f16.f16.f32",
+          "input": "Fp16",
+          "shape": [
+            16,
+            8,
+            8
+          ],
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "/*0020*/ HMMA.1688.F32 R4, R0, R0, R4 ;"
+            }
+          }
+        },
+        {
+          "op": "mma.sync.aligned.m16n8k8.row.col.f32.tf32.tf32.f32",
+          "input": "Tf32",
+          "shape": [
+            16,
+            8,
+            8
+          ],
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "/*0020*/ HMMA.1688.F32.TF32 R4, R4, R4, R4 ;"
+            }
+          }
+        },
+        {
+          "op": "mma.sync.aligned.m16n8k16.row.col.f32.f16.f16.f32",
+          "input": "Fp16",
+          "shape": [
+            16,
+            8,
+            16
+          ],
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "/*0020*/ HMMA.16816.F32 R4, R4, R4, R4 ;"
+            }
+          }
+        },
+        {
+          "op": "mma.sync.aligned.m16n8k16.row.col.f32.bf16.bf16.f32",
+          "input": "Bf16",
+          "shape": [
+            16,
+            8,
+            16
+          ],
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "/*0020*/ HMMA.16816.F32.BF16 R4, R4, R4, R4 ;"
+            }
+          }
+        },
+        {
+          "op": "mma.sync.aligned.m16n8k32.row.col.f32.e4m3.e4m3.f32",
+          "input": "Fp8",
+          "shape": [
+            16,
+            8,
+            32
+          ],
+          "fact": {
+            "emulated": {
+              "evidence": "compiles without QMMA.16832.F32.E4M3.E4M3"
+            }
+          }
+        },
+        {
+          "op": "mma.sync.aligned.kind::mxf8f6f4.block_scale.scale_vec::1X.m16n8k32.row.col.f32.e4m3.e4m3.f32.ue8m0",
+          "input": "Mxfp8",
+          "shape": [
+            16,
+            8,
+            32
+          ],
+          "fact": {
+            "unsupported": {
+              "evidence": "Instruction 'mma with block scale' not supported on .target 'sm_110'"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "arch": "sm_110a",
+      "group_bytes": {
+        "known": {
+          "value": 232448,
+          "evidence": "Entry function 'k' uses too much shared data (0x38c10 bytes, 0x38c00 max)"
+        }
+      },
+      "registers": {
+        "known": {
+          "value": 255,
+          "evidence": "1024 live values: used 255 registers"
+        }
+      },
+      "tiles": [
+        {
+          "op": "mma.sync.aligned.m16n8k8.row.col.f32.f16.f16.f32",
+          "input": "Fp16",
+          "shape": [
+            16,
+            8,
+            8
+          ],
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "/*0020*/ HMMA.1688.F32 R4, R0, R0, R4 ;"
+            }
+          }
+        },
+        {
+          "op": "mma.sync.aligned.m16n8k8.row.col.f32.tf32.tf32.f32",
+          "input": "Tf32",
+          "shape": [
+            16,
+            8,
+            8
+          ],
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "/*0020*/ HMMA.1688.F32.TF32 R4, R4, R4, R4 ;"
+            }
+          }
+        },
+        {
+          "op": "mma.sync.aligned.m16n8k16.row.col.f32.f16.f16.f32",
+          "input": "Fp16",
+          "shape": [
+            16,
+            8,
+            16
+          ],
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "/*0020*/ HMMA.16816.F32 R4, R4, R4, R4 ;"
+            }
+          }
+        },
+        {
+          "op": "mma.sync.aligned.m16n8k16.row.col.f32.bf16.bf16.f32",
+          "input": "Bf16",
+          "shape": [
+            16,
+            8,
+            16
+          ],
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "/*0020*/ HMMA.16816.F32.BF16 R4, R4, R4, R4 ;"
+            }
+          }
+        },
+        {
+          "op": "mma.sync.aligned.m16n8k32.row.col.f32.e4m3.e4m3.f32",
+          "input": "Fp8",
+          "shape": [
+            16,
+            8,
+            32
+          ],
+          "fact": {
+            "emulated": {
+              "evidence": "compiles without QMMA.16832.F32.E4M3.E4M3"
+            }
+          }
+        },
+        {
+          "op": "mma.sync.aligned.kind::mxf8f6f4.block_scale.scale_vec::1X.m16n8k32.row.col.f32.e4m3.e4m3.f32.ue8m0",
+          "input": "Mxfp8",
+          "shape": [
+            16,
+            8,
+            32
+          ],
+          "fact": {
+            "unsupported": {
+              "evidence": "Instruction 'mma with block scale' not supported on .target 'sm_110a'"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "arch": "sm_110f",
+      "group_bytes": {
+        "known": {
+          "value": 49152,
+          "evidence": "Entry function 'k' uses too much shared data (0xc010 bytes, 0xc000 max)"
+        }
+      },
+      "registers": {
+        "known": {
+          "value": 255,
+          "evidence": "1024 live values: used 255 registers"
+        }
+      },
+      "tiles": [
+        {
+          "op": "mma.sync.aligned.m16n8k8.row.col.f32.f16.f16.f32",
+          "input": "Fp16",
+          "shape": [
+            16,
+            8,
+            8
+          ],
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "/*0020*/ HMMA.1688.F32 R4, R0, R0, R4 ;"
+            }
+          }
+        },
+        {
+          "op": "mma.sync.aligned.m16n8k8.row.col.f32.tf32.tf32.f32",
+          "input": "Tf32",
+          "shape": [
+            16,
+            8,
+            8
+          ],
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "/*0020*/ HMMA.1688.F32.TF32 R4, R4, R4, R4 ;"
+            }
+          }
+        },
+        {
+          "op": "mma.sync.aligned.m16n8k16.row.col.f32.f16.f16.f32",
+          "input": "Fp16",
+          "shape": [
+            16,
+            8,
+            16
+          ],
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "/*0020*/ HMMA.16816.F32 R4, R4, R4, R4 ;"
+            }
+          }
+        },
+        {
+          "op": "mma.sync.aligned.m16n8k16.row.col.f32.bf16.bf16.f32",
+          "input": "Bf16",
+          "shape": [
+            16,
+            8,
+            16
+          ],
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "/*0020*/ HMMA.16816.F32.BF16 R4, R4, R4, R4 ;"
+            }
+          }
+        },
+        {
+          "op": "mma.sync.aligned.m16n8k32.row.col.f32.e4m3.e4m3.f32",
+          "input": "Fp8",
+          "shape": [
+            16,
+            8,
+            32
+          ],
+          "fact": {
+            "emulated": {
+              "evidence": "compiles without QMMA.16832.F32.E4M3.E4M3"
+            }
+          }
+        },
+        {
+          "op": "mma.sync.aligned.kind::mxf8f6f4.block_scale.scale_vec::1X.m16n8k32.row.col.f32.e4m3.e4m3.f32.ue8m0",
+          "input": "Mxfp8",
+          "shape": [
+            16,
+            8,
+            32
+          ],
+          "fact": {
+            "unsupported": {
+              "evidence": "Instruction 'mma with block scale' not supported on .target 'sm_110f'"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "arch": "sm_120",
+      "group_bytes": {
+        "known": {
+          "value": 49152,
+          "evidence": "Entry function 'k' uses too much shared data (0xc010 bytes, 0xc000 max)"
+        }
+      },
+      "registers": {
+        "known": {
+          "value": 255,
+          "evidence": "1024 live values: used 255 registers"
+        }
+      },
+      "tiles": [
+        {
+          "op": "mma.sync.aligned.m16n8k8.row.col.f32.f16.f16.f32",
+          "input": "Fp16",
+          "shape": [
+            16,
+            8,
+            8
+          ],
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "/*0010*/ HMMA.1688.F32 R4, R0, R0, R0 ;"
+            }
+          }
+        },
+        {
+          "op": "mma.sync.aligned.m16n8k8.row.col.f32.tf32.tf32.f32",
+          "input": "Tf32",
+          "shape": [
+            16,
+            8,
+            8
+          ],
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "/*0010*/ HMMA.1688.F32.TF32 R4, R0, R0, R0 ;"
+            }
+          }
+        },
+        {
+          "op": "mma.sync.aligned.m16n8k16.row.col.f32.f16.f16.f32",
+          "input": "Fp16",
+          "shape": [
+            16,
+            8,
+            16
+          ],
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "/*0010*/ HMMA.16816.F32 R4, R0, R0, R0 ;"
+            }
+          }
+        },
+        {
+          "op": "mma.sync.aligned.m16n8k16.row.col.f32.bf16.bf16.f32",
+          "input": "Bf16",
+          "shape": [
+            16,
+            8,
+            16
+          ],
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "/*0010*/ HMMA.16816.F32.BF16 R4, R0, R0, R0 ;"
+            }
+          }
+        },
+        {
+          "op": "mma.sync.aligned.m16n8k32.row.col.f32.e4m3.e4m3.f32",
+          "input": "Fp8",
+          "shape": [
+            16,
+            8,
+            32
+          ],
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "/*0010*/ QMMA.16832.F32.E4M3.E4M3 R4, R0, R0, R0 ;"
+            }
+          }
+        },
+        {
+          "op": "mma.sync.aligned.kind::mxf8f6f4.block_scale.scale_vec::1X.m16n8k32.row.col.f32.e4m3.e4m3.f32.ue8m0",
+          "input": "Mxfp8",
+          "shape": [
+            16,
+            8,
+            32
+          ],
+          "fact": {
+            "unsupported": {
+              "evidence": "Instruction 'mma with block scale' not supported on .target 'sm_120'"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "arch": "sm_120a",
+      "group_bytes": {
+        "known": {
+          "value": 101376,
+          "evidence": "Entry function 'k' uses too much shared data (0x18c10 bytes, 0x18c00 max)"
+        }
+      },
+      "registers": {
+        "known": {
+          "value": 255,
+          "evidence": "1024 live values: used 255 registers"
+        }
+      },
+      "tiles": [
+        {
+          "op": "mma.sync.aligned.m16n8k8.row.col.f32.f16.f16.f32",
+          "input": "Fp16",
+          "shape": [
+            16,
+            8,
+            8
+          ],
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "/*0010*/ HMMA.1688.F32 R4, R0, R0, R0 ;"
+            }
+          }
+        },
+        {
+          "op": "mma.sync.aligned.m16n8k8.row.col.f32.tf32.tf32.f32",
+          "input": "Tf32",
+          "shape": [
+            16,
+            8,
+            8
+          ],
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "/*0010*/ HMMA.1688.F32.TF32 R4, R0, R0, R0 ;"
+            }
+          }
+        },
+        {
+          "op": "mma.sync.aligned.m16n8k16.row.col.f32.f16.f16.f32",
+          "input": "Fp16",
+          "shape": [
+            16,
+            8,
+            16
+          ],
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "/*0010*/ HMMA.16816.F32 R4, R0, R0, R0 ;"
+            }
+          }
+        },
+        {
+          "op": "mma.sync.aligned.m16n8k16.row.col.f32.bf16.bf16.f32",
+          "input": "Bf16",
+          "shape": [
+            16,
+            8,
+            16
+          ],
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "/*0010*/ HMMA.16816.F32.BF16 R4, R0, R0, R0 ;"
+            }
+          }
+        },
+        {
+          "op": "mma.sync.aligned.m16n8k32.row.col.f32.e4m3.e4m3.f32",
+          "input": "Fp8",
+          "shape": [
+            16,
+            8,
+            32
+          ],
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "/*0010*/ QMMA.16832.F32.E4M3.E4M3 R4, R0, R0, R0 ;"
+            }
+          }
+        },
+        {
+          "op": "mma.sync.aligned.kind::mxf8f6f4.block_scale.scale_vec::1X.m16n8k32.row.col.f32.e4m3.e4m3.f32.ue8m0",
+          "input": "Mxfp8",
+          "shape": [
+            16,
+            8,
+            32
+          ],
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "/*0070*/ QMMA.SF.16832.F32.E4M3.E4M3.E8 R4, R0, R0, R0, R0, R0, UR5 ;"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "arch": "sm_120f",
+      "group_bytes": {
+        "known": {
+          "value": 49152,
+          "evidence": "Entry function 'k' uses too much shared data (0xc010 bytes, 0xc000 max)"
+        }
+      },
+      "registers": {
+        "known": {
+          "value": 255,
+          "evidence": "1024 live values: used 255 registers"
+        }
+      },
+      "tiles": [
+        {
+          "op": "mma.sync.aligned.m16n8k8.row.col.f32.f16.f16.f32",
+          "input": "Fp16",
+          "shape": [
+            16,
+            8,
+            8
+          ],
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "/*0010*/ HMMA.1688.F32 R4, R0, R0, R0 ;"
+            }
+          }
+        },
+        {
+          "op": "mma.sync.aligned.m16n8k8.row.col.f32.tf32.tf32.f32",
+          "input": "Tf32",
+          "shape": [
+            16,
+            8,
+            8
+          ],
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "/*0010*/ HMMA.1688.F32.TF32 R4, R0, R0, R0 ;"
+            }
+          }
+        },
+        {
+          "op": "mma.sync.aligned.m16n8k16.row.col.f32.f16.f16.f32",
+          "input": "Fp16",
+          "shape": [
+            16,
+            8,
+            16
+          ],
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "/*0010*/ HMMA.16816.F32 R4, R0, R0, R0 ;"
+            }
+          }
+        },
+        {
+          "op": "mma.sync.aligned.m16n8k16.row.col.f32.bf16.bf16.f32",
+          "input": "Bf16",
+          "shape": [
+            16,
+            8,
+            16
+          ],
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "/*0010*/ HMMA.16816.F32.BF16 R4, R0, R0, R0 ;"
+            }
+          }
+        },
+        {
+          "op": "mma.sync.aligned.m16n8k32.row.col.f32.e4m3.e4m3.f32",
+          "input": "Fp8",
+          "shape": [
+            16,
+            8,
+            32
+          ],
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "/*0010*/ QMMA.16832.F32.E4M3.E4M3 R4, R0, R0, R0 ;"
+            }
+          }
+        },
+        {
+          "op": "mma.sync.aligned.kind::mxf8f6f4.block_scale.scale_vec::1X.m16n8k32.row.col.f32.e4m3.e4m3.f32.ue8m0",
+          "input": "Mxfp8",
+          "shape": [
+            16,
+            8,
+            32
+          ],
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "/*0070*/ QMMA.SF.16832.F32.E4M3.E4M3.E8 R4, R0, R0, R0, R0, R0, UR5 ;"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "arch": "sm_121",
+      "group_bytes": {
+        "known": {
+          "value": 49152,
+          "evidence": "Entry function 'k' uses too much shared data (0xc010 bytes, 0xc000 max)"
+        }
+      },
+      "registers": {
+        "known": {
+          "value": 255,
+          "evidence": "1024 live values: used 255 registers"
+        }
+      },
+      "tiles": [
+        {
+          "op": "mma.sync.aligned.m16n8k8.row.col.f32.f16.f16.f32",
+          "input": "Fp16",
+          "shape": [
+            16,
+            8,
+            8
+          ],
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "/*0010*/ HMMA.1688.F32 R4, R0, R0, R0 ;"
+            }
+          }
+        },
+        {
+          "op": "mma.sync.aligned.m16n8k8.row.col.f32.tf32.tf32.f32",
+          "input": "Tf32",
+          "shape": [
+            16,
+            8,
+            8
+          ],
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "/*0010*/ HMMA.1688.F32.TF32 R4, R0, R0, R0 ;"
+            }
+          }
+        },
+        {
+          "op": "mma.sync.aligned.m16n8k16.row.col.f32.f16.f16.f32",
+          "input": "Fp16",
+          "shape": [
+            16,
+            8,
+            16
+          ],
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "/*0010*/ HMMA.16816.F32 R4, R0, R0, R0 ;"
+            }
+          }
+        },
+        {
+          "op": "mma.sync.aligned.m16n8k16.row.col.f32.bf16.bf16.f32",
+          "input": "Bf16",
+          "shape": [
+            16,
+            8,
+            16
+          ],
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "/*0010*/ HMMA.16816.F32.BF16 R4, R0, R0, R0 ;"
+            }
+          }
+        },
+        {
+          "op": "mma.sync.aligned.m16n8k32.row.col.f32.e4m3.e4m3.f32",
+          "input": "Fp8",
+          "shape": [
+            16,
+            8,
+            32
+          ],
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "/*0010*/ QMMA.16832.F32.E4M3.E4M3 R4, R0, R0, R0 ;"
+            }
+          }
+        },
+        {
+          "op": "mma.sync.aligned.kind::mxf8f6f4.block_scale.scale_vec::1X.m16n8k32.row.col.f32.e4m3.e4m3.f32.ue8m0",
+          "input": "Mxfp8",
+          "shape": [
+            16,
+            8,
+            32
+          ],
+          "fact": {
+            "unsupported": {
+              "evidence": "Instruction 'mma with block scale' not supported on .target 'sm_121'"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "arch": "sm_121a",
+      "group_bytes": {
+        "known": {
+          "value": 101376,
+          "evidence": "Entry function 'k' uses too much shared data (0x18c10 bytes, 0x18c00 max)"
+        }
+      },
+      "registers": {
+        "known": {
+          "value": 255,
+          "evidence": "1024 live values: used 255 registers"
+        }
+      },
+      "tiles": [
+        {
+          "op": "mma.sync.aligned.m16n8k8.row.col.f32.f16.f16.f32",
+          "input": "Fp16",
+          "shape": [
+            16,
+            8,
+            8
+          ],
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "/*0010*/ HMMA.1688.F32 R4, R0, R0, R0 ;"
+            }
+          }
+        },
+        {
+          "op": "mma.sync.aligned.m16n8k8.row.col.f32.tf32.tf32.f32",
+          "input": "Tf32",
+          "shape": [
+            16,
+            8,
+            8
+          ],
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "/*0010*/ HMMA.1688.F32.TF32 R4, R0, R0, R0 ;"
+            }
+          }
+        },
+        {
+          "op": "mma.sync.aligned.m16n8k16.row.col.f32.f16.f16.f32",
+          "input": "Fp16",
+          "shape": [
+            16,
+            8,
+            16
+          ],
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "/*0010*/ HMMA.16816.F32 R4, R0, R0, R0 ;"
+            }
+          }
+        },
+        {
+          "op": "mma.sync.aligned.m16n8k16.row.col.f32.bf16.bf16.f32",
+          "input": "Bf16",
+          "shape": [
+            16,
+            8,
+            16
+          ],
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "/*0010*/ HMMA.16816.F32.BF16 R4, R0, R0, R0 ;"
+            }
+          }
+        },
+        {
+          "op": "mma.sync.aligned.m16n8k32.row.col.f32.e4m3.e4m3.f32",
+          "input": "Fp8",
+          "shape": [
+            16,
+            8,
+            32
+          ],
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "/*0010*/ QMMA.16832.F32.E4M3.E4M3 R4, R0, R0, R0 ;"
+            }
+          }
+        },
+        {
+          "op": "mma.sync.aligned.kind::mxf8f6f4.block_scale.scale_vec::1X.m16n8k32.row.col.f32.e4m3.e4m3.f32.ue8m0",
+          "input": "Mxfp8",
+          "shape": [
+            16,
+            8,
+            32
+          ],
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "/*0070*/ QMMA.SF.16832.F32.E4M3.E4M3.E8 R4, R0, R0, R0, R0, R0, UR5 ;"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "arch": "sm_121f",
+      "group_bytes": {
+        "known": {
+          "value": 49152,
+          "evidence": "Entry function 'k' uses too much shared data (0xc010 bytes, 0xc000 max)"
+        }
+      },
+      "registers": {
+        "known": {
+          "value": 255,
+          "evidence": "1024 live values: used 255 registers"
+        }
+      },
+      "tiles": [
+        {
+          "op": "mma.sync.aligned.m16n8k8.row.col.f32.f16.f16.f32",
+          "input": "Fp16",
+          "shape": [
+            16,
+            8,
+            8
+          ],
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "/*0010*/ HMMA.1688.F32 R4, R0, R0, R0 ;"
+            }
+          }
+        },
+        {
+          "op": "mma.sync.aligned.m16n8k8.row.col.f32.tf32.tf32.f32",
+          "input": "Tf32",
+          "shape": [
+            16,
+            8,
+            8
+          ],
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "/*0010*/ HMMA.1688.F32.TF32 R4, R0, R0, R0 ;"
+            }
+          }
+        },
+        {
+          "op": "mma.sync.aligned.m16n8k16.row.col.f32.f16.f16.f32",
+          "input": "Fp16",
+          "shape": [
+            16,
+            8,
+            16
+          ],
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "/*0010*/ HMMA.16816.F32 R4, R0, R0, R0 ;"
+            }
+          }
+        },
+        {
+          "op": "mma.sync.aligned.m16n8k16.row.col.f32.bf16.bf16.f32",
+          "input": "Bf16",
+          "shape": [
+            16,
+            8,
+            16
+          ],
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "/*0010*/ HMMA.16816.F32.BF16 R4, R0, R0, R0 ;"
+            }
+          }
+        },
+        {
+          "op": "mma.sync.aligned.m16n8k32.row.col.f32.e4m3.e4m3.f32",
+          "input": "Fp8",
+          "shape": [
+            16,
+            8,
+            32
+          ],
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "/*0010*/ QMMA.16832.F32.E4M3.E4M3 R4, R0, R0, R0 ;"
+            }
+          }
+        },
+        {
+          "op": "mma.sync.aligned.kind::mxf8f6f4.block_scale.scale_vec::1X.m16n8k32.row.col.f32.e4m3.e4m3.f32.ue8m0",
+          "input": "Mxfp8",
+          "shape": [
+            16,
+            8,
+            32
+          ],
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "/*0070*/ QMMA.SF.16832.F32.E4M3.E4M3.E8 R4, R0, R0, R0, R0, R0, UR5 ;"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "arch": "sm_75",
+      "group_bytes": {
+        "known": {
+          "value": 49152,
+          "evidence": "Entry function 'k' uses too much shared data (0xc010 bytes, 0xc000 max)"
+        }
+      },
+      "registers": {
+        "known": {
+          "value": 255,
+          "evidence": "1024 live values: used 255 registers"
+        }
+      },
+      "tiles": [
+        {
+          "op": "mma.sync.aligned.m16n8k8.row.col.f32.f16.f16.f32",
+          "input": "Fp16",
+          "shape": [
+            16,
+            8,
+            8
+          ],
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "/*0010*/ HMMA.1688.F32 R4, R0, R0, R0 ;"
+            }
+          }
+        },
+        {
+          "op": "mma.sync.aligned.m16n8k8.row.col.f32.tf32.tf32.f32",
+          "input": "Tf32",
+          "shape": [
+            16,
+            8,
+            8
+          ],
+          "fact": {
+            "unsupported": {
+              "evidence": "Feature '.tf32' requires .target sm_80 or higher"
+            }
+          }
+        },
+        {
+          "op": "mma.sync.aligned.m16n8k16.row.col.f32.f16.f16.f32",
+          "input": "Fp16",
+          "shape": [
+            16,
+            8,
+            16
+          ],
+          "fact": {
+            "unsupported": {
+              "evidence": "Feature '.m16n8k16' requires .target sm_80 or higher"
+            }
+          }
+        },
+        {
+          "op": "mma.sync.aligned.m16n8k16.row.col.f32.bf16.bf16.f32",
+          "input": "Bf16",
+          "shape": [
+            16,
+            8,
+            16
+          ],
+          "fact": {
+            "unsupported": {
+              "evidence": "Feature '.bf16' requires .target sm_80 or higher"
+            }
+          }
+        },
+        {
+          "op": "mma.sync.aligned.m16n8k32.row.col.f32.e4m3.e4m3.f32",
+          "input": "Fp8",
+          "shape": [
+            16,
+            8,
+            32
+          ],
+          "fact": {
+            "unsupported": {
+              "evidence": "Feature 'mma with FP8 floating point type' requires .target sm_89 or higher"
+            }
+          }
+        },
+        {
+          "op": "mma.sync.aligned.kind::mxf8f6f4.block_scale.scale_vec::1X.m16n8k32.row.col.f32.e4m3.e4m3.f32.ue8m0",
+          "input": "Mxfp8",
+          "shape": [
+            16,
+            8,
+            32
+          ],
+          "fact": {
+            "unsupported": {
+              "evidence": "Instruction 'mma with block scale' not supported on .target 'sm_75'"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "arch": "sm_80",
+      "group_bytes": {
+        "known": {
+          "value": 49152,
+          "evidence": "Entry function 'k' uses too much shared data (0xc010 bytes, 0xc000 max)"
+        }
+      },
+      "registers": {
+        "known": {
+          "value": 255,
+          "evidence": "1024 live values: used 255 registers"
+        }
+      },
+      "tiles": [
+        {
+          "op": "mma.sync.aligned.m16n8k8.row.col.f32.f16.f16.f32",
+          "input": "Fp16",
+          "shape": [
+            16,
+            8,
+            8
+          ],
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "/*0010*/ HMMA.1688.F32 R4, R0, R0, R0 ;"
+            }
+          }
+        },
+        {
+          "op": "mma.sync.aligned.m16n8k8.row.col.f32.tf32.tf32.f32",
+          "input": "Tf32",
+          "shape": [
+            16,
+            8,
+            8
+          ],
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "/*0010*/ HMMA.1688.F32.TF32 R4, R0, R0, R0 ;"
+            }
+          }
+        },
+        {
+          "op": "mma.sync.aligned.m16n8k16.row.col.f32.f16.f16.f32",
+          "input": "Fp16",
+          "shape": [
+            16,
+            8,
+            16
+          ],
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "/*0010*/ HMMA.16816.F32 R4, R0, R0, R0 ;"
+            }
+          }
+        },
+        {
+          "op": "mma.sync.aligned.m16n8k16.row.col.f32.bf16.bf16.f32",
+          "input": "Bf16",
+          "shape": [
+            16,
+            8,
+            16
+          ],
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "/*0010*/ HMMA.16816.F32.BF16 R4, R0, R0, R0 ;"
+            }
+          }
+        },
+        {
+          "op": "mma.sync.aligned.m16n8k32.row.col.f32.e4m3.e4m3.f32",
+          "input": "Fp8",
+          "shape": [
+            16,
+            8,
+            32
+          ],
+          "fact": {
+            "unsupported": {
+              "evidence": "Feature 'mma with FP8 floating point type' requires .target sm_89 or higher"
+            }
+          }
+        },
+        {
+          "op": "mma.sync.aligned.kind::mxf8f6f4.block_scale.scale_vec::1X.m16n8k32.row.col.f32.e4m3.e4m3.f32.ue8m0",
+          "input": "Mxfp8",
+          "shape": [
+            16,
+            8,
+            32
+          ],
+          "fact": {
+            "unsupported": {
+              "evidence": "Instruction 'mma with block scale' not supported on .target 'sm_80'"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "arch": "sm_86",
+      "group_bytes": {
+        "known": {
+          "value": 49152,
+          "evidence": "Entry function 'k' uses too much shared data (0xc010 bytes, 0xc000 max)"
+        }
+      },
+      "registers": {
+        "known": {
+          "value": 255,
+          "evidence": "1024 live values: used 255 registers"
+        }
+      },
+      "tiles": [
+        {
+          "op": "mma.sync.aligned.m16n8k8.row.col.f32.f16.f16.f32",
+          "input": "Fp16",
+          "shape": [
+            16,
+            8,
+            8
+          ],
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "/*0010*/ HMMA.1688.F32 R4, R0, R0, R0 ;"
+            }
+          }
+        },
+        {
+          "op": "mma.sync.aligned.m16n8k8.row.col.f32.tf32.tf32.f32",
+          "input": "Tf32",
+          "shape": [
+            16,
+            8,
+            8
+          ],
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "/*0010*/ HMMA.1688.F32.TF32 R4, R0, R0, R0 ;"
+            }
+          }
+        },
+        {
+          "op": "mma.sync.aligned.m16n8k16.row.col.f32.f16.f16.f32",
+          "input": "Fp16",
+          "shape": [
+            16,
+            8,
+            16
+          ],
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "/*0010*/ HMMA.16816.F32 R4, R0, R0, R0 ;"
+            }
+          }
+        },
+        {
+          "op": "mma.sync.aligned.m16n8k16.row.col.f32.bf16.bf16.f32",
+          "input": "Bf16",
+          "shape": [
+            16,
+            8,
+            16
+          ],
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "/*0010*/ HMMA.16816.F32.BF16 R4, R0, R0, R0 ;"
+            }
+          }
+        },
+        {
+          "op": "mma.sync.aligned.m16n8k32.row.col.f32.e4m3.e4m3.f32",
+          "input": "Fp8",
+          "shape": [
+            16,
+            8,
+            32
+          ],
+          "fact": {
+            "unsupported": {
+              "evidence": "Feature 'mma with FP8 floating point type' requires .target sm_89 or higher"
+            }
+          }
+        },
+        {
+          "op": "mma.sync.aligned.kind::mxf8f6f4.block_scale.scale_vec::1X.m16n8k32.row.col.f32.e4m3.e4m3.f32.ue8m0",
+          "input": "Mxfp8",
+          "shape": [
+            16,
+            8,
+            32
+          ],
+          "fact": {
+            "unsupported": {
+              "evidence": "Instruction 'mma with block scale' not supported on .target 'sm_86'"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "arch": "sm_87",
+      "group_bytes": {
+        "known": {
+          "value": 49152,
+          "evidence": "Entry function 'k' uses too much shared data (0xc010 bytes, 0xc000 max)"
+        }
+      },
+      "registers": {
+        "known": {
+          "value": 255,
+          "evidence": "1024 live values: used 255 registers"
+        }
+      },
+      "tiles": [
+        {
+          "op": "mma.sync.aligned.m16n8k8.row.col.f32.f16.f16.f32",
+          "input": "Fp16",
+          "shape": [
+            16,
+            8,
+            8
+          ],
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "/*0150*/ HMMA.1688.F32 R4, R0, R0, R0 ;"
+            }
+          }
+        },
+        {
+          "op": "mma.sync.aligned.m16n8k8.row.col.f32.tf32.tf32.f32",
+          "input": "Tf32",
+          "shape": [
+            16,
+            8,
+            8
+          ],
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "/*0150*/ HMMA.1688.F32.TF32 R4, R0, R0, R0 ;"
+            }
+          }
+        },
+        {
+          "op": "mma.sync.aligned.m16n8k16.row.col.f32.f16.f16.f32",
+          "input": "Fp16",
+          "shape": [
+            16,
+            8,
+            16
+          ],
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "/*0150*/ HMMA.16816.F32 R4, R0, R0, R0 ;"
+            }
+          }
+        },
+        {
+          "op": "mma.sync.aligned.m16n8k16.row.col.f32.bf16.bf16.f32",
+          "input": "Bf16",
+          "shape": [
+            16,
+            8,
+            16
+          ],
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "/*0150*/ HMMA.16816.F32.BF16 R4, R0, R0, R0 ;"
+            }
+          }
+        },
+        {
+          "op": "mma.sync.aligned.m16n8k32.row.col.f32.e4m3.e4m3.f32",
+          "input": "Fp8",
+          "shape": [
+            16,
+            8,
+            32
+          ],
+          "fact": {
+            "unsupported": {
+              "evidence": "Feature 'mma with FP8 floating point type' requires .target sm_89 or higher"
+            }
+          }
+        },
+        {
+          "op": "mma.sync.aligned.kind::mxf8f6f4.block_scale.scale_vec::1X.m16n8k32.row.col.f32.e4m3.e4m3.f32.ue8m0",
+          "input": "Mxfp8",
+          "shape": [
+            16,
+            8,
+            32
+          ],
+          "fact": {
+            "unsupported": {
+              "evidence": "Instruction 'mma with block scale' not supported on .target 'sm_87'"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "arch": "sm_88",
+      "group_bytes": {
+        "known": {
+          "value": 49152,
+          "evidence": "Entry function 'k' uses too much shared data (0xc010 bytes, 0xc000 max)"
+        }
+      },
+      "registers": {
+        "known": {
+          "value": 255,
+          "evidence": "1024 live values: used 255 registers"
+        }
+      },
+      "tiles": [
+        {
+          "op": "mma.sync.aligned.m16n8k8.row.col.f32.f16.f16.f32",
+          "input": "Fp16",
+          "shape": [
+            16,
+            8,
+            8
+          ],
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "/*0010*/ HMMA.1688.F32 R4, R0, R0, R0 ;"
+            }
+          }
+        },
+        {
+          "op": "mma.sync.aligned.m16n8k8.row.col.f32.tf32.tf32.f32",
+          "input": "Tf32",
+          "shape": [
+            16,
+            8,
+            8
+          ],
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "/*0010*/ HMMA.1688.F32.TF32 R4, R0, R0, R0 ;"
+            }
+          }
+        },
+        {
+          "op": "mma.sync.aligned.m16n8k16.row.col.f32.f16.f16.f32",
+          "input": "Fp16",
+          "shape": [
+            16,
+            8,
+            16
+          ],
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "/*0010*/ HMMA.16816.F32 R4, R0, R0, R0 ;"
+            }
+          }
+        },
+        {
+          "op": "mma.sync.aligned.m16n8k16.row.col.f32.bf16.bf16.f32",
+          "input": "Bf16",
+          "shape": [
+            16,
+            8,
+            16
+          ],
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "/*0010*/ HMMA.16816.F32.BF16 R4, R0, R0, R0 ;"
+            }
+          }
+        },
+        {
+          "op": "mma.sync.aligned.m16n8k32.row.col.f32.e4m3.e4m3.f32",
+          "input": "Fp8",
+          "shape": [
+            16,
+            8,
+            32
+          ],
+          "fact": {
+            "unsupported": {
+              "evidence": "Feature 'mma with FP8 floating point type' requires .target sm_89 or higher"
+            }
+          }
+        },
+        {
+          "op": "mma.sync.aligned.kind::mxf8f6f4.block_scale.scale_vec::1X.m16n8k32.row.col.f32.e4m3.e4m3.f32.ue8m0",
+          "input": "Mxfp8",
+          "shape": [
+            16,
+            8,
+            32
+          ],
+          "fact": {
+            "unsupported": {
+              "evidence": "Instruction 'mma with block scale' not supported on .target 'sm_88'"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "arch": "sm_89",
+      "group_bytes": {
+        "known": {
+          "value": 49152,
+          "evidence": "Entry function 'k' uses too much shared data (0xc010 bytes, 0xc000 max)"
+        }
+      },
+      "registers": {
+        "known": {
+          "value": 255,
+          "evidence": "1024 live values: used 255 registers"
+        }
+      },
+      "tiles": [
+        {
+          "op": "mma.sync.aligned.m16n8k8.row.col.f32.f16.f16.f32",
+          "input": "Fp16",
+          "shape": [
+            16,
+            8,
+            8
+          ],
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "/*0010*/ HMMA.1688.F32 R4, R0, R0, R0 ;"
+            }
+          }
+        },
+        {
+          "op": "mma.sync.aligned.m16n8k8.row.col.f32.tf32.tf32.f32",
+          "input": "Tf32",
+          "shape": [
+            16,
+            8,
+            8
+          ],
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "/*0010*/ HMMA.1688.F32.TF32 R4, R0, R0, R0 ;"
+            }
+          }
+        },
+        {
+          "op": "mma.sync.aligned.m16n8k16.row.col.f32.f16.f16.f32",
+          "input": "Fp16",
+          "shape": [
+            16,
+            8,
+            16
+          ],
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "/*0010*/ HMMA.16816.F32 R4, R0, R0, R0 ;"
+            }
+          }
+        },
+        {
+          "op": "mma.sync.aligned.m16n8k16.row.col.f32.bf16.bf16.f32",
+          "input": "Bf16",
+          "shape": [
+            16,
+            8,
+            16
+          ],
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "/*0010*/ HMMA.16816.F32.BF16 R4, R0, R0, R0 ;"
+            }
+          }
+        },
+        {
+          "op": "mma.sync.aligned.m16n8k32.row.col.f32.e4m3.e4m3.f32",
+          "input": "Fp8",
+          "shape": [
+            16,
+            8,
+            32
+          ],
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "/*0010*/ QMMA.16832.F32.E4M3.E4M3 R4, R0.ROW, R0.COL, R0 ;"
+            }
+          }
+        },
+        {
+          "op": "mma.sync.aligned.kind::mxf8f6f4.block_scale.scale_vec::1X.m16n8k32.row.col.f32.e4m3.e4m3.f32.ue8m0",
+          "input": "Mxfp8",
+          "shape": [
+            16,
+            8,
+            32
+          ],
+          "fact": {
+            "unsupported": {
+              "evidence": "Instruction 'mma with block scale' not supported on .target 'sm_89'"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "arch": "sm_90",
+      "group_bytes": {
+        "known": {
+          "value": 49152,
+          "evidence": "Entry function 'k' uses too much shared data (0xc010 bytes, 0xc000 max)"
+        }
+      },
+      "registers": {
+        "known": {
+          "value": 255,
+          "evidence": "1024 live values: used 255 registers"
+        }
+      },
+      "tiles": [
+        {
+          "op": "mma.sync.aligned.m16n8k8.row.col.f32.f16.f16.f32",
+          "input": "Fp16",
+          "shape": [
+            16,
+            8,
+            8
+          ],
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "/*0020*/ HMMA.1688.F32 R4, R0, R0, R4 ;"
+            }
+          }
+        },
+        {
+          "op": "mma.sync.aligned.m16n8k8.row.col.f32.tf32.tf32.f32",
+          "input": "Tf32",
+          "shape": [
+            16,
+            8,
+            8
+          ],
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "/*0020*/ HMMA.1688.F32.TF32 R4, R4, R4, R4 ;"
+            }
+          }
+        },
+        {
+          "op": "mma.sync.aligned.m16n8k16.row.col.f32.f16.f16.f32",
+          "input": "Fp16",
+          "shape": [
+            16,
+            8,
+            16
+          ],
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "/*0020*/ HMMA.16816.F32 R4, R4, R4, R4 ;"
+            }
+          }
+        },
+        {
+          "op": "mma.sync.aligned.m16n8k16.row.col.f32.bf16.bf16.f32",
+          "input": "Bf16",
+          "shape": [
+            16,
+            8,
+            16
+          ],
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "/*0020*/ HMMA.16816.F32.BF16 R4, R4, R4, R4 ;"
+            }
+          }
+        },
+        {
+          "op": "mma.sync.aligned.m16n8k32.row.col.f32.e4m3.e4m3.f32",
+          "input": "Fp8",
+          "shape": [
+            16,
+            8,
+            32
+          ],
+          "fact": {
+            "emulated": {
+              "evidence": "compiles without QMMA.16832.F32.E4M3.E4M3"
+            }
+          }
+        },
+        {
+          "op": "mma.sync.aligned.kind::mxf8f6f4.block_scale.scale_vec::1X.m16n8k32.row.col.f32.e4m3.e4m3.f32.ue8m0",
+          "input": "Mxfp8",
+          "shape": [
+            16,
+            8,
+            32
+          ],
+          "fact": {
+            "unsupported": {
+              "evidence": "Instruction 'mma with block scale' not supported on .target 'sm_90'"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "arch": "sm_90a",
+      "group_bytes": {
+        "known": {
+          "value": 232448,
+          "evidence": "Entry function 'k' uses too much shared data (0x38c10 bytes, 0x38c00 max)"
+        }
+      },
+      "registers": {
+        "known": {
+          "value": 255,
+          "evidence": "1024 live values: used 255 registers"
+        }
+      },
+      "tiles": [
+        {
+          "op": "mma.sync.aligned.m16n8k8.row.col.f32.f16.f16.f32",
+          "input": "Fp16",
+          "shape": [
+            16,
+            8,
+            8
+          ],
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "/*0020*/ HMMA.1688.F32 R4, R0, R0, R4 ;"
+            }
+          }
+        },
+        {
+          "op": "mma.sync.aligned.m16n8k8.row.col.f32.tf32.tf32.f32",
+          "input": "Tf32",
+          "shape": [
+            16,
+            8,
+            8
+          ],
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "/*0020*/ HMMA.1688.F32.TF32 R4, R4, R4, R4 ;"
+            }
+          }
+        },
+        {
+          "op": "mma.sync.aligned.m16n8k16.row.col.f32.f16.f16.f32",
+          "input": "Fp16",
+          "shape": [
+            16,
+            8,
+            16
+          ],
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "/*0020*/ HMMA.16816.F32 R4, R4, R4, R4 ;"
+            }
+          }
+        },
+        {
+          "op": "mma.sync.aligned.m16n8k16.row.col.f32.bf16.bf16.f32",
+          "input": "Bf16",
+          "shape": [
+            16,
+            8,
+            16
+          ],
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "/*0020*/ HMMA.16816.F32.BF16 R4, R4, R4, R4 ;"
+            }
+          }
+        },
+        {
+          "op": "mma.sync.aligned.m16n8k32.row.col.f32.e4m3.e4m3.f32",
+          "input": "Fp8",
+          "shape": [
+            16,
+            8,
+            32
+          ],
+          "fact": {
+            "emulated": {
+              "evidence": "compiles without QMMA.16832.F32.E4M3.E4M3"
+            }
+          }
+        },
+        {
+          "op": "mma.sync.aligned.kind::mxf8f6f4.block_scale.scale_vec::1X.m16n8k32.row.col.f32.e4m3.e4m3.f32.ue8m0",
+          "input": "Mxfp8",
+          "shape": [
+            16,
+            8,
+            32
+          ],
+          "fact": {
+            "unsupported": {
+              "evidence": "Instruction 'mma with block scale' not supported on .target 'sm_90a'"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

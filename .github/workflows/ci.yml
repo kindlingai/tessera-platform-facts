@@ -4,6 +4,7 @@ on:
   pull_request:
   push:
     branches: [main]
+  workflow_call:
 
 permissions:
   contents: read
@@ -22,11 +23,29 @@ jobs:
       - run: cargo test --workspace --locked
       - run: cargo package --locked -p tessera-platform-facts
 
-  rocm:
+  facts:
+    strategy:
+      fail-fast: false
+      matrix:
+        platform: [rocm, cuda, intel]
     runs-on: ubuntu-24.04
-    timeout-minutes: 10
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: dtolnay/rust-toolchain@1.99.1
-      - uses: ./.github/actions/llvm
-      - run: cargo run --locked -p prober -- check
+      - uses: ./.github/actions/toolchain
+        with:
+          platform: ${{ matrix.platform }}
+      - run: cargo build --locked -p prober
+      - id: check
+        run: cargo run --locked -p prober -- check ${{ matrix.platform }}
+      # The artifact holds the files to commit when the facts change.
+      - if: failure() && steps.check.outcome == 'failure'
+        run: cargo run --locked -p prober -- write ${{ matrix.platform }}
+      - if: failure() && steps.check.outcome == 'failure'
+        uses: actions/upload-artifact@v4
+        with:
+          name: facts-${{ matrix.platform }}
+          path: |
+            facts/${{ matrix.platform }}.json
+            src/${{ matrix.platform }}.rs

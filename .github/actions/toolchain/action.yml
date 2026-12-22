@@ -1,0 +1,61 @@
+name: toolchain
+description: Installs the compilers for one platform and names them for the prober
+inputs:
+  platform:
+    description: rocm, cuda or intel
+    required: true
+runs:
+  using: composite
+  steps:
+    - if: inputs.platform == 'rocm'
+      shell: bash
+      env:
+        MAJOR: '22'
+      run: |
+        set -euo pipefail
+        . /etc/os-release
+        sudo curl -fsSL https://apt.llvm.org/llvm-snapshot.gpg.key -o /etc/apt/keyrings/llvm.asc
+        echo "deb [signed-by=/etc/apt/keyrings/llvm.asc] https://apt.llvm.org/$VERSION_CODENAME/ llvm-toolchain-$VERSION_CODENAME-$MAJOR main" \
+          | sudo tee /etc/apt/sources.list.d/llvm.list
+        sudo apt-get update -q
+        sudo apt-get install -y -q --no-install-recommends "clang-$MAJOR"
+        echo "CLANG=/usr/bin/clang-$MAJOR" >> "$GITHUB_ENV"
+    - if: inputs.platform == 'cuda'
+      shell: bash
+      env:
+        RELEASE: '13.5'
+      run: |
+        set -euo pipefail
+        repo=https://developer.download.nvidia.com/compute/cuda/repos/ubuntu2404/x86_64
+        curl -fsSL "$repo/cuda-keyring_1.1-1_all.deb" -o "$RUNNER_TEMP/keyring.deb"
+        sudo dpkg -i "$RUNNER_TEMP/keyring.deb"
+        sudo apt-get update -q
+        sudo apt-get install -y -q --no-install-recommends "cuda-nvcc-${RELEASE/./-}" "cuda-nvdisasm-${RELEASE/./-}"
+        bin="/usr/local/cuda-$RELEASE/bin"
+        test -x "$bin/ptxas"
+        test -x "$bin/nvdisasm"
+        printf 'PTXAS=%s\nNVDISASM=%s\n' "$bin/ptxas" "$bin/nvdisasm" >> "$GITHUB_ENV"
+    - if: inputs.platform == 'intel'
+      shell: bash
+      env:
+        RUNTIME: 26.44.40734.8
+        IGC: 2.43.9
+        IGC_BUILD: '23453'
+      run: |
+        set -euo pipefail
+        mkdir "$RUNNER_TEMP/intel"
+        cd "$RUNNER_TEMP/intel"
+        runtime="https://github.com/intel/compute-runtime/releases/download/$RUNTIME"
+        igc="https://github.com/intel/intel-graphics-compiler/releases/download/v$IGC"
+        curl -fsSL --remote-name-all \
+          "$runtime/intel-ocloc_$RUNTIME-0_amd64.deb" \
+          "$igc/intel-igc-core-2_$IGC+${IGC_BUILD}_amd64.deb" \
+          "$igc/intel-igc-opencl-2_$IGC+${IGC_BUILD}_amd64.deb"
+        sha256sum --check --strict <<EOF
+        fc73b67627c85682c2f9c47266f30fe20922801a65e62f863923af07fd67617e  intel-ocloc_$RUNTIME-0_amd64.deb
+        552916f771d8ec69a04e88f7c5a760f29c9cb2302dbf721ebde2144eae94817f  intel-igc-core-2_$IGC+${IGC_BUILD}_amd64.deb
+        aec09bf2e1f30f6bfb79597a42b3f7d9935c5835c5cfbf863f28ceff48fc88d6  intel-igc-opencl-2_$IGC+${IGC_BUILD}_amd64.deb
+        EOF
+        sudo apt-get install -y -q ./*.deb
+        sudo ldconfig
+        echo "OCLOC=$(command -v ocloc)" >> "$GITHUB_ENV"

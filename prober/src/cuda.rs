@@ -1,0 +1,255 @@
+//! Probes for NVIDIA chips, through ptxas and nvdisasm.
+
+use crate::facts::{self, Fact, Facts, Tile, check_forms};
+use crate::tool::{self, Folder, parallel};
+use serde::{Deserialize, Serialize};
+
+/// The errors that name a missing feature.
+const REFUSALS: [&str; 2] = ["not supported on .target", "requires .target"];
+
+/// More live values than a thread has registers.
+const LIVE: usize = 1024;
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+pub struct Chip {
+    pub arch: String,
+    pub group_bytes: Fact<usize>,
+    pub registers: Fact<usize>,
+    pub tiles: Vec<Tile>,
+}
+
+/// One `mma` form. The counts are registers per operand.
+struct Mma {
+    op: &'static str,
+    /// The machine instruction that runs the form.
+    instruction: &'static str,
+    input: &'static str,
+    shape: [usize; 3],
+    a: usize,
+    b: usize,
+    /// The scale operands of a block-scaled form.
+    scales: &'static str,
+}
+
+const fn mma(
+    input: &'static str,
+    shape: [usize; 3],
+    (a, b): (usize, usize),
+    instruction: &'static str,
+    op: &'static str,
+) -> Mma {
+    Mma {
+        op,
+        instruction,
+        input,
+        shape,
+        a,
+        b,
+        scales: "",
+    }
+}
+
+const MXFP8: Mma = Mma {
+    scales: ",{%s1},{%h1,%h2},{%s2},{%h3,%h4}",
+    ..mma(
+        "Mxfp8",
+        [16, 8, 32],
+        (4, 2),
+        "QMMA.SF.16832.F32.E4M3.E4M3.E8 ",
+        "mma.sync.aligned.kind::mxf8f6f4.block_scale.scale_vec::1X.m16n8k32.row.col.f32.e4m3.e4m3.f32.ue8m0",
+    )
+};
+
+const MMA: [Mma; 6] = [
+    mma(
+        "Fp16",
+        [16, 8, 8],
+        (2, 1),
+        "HMMA.1688.F32 ",
+        "mma.sync.aligned.m16n8k8.row.col.f32.f16.f16.f32",
+    ),
+    mma(
+        "Tf32",
+        [16, 8, 8],
+        (4, 2),
+        "HMMA.1688.F32.TF32 ",
+        "mma.sync.aligned.m16n8k8.row.col.f32.tf32.tf32.f32",
+    ),
+    mma(
+        "Fp16",
+        [16, 8, 16],
+        (4, 2),
+        "HMMA.16816.F32 ",
+        "mma.sync.aligned.m16n8k16.row.col.f32.f16.f16.f32",
+    ),
+    mma(
+        "Bf16",
+        [16, 8, 16],
+        (4, 2),
+        "HMMA.16816.F32.BF16 ",
+        "mma.sync.aligned.m16n8k16.row.col.f32.bf16.bf16.f32",
+    ),
+    mma(
+        "Fp8",
+        [16, 8, 32],
+        (4, 2),
+        "QMMA.16832.F32.E4M3.E4M3 ",
+        "mma.sync.aligned.m16n8k32.row.col.f32.e4m3.e4m3.f32",
+    ),
+    MXFP8,
+];
+
+struct Ptxas {
+    path: String,
+    nvdisasm: String,
+    /// The compiler release, as `13.5`.
+    release: String,
+    /// The PTX version of the release, as `9.5`.
+    ptx: String,
+}
+
+/// CUDA 13.5 has PTX 9.5. The major versions differ by four.
+fn ptx_version(release: &str) -> String {
+    let (major, minor) = release.split_once('.').expect("the release has two parts");
+    let major: usize = major.parse().expect("the major version is a number");
+    format!("{}.{minor}", major - 4)
+}
+
+impl Ptxas {
+    fn new(path: String, nvdisasm: String) -> Self {
+        let text = tool::run(&path, &["--version"], "").expect("ptxas --version failed");
+        let release = text
+            .split_once("release ")
+            .and_then(|(_, r)| r.split_once(','));
+        let release = release.expect("ptxas gives no release").0.to_string();
+        Self {
+            ptx: ptx_version(&release),
+            path,
+            nvdisasm,
+            release,
+        }
+    }
+
+    /// Every chip in the help text, as `'sm_120a'`.
+    fn chips(&self) -> Vec<String> {
+        let text = tool::run(&self.path, &["--help"], "").expect("ptxas --help failed");
+        let mut chips = Vec::new();
+        for word in text.split('\'') {
+            let digits = word.strip_prefix("sm_").unwrap_or_default();
+            let whole = digits.chars().all(|c| c.is_ascii_alphanumeric());
+            if !digits.is_empty() && whole && !chips.iter().any(|c| c == word) {
+                chips.push(word.to_string());
+            }
+        }
+        assert!(!chips.is_empty(), "ptxas lists no chips:\n{text}");
+        chips
+    }
+
+    /// Compiles a kernel body. Returns the messages and the binary's folder.
+    fn compile(&self, arch: &str, body: &str) -> Result<(String, Folder), String> {
+        let folder = Folder::new();
+        let source = format!(
+            ".version {}\n.target {arch}\n.address_size 64\n.visible .entry k(.param .u64 o) {{\n{body}\nret;\n}}\n",
+            self.ptx
+        );
+        let source = folder.write("k.ptx", &source);
+        let chip = format!("-arch={arch}");
+        let binary = folder.file("k.cubin");
+        let text = tool::run(&self.path, &[&chip, "-v", &source, "-o", &binary], "")?;
+        Ok((text, folder))
+    }
+
+    fn assembly(&self, arch: &str, body: &str) -> Result<String, String> {
+        let (_, folder) = self.compile(arch, body)?;
+        tool::run(&self.nvdisasm, &["-c", &folder.file("k.cubin")], "")
+    }
+}
+
+pub fn probe() -> Facts<Chip> {
+    let ptxas = Ptxas::new(tool::path("PTXAS"), tool::path("NVDISASM"));
+    let chips = parallel(&ptxas.chips(), |arch| Chip {
+        group_bytes: group_bytes(&ptxas, arch),
+        registers: registers(&ptxas, arch),
+        tiles: MMA.iter().map(|m| tile(&ptxas, arch, m)).collect(),
+        arch: arch.clone(),
+    });
+    check_forms(chips.iter().flat_map(|c: &Chip| &c.tiles));
+    Facts {
+        toolchain: format!("CUDA {}", ptxas.release),
+        chips,
+    }
+}
+
+fn group_bytes(ptxas: &Ptxas, arch: &str) -> Fact<usize> {
+    let compile = |bytes| {
+        let body = format!(
+            ".reg .b32 %r<4>; .reg .b64 %d<2>;
+.shared .align 4 .b8 b[{bytes}];
+ld.param.u64 %d1, [o];
+mov.u32 %r1, b;
+ld.shared.u32 %r2, [%r1+8];
+st.shared.u32 [%r1+4], %r2;
+ld.shared.u32 %r3, [%r1];
+st.global.u32 [%d1], %r3;"
+        );
+        ptxas.compile(arch, &body).map(|_| ())
+    };
+    facts::group_bytes(compile, |error| {
+        let (_, rest) = error.split_once(" bytes, 0x")?;
+        usize::from_str_radix(rest.split_once(" max")?.0, 16).ok()
+    })
+}
+
+/// Keeps too many values live, then reads how many registers hold them.
+fn registers(ptxas: &Ptxas, arch: &str) -> Fact<usize> {
+    let mut body = format!(".reg .f32 %f<{LIVE}>; .reg .b64 %d<2>;\nld.param.u64 %d1, [o];\n");
+    for (op, store) in [("ld", false), ("st", true)] {
+        for at in 0..LIVE {
+            let (value, place) = (format!("%f{at}"), format!("[%d1+{}]", 4 * at));
+            let (to, from) = if store {
+                (place, value)
+            } else {
+                (value, place)
+            };
+            body.push_str(&format!("{op}.volatile.global.f32 {to}, {from};\n"));
+        }
+    }
+    let text = match ptxas.compile(arch, &body) {
+        Ok((text, _)) => text,
+        Err(evidence) => return Fact::Undetermined { evidence },
+    };
+    let used = text.lines().find_map(|l| {
+        let (_, rest) = l.split_once("Used ")?;
+        rest.split_once(" registers")?.0.parse().ok()
+    });
+    match used {
+        Some(value) if value < LIVE => Fact::Known {
+            value,
+            evidence: format!("{LIVE} live values: used {value} registers"),
+        },
+        _ => Fact::Undetermined { evidence: text },
+    }
+}
+
+/// `{%a1,%a2}` for two registers named `a`.
+fn operand(name: &str, count: usize) -> String {
+    let names: Vec<_> = (1..=count).map(|n| format!("%{name}{n}")).collect();
+    format!("{{{}}}", names.join(","))
+}
+
+fn tile(ptxas: &Ptxas, arch: &str, mma: &Mma) -> Tile {
+    let (a, b, sums) = (operand("a", mma.a), operand("b", mma.b), operand("c", 4));
+    let body = format!(
+        ".reg .b16 %h<5>; .reg .b32 %a<5>; .reg .b32 %b<3>; .reg .b32 %s<3>; .reg .f32 %c<5>; .reg .b64 %d<2>;
+ld.param.u64 %d1, [o];
+{} {sums}, {a}, {b}, {sums}{};
+st.global.f32 [%d1], %c1;",
+        mma.op, mma.scales
+    );
+    Tile {
+        op: mma.op.into(),
+        input: mma.input.into(),
+        shape: mma.shape,
+        fact: facts::tile(ptxas.assembly(arch, &body), mma.instruction, &REFUSALS),
+    }
+}

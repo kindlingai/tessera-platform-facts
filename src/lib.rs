@@ -3,10 +3,20 @@
 #![no_std]
 
 #[rustfmt::skip]
+mod cuda;
+#[rustfmt::skip]
+mod intel;
+#[rustfmt::skip]
 mod rocm;
 
-pub use rocm::{ROCM, ROCM_LLVM};
+pub use cuda::{CUDA, CUDA_TOOLCHAIN};
+pub use intel::{INTEL, INTEL_TOOLCHAIN};
+pub use rocm::{ROCM, ROCM_TOOLCHAIN};
 
+/// The CUDA facts with the compiler output that supports each one.
+pub const CUDA_JSON: &str = include_str!("../facts/cuda.json");
+/// The Intel facts with the compiler output that supports each one.
+pub const INTEL_JSON: &str = include_str!("../facts/intel.json");
 /// The ROCm facts with the compiler output that supports each one.
 pub const ROCM_JSON: &str = include_str!("../facts/rocm.json");
 
@@ -14,7 +24,9 @@ pub const ROCM_JSON: &str = include_str!("../facts/rocm.json");
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Fact<T> {
     Known(T),
-    /// The compiler refused the probe for this chip.
+    /// The compiler accepts the operation but uses other instructions for it.
+    Emulated,
+    /// The compiler refuses the probe for this chip.
     Unsupported,
     /// The compiler gave no answer that the prober can read.
     Undetermined,
@@ -24,7 +36,7 @@ impl<T: Copy> Fact<T> {
     pub fn known(self) -> Option<T> {
         match self {
             Self::Known(value) => Some(value),
-            Self::Unsupported | Self::Undetermined => None,
+            Self::Emulated | Self::Unsupported | Self::Undetermined => None,
         }
     }
 }
@@ -47,25 +59,41 @@ pub enum Input {
     Bf16,
     /// Fp8 with four exponent bits.
     Fp8,
+    /// Block-scaled fp8 with four exponent bits.
+    Mxfp8,
+    Tf32,
 }
 
-/// One matrix multiply builtin.
+/// One matrix multiply instruction form.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct Tile {
-    pub builtin: &'static str,
+    /// The compiler builtin or the PTX instruction.
+    pub op: &'static str,
     pub input: Input,
     /// Rows, columns and depth.
     pub shape: [usize; 3],
-    /// Whether this chip runs the builtin.
+    /// Whether this chip has the instruction.
     pub fact: Fact<()>,
 }
 
-/// What a chip offers at one wave size.
+/// The first tile for an input type that the chip has.
+fn first(tiles: &'static [Tile], input: Input) -> Option<&'static Tile> {
+    let has = |t: &&Tile| t.input == input && t.fact == Fact::Known(());
+    tiles.iter().find(has)
+}
+
+/// What a ROCm chip offers at one wave size.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
-pub struct Mode {
+pub struct RocmMode {
     pub lanes: usize,
     pub registers: Fact<Registers>,
     pub tiles: &'static [Tile],
+}
+
+impl RocmMode {
+    pub fn tile(&self, input: Input) -> Option<&'static Tile> {
+        first(self.tiles, input)
+    }
 }
 
 /// One ROCm chip.
@@ -76,26 +104,92 @@ pub struct Rocm {
     pub default_lanes: Fact<usize>,
     /// The most group memory one kernel may declare, in bytes.
     pub group_bytes: Fact<usize>,
-    pub modes: &'static [Mode],
+    pub modes: &'static [RocmMode],
 }
 
 impl Rocm {
-    pub fn mode(&self, lanes: usize) -> Option<&'static Mode> {
+    pub fn mode(&self, lanes: usize) -> Option<&'static RocmMode> {
         self.modes.iter().find(|m| m.lanes == lanes)
-    }
-}
-
-impl Mode {
-    /// The first tile this mode runs for an input type.
-    pub fn tile(&self, input: Input) -> Option<&'static Tile> {
-        let runs = |t: &&Tile| t.input == input && t.fact == Fact::Known(());
-        self.tiles.iter().find(runs)
     }
 }
 
 /// The facts for one chip, such as `gfx1151`.
 pub fn rocm(arch: &str) -> Option<&'static Rocm> {
     ROCM.iter().find(|c| c.arch == arch)
+}
+
+/// One CUDA compiler target.
+///
+/// A target that ends in `a`, such as `sm_120a`, permits features that only
+/// that chip has. The plain target gives the portable subset.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct Cuda {
+    pub arch: &'static str,
+    /// The most shared memory one kernel may declare, in bytes.
+    pub group_bytes: Fact<usize>,
+    /// The most 32-bit registers one thread uses.
+    pub registers: Fact<usize>,
+    pub tiles: &'static [Tile],
+}
+
+impl Cuda {
+    pub fn tile(&self, input: Input) -> Option<&'static Tile> {
+        first(self.tiles, input)
+    }
+}
+
+/// The facts for one target, such as `sm_121a`.
+pub fn cuda(arch: &str) -> Option<&'static Cuda> {
+    CUDA.iter().find(|c| c.arch == arch)
+}
+
+/// The general registers of one Intel hardware thread.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct Grf {
+    pub count: usize,
+    /// Hardware threads per execution unit.
+    pub threads: usize,
+}
+
+/// What an Intel chip offers at one subgroup size.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct IntelMode {
+    pub lanes: usize,
+    pub tiles: &'static [Tile],
+}
+
+impl IntelMode {
+    pub fn tile(&self, input: Input) -> Option<&'static Tile> {
+        first(self.tiles, input)
+    }
+}
+
+/// One Intel hardware version.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct Intel {
+    /// The version, such as `20.2.0`.
+    pub ip: &'static str,
+    pub names: &'static [&'static str],
+    pub device_ids: &'static [u32],
+    /// The most local memory one kernel may declare, in bytes.
+    pub group_bytes: Fact<usize>,
+    pub registers: Fact<Grf>,
+    /// The same with the compiler's large register option.
+    pub large_registers: Fact<Grf>,
+    pub modes: &'static [IntelMode],
+}
+
+impl Intel {
+    pub fn mode(&self, lanes: usize) -> Option<&'static IntelMode> {
+        self.modes.iter().find(|m| m.lanes == lanes)
+    }
+}
+
+/// Each hardware version of a device, such as `0xe223`.
+pub fn intel(device_id: u32) -> impl Iterator<Item = &'static Intel> {
+    INTEL
+        .iter()
+        .filter(move |c| c.device_ids.contains(&device_id))
 }
 
 #[cfg(test)]
@@ -106,8 +200,22 @@ mod tests {
     fn a_tile_is_found_by_wave_size_and_input() {
         let chip = rocm("gfx1201").expect("gfx1201 is in the table");
         let tile = chip.mode(32).and_then(|m| m.tile(Input::Bf16));
-        let builtin = tile.expect("gfx1201 has a bf16 tile").builtin;
+        let builtin = tile.expect("gfx1201 has a bf16 tile").op;
         assert_eq!(builtin, "__builtin_amdgcn_wmma_f32_16x16x16_bf16_w32_gfx12");
         assert_eq!(rocm("gfx942").and_then(|c| c.mode(32)), None);
+    }
+
+    #[test]
+    fn an_emulated_tile_is_not_found() {
+        let tile = |arch| cuda(arch).and_then(|c| c.tile(Input::Fp8));
+        assert_eq!(tile("sm_90a"), None);
+        assert!(tile("sm_120a").is_some());
+    }
+
+    #[test]
+    fn a_device_id_finds_its_version() {
+        let mut versions = intel(0xe223);
+        assert_eq!(versions.next().map(|c| c.ip), Some("20.2.0"));
+        assert_eq!(versions.next(), None);
     }
 }

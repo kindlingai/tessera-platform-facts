@@ -1,59 +1,171 @@
-//! Writes the facts as a Rust table.
+//! Writes the facts as Rust tables.
 
-use crate::facts::{Fact, Facts};
-use std::fmt::Write;
+use crate::facts::{Fact, Facts, Tile};
+use crate::{cuda, intel, rocm};
+
+/// A chip that has a row in a Rust table.
+pub trait Row {
+    /// The row type, and the types it uses.
+    const TYPE: &str;
+    const USES: &str;
+    const TABLE: &str;
+
+    /// The name that finds the chip.
+    fn key(&self) -> &str;
+
+    fn row(&self) -> String;
+}
+
+pub fn rust<C: Row>(facts: &Facts<C>) -> String {
+    let (kind, uses, table) = (C::TYPE, C::USES, C::TABLE);
+    let rows: String = facts.chips.iter().map(Row::row).collect();
+    format!(
+        "// Written by the prober. Do not edit.
+
+use crate::{{{uses}}};
+
+/// The toolchain that gave these facts.
+pub const {table}_TOOLCHAIN: &str = {:?};
+
+/// Every chip that the toolchain names.
+pub const {table}: &[{kind}] = &[
+{rows}];
+",
+        facts.toolchain
+    )
+}
 
 fn fact<T>(fact: &Fact<T>, value: impl Fn(&T) -> String) -> String {
     match fact {
         Fact::Known { value: v, .. } => format!("Fact::Known({})", value(v)),
+        Fact::Emulated { .. } => "Fact::Emulated".into(),
         Fact::Unsupported { .. } => "Fact::Unsupported".into(),
         Fact::Undetermined { .. } => "Fact::Undetermined".into(),
     }
 }
 
-pub fn rust(facts: &Facts) -> String {
-    let mut out = String::new();
-    write(&mut out, facts).expect("a string accepts all writes");
-    out
+fn number(value: &Fact<usize>) -> String {
+    fact(value, usize::to_string)
 }
 
-fn write(out: &mut String, facts: &Facts) -> std::fmt::Result {
-    writeln!(out, "// Written by the prober. Do not edit.\n")?;
-    writeln!(
-        out,
-        "use crate::{{Fact, Input, Mode, Registers, Rocm, Tile}};\n"
-    )?;
-    writeln!(out, "/// The LLVM version that gave these facts.")?;
-    writeln!(out, "pub const ROCM_LLVM: &str = {:?};\n", facts.llvm)?;
-    writeln!(out, "/// Every AMD chip that LLVM names.")?;
-    writeln!(out, "pub const ROCM: &[Rocm] = &[")?;
-    for chip in &facts.chips {
-        writeln!(out, "    Rocm {{")?;
-        writeln!(out, "        arch: {:?},", chip.arch)?;
-        let lanes = fact(&chip.default_lanes, usize::to_string);
-        writeln!(out, "        default_lanes: {lanes},")?;
-        let group = fact(&chip.group_bytes, usize::to_string);
-        writeln!(out, "        group_bytes: {group},")?;
-        writeln!(out, "        modes: &[")?;
-        for mode in &chip.modes {
-            let registers = fact(&mode.registers, |r| format!("{r:?}"));
-            writeln!(out, "            Mode {{")?;
-            writeln!(out, "                lanes: {},", mode.lanes)?;
-            writeln!(out, "                registers: {registers},")?;
-            writeln!(out, "                tiles: &[")?;
-            for t in &mode.tiles {
-                writeln!(
-                    out,
-                    "                    Tile {{ builtin: {:?}, input: Input::{}, shape: {:?}, fact: {} }},",
-                    t.builtin,
-                    t.input,
-                    t.shape,
-                    fact(&t.fact, |()| "()".into())
-                )?;
-            }
-            writeln!(out, "                ],\n            }},")?;
-        }
-        writeln!(out, "        ],\n    }},")?;
+fn tiles(tiles: &[Tile], indent: &str) -> String {
+    let mut out = String::from("&[\n");
+    for t in tiles {
+        let runs = fact(&t.fact, |()| "()".into());
+        out.push_str(&format!(
+            "{indent}    Tile {{ op: {:?}, input: Input::{}, shape: {:?}, fact: {runs} }},\n",
+            t.op, t.input, t.shape
+        ));
     }
-    writeln!(out, "];")
+    out + indent + "]"
+}
+
+impl Row for rocm::Chip {
+    const TYPE: &str = "Rocm";
+    const USES: &str = "Fact, Input, Registers, Rocm, RocmMode, Tile";
+    const TABLE: &str = "ROCM";
+
+    fn key(&self) -> &str {
+        &self.arch
+    }
+
+    fn row(&self) -> String {
+        let mut modes = String::new();
+        for mode in &self.modes {
+            modes.push_str(&format!(
+                "            RocmMode {{
+                lanes: {},
+                registers: {},
+                tiles: {},
+            }},\n",
+                mode.lanes,
+                fact(&mode.registers, |r| format!("{r:?}")),
+                tiles(&mode.tiles, "                ")
+            ));
+        }
+        format!(
+            "    Rocm {{
+        arch: {:?},
+        default_lanes: {},
+        group_bytes: {},
+        modes: &[\n{modes}        ],
+    }},\n",
+            self.arch,
+            number(&self.default_lanes),
+            number(&self.group_bytes)
+        )
+    }
+}
+
+impl Row for cuda::Chip {
+    const TYPE: &str = "Cuda";
+    const USES: &str = "Cuda, Fact, Input, Tile";
+    const TABLE: &str = "CUDA";
+
+    fn key(&self) -> &str {
+        &self.arch
+    }
+
+    fn row(&self) -> String {
+        format!(
+            "    Cuda {{
+        arch: {:?},
+        group_bytes: {},
+        registers: {},
+        tiles: {},
+    }},\n",
+            self.arch,
+            number(&self.group_bytes),
+            number(&self.registers),
+            tiles(&self.tiles, "        ")
+        )
+    }
+}
+
+impl Row for intel::Chip {
+    const TYPE: &str = "Intel";
+    const USES: &str = "Fact, Grf, Input, Intel, IntelMode, Tile";
+    const TABLE: &str = "INTEL";
+
+    fn key(&self) -> &str {
+        &self.ip
+    }
+
+    fn row(&self) -> String {
+        let mut modes = String::new();
+        for mode in &self.modes {
+            let tiles = tiles(&mode.tiles, "                ");
+            modes.push_str(&format!(
+                "            IntelMode {{
+                lanes: {},
+                tiles: {tiles},
+            }},\n",
+                mode.lanes
+            ));
+        }
+        let ids: Vec<_> = self
+            .device_ids
+            .iter()
+            .map(|id| format!("{id:#x}"))
+            .collect();
+        let grf =
+            |r: &intel::Registers| format!("Grf {{ count: {}, threads: {} }}", r.count, r.threads);
+        format!(
+            "    Intel {{
+        ip: {:?},
+        names: &{:?},
+        device_ids: &[{}],
+        group_bytes: {},
+        registers: {},
+        large_registers: {},
+        modes: &[\n{modes}        ],
+    }},\n",
+            self.ip,
+            self.names,
+            ids.join(", "),
+            number(&self.group_bytes),
+            fact(&self.registers, grf),
+            fact(&self.large_registers, grf)
+        )
+    }
 }
