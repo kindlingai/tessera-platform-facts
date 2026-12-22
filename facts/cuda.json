@@ -1,8 +1,9 @@
 {
-  "toolchain": "CUDA 13.5",
+  "toolchain": "CUDA 13.5, 12.9",
   "chips": [
     {
       "arch": "sm_100",
+      "release": "13.5",
       "group_bytes": {
         "known": {
           "value": 49152,
@@ -16,6 +17,21 @@
         }
       },
       "tiles": [
+        {
+          "op": "mma.sync.aligned.m16n8k16.row.col.f32.f16.f16.f32",
+          "input": "Fp16",
+          "shape": [
+            16,
+            8,
+            16
+          ],
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "/*0020*/ HMMA.16816.F32 R4, R4, R4, R4 ;"
+            }
+          }
+        },
         {
           "op": "mma.sync.aligned.m16n8k8.row.col.f32.f16.f16.f32",
           "input": "Fp16",
@@ -32,6 +48,20 @@
           }
         },
         {
+          "op": "mma.sync.aligned.m8n8k4.row.col.f32.f16.f16.f32",
+          "input": "Fp16",
+          "shape": [
+            8,
+            8,
+            4
+          ],
+          "fact": {
+            "emulated": {
+              "evidence": "compiles without HMMA.884.F32.F32.STEP0"
+            }
+          }
+        },
+        {
           "op": "mma.sync.aligned.m16n8k8.row.col.f32.tf32.tf32.f32",
           "input": "Tf32",
           "shape": [
@@ -43,21 +73,6 @@
             "known": {
               "value": null,
               "evidence": "/*0020*/ HMMA.1688.F32.TF32 R4, R4, R4, R4 ;"
-            }
-          }
-        },
-        {
-          "op": "mma.sync.aligned.m16n8k16.row.col.f32.f16.f16.f32",
-          "input": "Fp16",
-          "shape": [
-            16,
-            8,
-            16
-          ],
-          "fact": {
-            "known": {
-              "value": null,
-              "evidence": "/*0020*/ HMMA.16816.F32 R4, R4, R4, R4 ;"
             }
           }
         },
@@ -108,6 +123,7 @@
     },
     {
       "arch": "sm_100a",
+      "release": "13.5",
       "group_bytes": {
         "known": {
           "value": 232448,
@@ -121,6 +137,21 @@
         }
       },
       "tiles": [
+        {
+          "op": "mma.sync.aligned.m16n8k16.row.col.f32.f16.f16.f32",
+          "input": "Fp16",
+          "shape": [
+            16,
+            8,
+            16
+          ],
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "/*0020*/ HMMA.16816.F32 R4, R4, R4, R4 ;"
+            }
+          }
+        },
         {
           "op": "mma.sync.aligned.m16n8k8.row.col.f32.f16.f16.f32",
           "input": "Fp16",
@@ -137,6 +168,20 @@
           }
         },
         {
+          "op": "mma.sync.aligned.m8n8k4.row.col.f32.f16.f16.f32",
+          "input": "Fp16",
+          "shape": [
+            8,
+            8,
+            4
+          ],
+          "fact": {
+            "emulated": {
+              "evidence": "compiles without HMMA.884.F32.F32.STEP0"
+            }
+          }
+        },
+        {
           "op": "mma.sync.aligned.m16n8k8.row.col.f32.tf32.tf32.f32",
           "input": "Tf32",
           "shape": [
@@ -148,21 +193,6 @@
             "known": {
               "value": null,
               "evidence": "/*0020*/ HMMA.1688.F32.TF32 R4, R4, R4, R4 ;"
-            }
-          }
-        },
-        {
-          "op": "mma.sync.aligned.m16n8k16.row.col.f32.f16.f16.f32",
-          "input": "Fp16",
-          "shape": [
-            16,
-            8,
-            16
-          ],
-          "fact": {
-            "known": {
-              "value": null,
-              "evidence": "/*0020*/ HMMA.16816.F32 R4, R4, R4, R4 ;"
             }
           }
         },
@@ -213,6 +243,7 @@
     },
     {
       "arch": "sm_100f",
+      "release": "13.5",
       "group_bytes": {
         "known": {
           "value": 49152,
@@ -226,6 +257,21 @@
         }
       },
       "tiles": [
+        {
+          "op": "mma.sync.aligned.m16n8k16.row.col.f32.f16.f16.f32",
+          "input": "Fp16",
+          "shape": [
+            16,
+            8,
+            16
+          ],
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "/*0020*/ HMMA.16816.F32 R4, R4, R4, R4 ;"
+            }
+          }
+        },
         {
           "op": "mma.sync.aligned.m16n8k8.row.col.f32.f16.f16.f32",
           "input": "Fp16",
@@ -242,6 +288,20 @@
           }
         },
         {
+          "op": "mma.sync.aligned.m8n8k4.row.col.f32.f16.f16.f32",
+          "input": "Fp16",
+          "shape": [
+            8,
+            8,
+            4
+          ],
+          "fact": {
+            "emulated": {
+              "evidence": "compiles without HMMA.884.F32.F32.STEP0"
+            }
+          }
+        },
+        {
           "op": "mma.sync.aligned.m16n8k8.row.col.f32.tf32.tf32.f32",
           "input": "Tf32",
           "shape": [
@@ -253,21 +313,6 @@
             "known": {
               "value": null,
               "evidence": "/*0020*/ HMMA.1688.F32.TF32 R4, R4, R4, R4 ;"
-            }
-          }
-        },
-        {
-          "op": "mma.sync.aligned.m16n8k16.row.col.f32.f16.f16.f32",
-          "input": "Fp16",
-          "shape": [
-            16,
-            8,
-            16
-          ],
-          "fact": {
-            "known": {
-              "value": null,
-              "evidence": "/*0020*/ HMMA.16816.F32 R4, R4, R4, R4 ;"
             }
           }
         },
@@ -318,6 +363,7 @@
     },
     {
       "arch": "sm_103",
+      "release": "13.5",
       "group_bytes": {
         "known": {
           "value": 49152,
@@ -331,6 +377,21 @@
         }
       },
       "tiles": [
+        {
+          "op": "mma.sync.aligned.m16n8k16.row.col.f32.f16.f16.f32",
+          "input": "Fp16",
+          "shape": [
+            16,
+            8,
+            16
+          ],
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "/*0020*/ HMMA.16816.F32 R4, R4, R4, R4 ;"
+            }
+          }
+        },
         {
           "op": "mma.sync.aligned.m16n8k8.row.col.f32.f16.f16.f32",
           "input": "Fp16",
@@ -347,6 +408,20 @@
           }
         },
         {
+          "op": "mma.sync.aligned.m8n8k4.row.col.f32.f16.f16.f32",
+          "input": "Fp16",
+          "shape": [
+            8,
+            8,
+            4
+          ],
+          "fact": {
+            "emulated": {
+              "evidence": "compiles without HMMA.884.F32.F32.STEP0"
+            }
+          }
+        },
+        {
           "op": "mma.sync.aligned.m16n8k8.row.col.f32.tf32.tf32.f32",
           "input": "Tf32",
           "shape": [
@@ -358,21 +433,6 @@
             "known": {
               "value": null,
               "evidence": "/*0020*/ HMMA.1688.F32.TF32 R4, R4, R4, R4 ;"
-            }
-          }
-        },
-        {
-          "op": "mma.sync.aligned.m16n8k16.row.col.f32.f16.f16.f32",
-          "input": "Fp16",
-          "shape": [
-            16,
-            8,
-            16
-          ],
-          "fact": {
-            "known": {
-              "value": null,
-              "evidence": "/*0020*/ HMMA.16816.F32 R4, R4, R4, R4 ;"
             }
           }
         },
@@ -423,6 +483,7 @@
     },
     {
       "arch": "sm_103a",
+      "release": "13.5",
       "group_bytes": {
         "known": {
           "value": 232448,
@@ -436,6 +497,21 @@
         }
       },
       "tiles": [
+        {
+          "op": "mma.sync.aligned.m16n8k16.row.col.f32.f16.f16.f32",
+          "input": "Fp16",
+          "shape": [
+            16,
+            8,
+            16
+          ],
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "/*0020*/ HMMA.16816.F32 R4, R4, R4, R4 ;"
+            }
+          }
+        },
         {
           "op": "mma.sync.aligned.m16n8k8.row.col.f32.f16.f16.f32",
           "input": "Fp16",
@@ -452,6 +528,20 @@
           }
         },
         {
+          "op": "mma.sync.aligned.m8n8k4.row.col.f32.f16.f16.f32",
+          "input": "Fp16",
+          "shape": [
+            8,
+            8,
+            4
+          ],
+          "fact": {
+            "emulated": {
+              "evidence": "compiles without HMMA.884.F32.F32.STEP0"
+            }
+          }
+        },
+        {
           "op": "mma.sync.aligned.m16n8k8.row.col.f32.tf32.tf32.f32",
           "input": "Tf32",
           "shape": [
@@ -463,21 +553,6 @@
             "known": {
               "value": null,
               "evidence": "/*0020*/ HMMA.1688.F32.TF32 R4, R4, R4, R4 ;"
-            }
-          }
-        },
-        {
-          "op": "mma.sync.aligned.m16n8k16.row.col.f32.f16.f16.f32",
-          "input": "Fp16",
-          "shape": [
-            16,
-            8,
-            16
-          ],
-          "fact": {
-            "known": {
-              "value": null,
-              "evidence": "/*0020*/ HMMA.16816.F32 R4, R4, R4, R4 ;"
             }
           }
         },
@@ -528,6 +603,7 @@
     },
     {
       "arch": "sm_103f",
+      "release": "13.5",
       "group_bytes": {
         "known": {
           "value": 49152,
@@ -541,6 +617,21 @@
         }
       },
       "tiles": [
+        {
+          "op": "mma.sync.aligned.m16n8k16.row.col.f32.f16.f16.f32",
+          "input": "Fp16",
+          "shape": [
+            16,
+            8,
+            16
+          ],
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "/*0020*/ HMMA.16816.F32 R4, R4, R4, R4 ;"
+            }
+          }
+        },
         {
           "op": "mma.sync.aligned.m16n8k8.row.col.f32.f16.f16.f32",
           "input": "Fp16",
@@ -557,6 +648,20 @@
           }
         },
         {
+          "op": "mma.sync.aligned.m8n8k4.row.col.f32.f16.f16.f32",
+          "input": "Fp16",
+          "shape": [
+            8,
+            8,
+            4
+          ],
+          "fact": {
+            "emulated": {
+              "evidence": "compiles without HMMA.884.F32.F32.STEP0"
+            }
+          }
+        },
+        {
           "op": "mma.sync.aligned.m16n8k8.row.col.f32.tf32.tf32.f32",
           "input": "Tf32",
           "shape": [
@@ -568,21 +673,6 @@
             "known": {
               "value": null,
               "evidence": "/*0020*/ HMMA.1688.F32.TF32 R4, R4, R4, R4 ;"
-            }
-          }
-        },
-        {
-          "op": "mma.sync.aligned.m16n8k16.row.col.f32.f16.f16.f32",
-          "input": "Fp16",
-          "shape": [
-            16,
-            8,
-            16
-          ],
-          "fact": {
-            "known": {
-              "value": null,
-              "evidence": "/*0020*/ HMMA.16816.F32 R4, R4, R4, R4 ;"
             }
           }
         },
@@ -633,6 +723,7 @@
     },
     {
       "arch": "sm_107",
+      "release": "13.5",
       "group_bytes": {
         "known": {
           "value": 49152,
@@ -646,6 +737,21 @@
         }
       },
       "tiles": [
+        {
+          "op": "mma.sync.aligned.m16n8k16.row.col.f32.f16.f16.f32",
+          "input": "Fp16",
+          "shape": [
+            16,
+            8,
+            16
+          ],
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "/*0010*/ HMMA.16816.F32 R4, R0, R0, R0 ;"
+            }
+          }
+        },
         {
           "op": "mma.sync.aligned.m16n8k8.row.col.f32.f16.f16.f32",
           "input": "Fp16",
@@ -662,6 +768,20 @@
           }
         },
         {
+          "op": "mma.sync.aligned.m8n8k4.row.col.f32.f16.f16.f32",
+          "input": "Fp16",
+          "shape": [
+            8,
+            8,
+            4
+          ],
+          "fact": {
+            "emulated": {
+              "evidence": "compiles without HMMA.884.F32.F32.STEP0"
+            }
+          }
+        },
+        {
           "op": "mma.sync.aligned.m16n8k8.row.col.f32.tf32.tf32.f32",
           "input": "Tf32",
           "shape": [
@@ -673,21 +793,6 @@
             "known": {
               "value": null,
               "evidence": "/*0010*/ HMMA.1688.F32.TF32 R4, R0, R0, R0 ;"
-            }
-          }
-        },
-        {
-          "op": "mma.sync.aligned.m16n8k16.row.col.f32.f16.f16.f32",
-          "input": "Fp16",
-          "shape": [
-            16,
-            8,
-            16
-          ],
-          "fact": {
-            "known": {
-              "value": null,
-              "evidence": "/*0010*/ HMMA.16816.F32 R4, R0, R0, R0 ;"
             }
           }
         },
@@ -738,6 +843,7 @@
     },
     {
       "arch": "sm_107a",
+      "release": "13.5",
       "group_bytes": {
         "known": {
           "value": 232448,
@@ -751,6 +857,21 @@
         }
       },
       "tiles": [
+        {
+          "op": "mma.sync.aligned.m16n8k16.row.col.f32.f16.f16.f32",
+          "input": "Fp16",
+          "shape": [
+            16,
+            8,
+            16
+          ],
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "/*0010*/ HMMA.16816.F32 R4, R0, R0, R0 ;"
+            }
+          }
+        },
         {
           "op": "mma.sync.aligned.m16n8k8.row.col.f32.f16.f16.f32",
           "input": "Fp16",
@@ -767,6 +888,20 @@
           }
         },
         {
+          "op": "mma.sync.aligned.m8n8k4.row.col.f32.f16.f16.f32",
+          "input": "Fp16",
+          "shape": [
+            8,
+            8,
+            4
+          ],
+          "fact": {
+            "emulated": {
+              "evidence": "compiles without HMMA.884.F32.F32.STEP0"
+            }
+          }
+        },
+        {
           "op": "mma.sync.aligned.m16n8k8.row.col.f32.tf32.tf32.f32",
           "input": "Tf32",
           "shape": [
@@ -778,21 +913,6 @@
             "known": {
               "value": null,
               "evidence": "/*0010*/ HMMA.1688.F32.TF32 R4, R0, R0, R0 ;"
-            }
-          }
-        },
-        {
-          "op": "mma.sync.aligned.m16n8k16.row.col.f32.f16.f16.f32",
-          "input": "Fp16",
-          "shape": [
-            16,
-            8,
-            16
-          ],
-          "fact": {
-            "known": {
-              "value": null,
-              "evidence": "/*0010*/ HMMA.16816.F32 R4, R0, R0, R0 ;"
             }
           }
         },
@@ -843,6 +963,7 @@
     },
     {
       "arch": "sm_107f",
+      "release": "13.5",
       "group_bytes": {
         "known": {
           "value": 49152,
@@ -856,6 +977,21 @@
         }
       },
       "tiles": [
+        {
+          "op": "mma.sync.aligned.m16n8k16.row.col.f32.f16.f16.f32",
+          "input": "Fp16",
+          "shape": [
+            16,
+            8,
+            16
+          ],
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "/*0010*/ HMMA.16816.F32 R4, R0, R0, R0 ;"
+            }
+          }
+        },
         {
           "op": "mma.sync.aligned.m16n8k8.row.col.f32.f16.f16.f32",
           "input": "Fp16",
@@ -872,6 +1008,20 @@
           }
         },
         {
+          "op": "mma.sync.aligned.m8n8k4.row.col.f32.f16.f16.f32",
+          "input": "Fp16",
+          "shape": [
+            8,
+            8,
+            4
+          ],
+          "fact": {
+            "emulated": {
+              "evidence": "compiles without HMMA.884.F32.F32.STEP0"
+            }
+          }
+        },
+        {
           "op": "mma.sync.aligned.m16n8k8.row.col.f32.tf32.tf32.f32",
           "input": "Tf32",
           "shape": [
@@ -883,21 +1033,6 @@
             "known": {
               "value": null,
               "evidence": "/*0010*/ HMMA.1688.F32.TF32 R4, R0, R0, R0 ;"
-            }
-          }
-        },
-        {
-          "op": "mma.sync.aligned.m16n8k16.row.col.f32.f16.f16.f32",
-          "input": "Fp16",
-          "shape": [
-            16,
-            8,
-            16
-          ],
-          "fact": {
-            "known": {
-              "value": null,
-              "evidence": "/*0010*/ HMMA.16816.F32 R4, R0, R0, R0 ;"
             }
           }
         },
@@ -948,6 +1083,7 @@
     },
     {
       "arch": "sm_110",
+      "release": "13.5",
       "group_bytes": {
         "known": {
           "value": 49152,
@@ -961,6 +1097,21 @@
         }
       },
       "tiles": [
+        {
+          "op": "mma.sync.aligned.m16n8k16.row.col.f32.f16.f16.f32",
+          "input": "Fp16",
+          "shape": [
+            16,
+            8,
+            16
+          ],
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "/*0020*/ HMMA.16816.F32 R4, R4, R4, R4 ;"
+            }
+          }
+        },
         {
           "op": "mma.sync.aligned.m16n8k8.row.col.f32.f16.f16.f32",
           "input": "Fp16",
@@ -977,6 +1128,20 @@
           }
         },
         {
+          "op": "mma.sync.aligned.m8n8k4.row.col.f32.f16.f16.f32",
+          "input": "Fp16",
+          "shape": [
+            8,
+            8,
+            4
+          ],
+          "fact": {
+            "emulated": {
+              "evidence": "compiles without HMMA.884.F32.F32.STEP0"
+            }
+          }
+        },
+        {
           "op": "mma.sync.aligned.m16n8k8.row.col.f32.tf32.tf32.f32",
           "input": "Tf32",
           "shape": [
@@ -988,21 +1153,6 @@
             "known": {
               "value": null,
               "evidence": "/*0020*/ HMMA.1688.F32.TF32 R4, R4, R4, R4 ;"
-            }
-          }
-        },
-        {
-          "op": "mma.sync.aligned.m16n8k16.row.col.f32.f16.f16.f32",
-          "input": "Fp16",
-          "shape": [
-            16,
-            8,
-            16
-          ],
-          "fact": {
-            "known": {
-              "value": null,
-              "evidence": "/*0020*/ HMMA.16816.F32 R4, R4, R4, R4 ;"
             }
           }
         },
@@ -1053,6 +1203,7 @@
     },
     {
       "arch": "sm_110a",
+      "release": "13.5",
       "group_bytes": {
         "known": {
           "value": 232448,
@@ -1066,6 +1217,21 @@
         }
       },
       "tiles": [
+        {
+          "op": "mma.sync.aligned.m16n8k16.row.col.f32.f16.f16.f32",
+          "input": "Fp16",
+          "shape": [
+            16,
+            8,
+            16
+          ],
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "/*0020*/ HMMA.16816.F32 R4, R4, R4, R4 ;"
+            }
+          }
+        },
         {
           "op": "mma.sync.aligned.m16n8k8.row.col.f32.f16.f16.f32",
           "input": "Fp16",
@@ -1082,6 +1248,20 @@
           }
         },
         {
+          "op": "mma.sync.aligned.m8n8k4.row.col.f32.f16.f16.f32",
+          "input": "Fp16",
+          "shape": [
+            8,
+            8,
+            4
+          ],
+          "fact": {
+            "emulated": {
+              "evidence": "compiles without HMMA.884.F32.F32.STEP0"
+            }
+          }
+        },
+        {
           "op": "mma.sync.aligned.m16n8k8.row.col.f32.tf32.tf32.f32",
           "input": "Tf32",
           "shape": [
@@ -1093,21 +1273,6 @@
             "known": {
               "value": null,
               "evidence": "/*0020*/ HMMA.1688.F32.TF32 R4, R4, R4, R4 ;"
-            }
-          }
-        },
-        {
-          "op": "mma.sync.aligned.m16n8k16.row.col.f32.f16.f16.f32",
-          "input": "Fp16",
-          "shape": [
-            16,
-            8,
-            16
-          ],
-          "fact": {
-            "known": {
-              "value": null,
-              "evidence": "/*0020*/ HMMA.16816.F32 R4, R4, R4, R4 ;"
             }
           }
         },
@@ -1158,6 +1323,7 @@
     },
     {
       "arch": "sm_110f",
+      "release": "13.5",
       "group_bytes": {
         "known": {
           "value": 49152,
@@ -1171,6 +1337,21 @@
         }
       },
       "tiles": [
+        {
+          "op": "mma.sync.aligned.m16n8k16.row.col.f32.f16.f16.f32",
+          "input": "Fp16",
+          "shape": [
+            16,
+            8,
+            16
+          ],
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "/*0020*/ HMMA.16816.F32 R4, R4, R4, R4 ;"
+            }
+          }
+        },
         {
           "op": "mma.sync.aligned.m16n8k8.row.col.f32.f16.f16.f32",
           "input": "Fp16",
@@ -1187,6 +1368,20 @@
           }
         },
         {
+          "op": "mma.sync.aligned.m8n8k4.row.col.f32.f16.f16.f32",
+          "input": "Fp16",
+          "shape": [
+            8,
+            8,
+            4
+          ],
+          "fact": {
+            "emulated": {
+              "evidence": "compiles without HMMA.884.F32.F32.STEP0"
+            }
+          }
+        },
+        {
           "op": "mma.sync.aligned.m16n8k8.row.col.f32.tf32.tf32.f32",
           "input": "Tf32",
           "shape": [
@@ -1198,21 +1393,6 @@
             "known": {
               "value": null,
               "evidence": "/*0020*/ HMMA.1688.F32.TF32 R4, R4, R4, R4 ;"
-            }
-          }
-        },
-        {
-          "op": "mma.sync.aligned.m16n8k16.row.col.f32.f16.f16.f32",
-          "input": "Fp16",
-          "shape": [
-            16,
-            8,
-            16
-          ],
-          "fact": {
-            "known": {
-              "value": null,
-              "evidence": "/*0020*/ HMMA.16816.F32 R4, R4, R4, R4 ;"
             }
           }
         },
@@ -1263,6 +1443,7 @@
     },
     {
       "arch": "sm_120",
+      "release": "13.5",
       "group_bytes": {
         "known": {
           "value": 49152,
@@ -1276,6 +1457,21 @@
         }
       },
       "tiles": [
+        {
+          "op": "mma.sync.aligned.m16n8k16.row.col.f32.f16.f16.f32",
+          "input": "Fp16",
+          "shape": [
+            16,
+            8,
+            16
+          ],
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "/*0010*/ HMMA.16816.F32 R4, R0, R0, R0 ;"
+            }
+          }
+        },
         {
           "op": "mma.sync.aligned.m16n8k8.row.col.f32.f16.f16.f32",
           "input": "Fp16",
@@ -1292,6 +1488,20 @@
           }
         },
         {
+          "op": "mma.sync.aligned.m8n8k4.row.col.f32.f16.f16.f32",
+          "input": "Fp16",
+          "shape": [
+            8,
+            8,
+            4
+          ],
+          "fact": {
+            "emulated": {
+              "evidence": "compiles without HMMA.884.F32.F32.STEP0"
+            }
+          }
+        },
+        {
           "op": "mma.sync.aligned.m16n8k8.row.col.f32.tf32.tf32.f32",
           "input": "Tf32",
           "shape": [
@@ -1303,21 +1513,6 @@
             "known": {
               "value": null,
               "evidence": "/*0010*/ HMMA.1688.F32.TF32 R4, R0, R0, R0 ;"
-            }
-          }
-        },
-        {
-          "op": "mma.sync.aligned.m16n8k16.row.col.f32.f16.f16.f32",
-          "input": "Fp16",
-          "shape": [
-            16,
-            8,
-            16
-          ],
-          "fact": {
-            "known": {
-              "value": null,
-              "evidence": "/*0010*/ HMMA.16816.F32 R4, R0, R0, R0 ;"
             }
           }
         },
@@ -1369,6 +1564,7 @@
     },
     {
       "arch": "sm_120a",
+      "release": "13.5",
       "group_bytes": {
         "known": {
           "value": 101376,
@@ -1382,6 +1578,21 @@
         }
       },
       "tiles": [
+        {
+          "op": "mma.sync.aligned.m16n8k16.row.col.f32.f16.f16.f32",
+          "input": "Fp16",
+          "shape": [
+            16,
+            8,
+            16
+          ],
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "/*0010*/ HMMA.16816.F32 R4, R0, R0, R0 ;"
+            }
+          }
+        },
         {
           "op": "mma.sync.aligned.m16n8k8.row.col.f32.f16.f16.f32",
           "input": "Fp16",
@@ -1398,6 +1609,20 @@
           }
         },
         {
+          "op": "mma.sync.aligned.m8n8k4.row.col.f32.f16.f16.f32",
+          "input": "Fp16",
+          "shape": [
+            8,
+            8,
+            4
+          ],
+          "fact": {
+            "emulated": {
+              "evidence": "compiles without HMMA.884.F32.F32.STEP0"
+            }
+          }
+        },
+        {
           "op": "mma.sync.aligned.m16n8k8.row.col.f32.tf32.tf32.f32",
           "input": "Tf32",
           "shape": [
@@ -1409,21 +1634,6 @@
             "known": {
               "value": null,
               "evidence": "/*0010*/ HMMA.1688.F32.TF32 R4, R0, R0, R0 ;"
-            }
-          }
-        },
-        {
-          "op": "mma.sync.aligned.m16n8k16.row.col.f32.f16.f16.f32",
-          "input": "Fp16",
-          "shape": [
-            16,
-            8,
-            16
-          ],
-          "fact": {
-            "known": {
-              "value": null,
-              "evidence": "/*0010*/ HMMA.16816.F32 R4, R0, R0, R0 ;"
             }
           }
         },
@@ -1476,6 +1686,7 @@
     },
     {
       "arch": "sm_120f",
+      "release": "13.5",
       "group_bytes": {
         "known": {
           "value": 49152,
@@ -1489,6 +1700,21 @@
         }
       },
       "tiles": [
+        {
+          "op": "mma.sync.aligned.m16n8k16.row.col.f32.f16.f16.f32",
+          "input": "Fp16",
+          "shape": [
+            16,
+            8,
+            16
+          ],
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "/*0010*/ HMMA.16816.F32 R4, R0, R0, R0 ;"
+            }
+          }
+        },
         {
           "op": "mma.sync.aligned.m16n8k8.row.col.f32.f16.f16.f32",
           "input": "Fp16",
@@ -1505,6 +1731,20 @@
           }
         },
         {
+          "op": "mma.sync.aligned.m8n8k4.row.col.f32.f16.f16.f32",
+          "input": "Fp16",
+          "shape": [
+            8,
+            8,
+            4
+          ],
+          "fact": {
+            "emulated": {
+              "evidence": "compiles without HMMA.884.F32.F32.STEP0"
+            }
+          }
+        },
+        {
           "op": "mma.sync.aligned.m16n8k8.row.col.f32.tf32.tf32.f32",
           "input": "Tf32",
           "shape": [
@@ -1516,21 +1756,6 @@
             "known": {
               "value": null,
               "evidence": "/*0010*/ HMMA.1688.F32.TF32 R4, R0, R0, R0 ;"
-            }
-          }
-        },
-        {
-          "op": "mma.sync.aligned.m16n8k16.row.col.f32.f16.f16.f32",
-          "input": "Fp16",
-          "shape": [
-            16,
-            8,
-            16
-          ],
-          "fact": {
-            "known": {
-              "value": null,
-              "evidence": "/*0010*/ HMMA.16816.F32 R4, R0, R0, R0 ;"
             }
           }
         },
@@ -1583,6 +1808,7 @@
     },
     {
       "arch": "sm_121",
+      "release": "13.5",
       "group_bytes": {
         "known": {
           "value": 49152,
@@ -1596,6 +1822,21 @@
         }
       },
       "tiles": [
+        {
+          "op": "mma.sync.aligned.m16n8k16.row.col.f32.f16.f16.f32",
+          "input": "Fp16",
+          "shape": [
+            16,
+            8,
+            16
+          ],
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "/*0010*/ HMMA.16816.F32 R4, R0, R0, R0 ;"
+            }
+          }
+        },
         {
           "op": "mma.sync.aligned.m16n8k8.row.col.f32.f16.f16.f32",
           "input": "Fp16",
@@ -1612,6 +1853,20 @@
           }
         },
         {
+          "op": "mma.sync.aligned.m8n8k4.row.col.f32.f16.f16.f32",
+          "input": "Fp16",
+          "shape": [
+            8,
+            8,
+            4
+          ],
+          "fact": {
+            "emulated": {
+              "evidence": "compiles without HMMA.884.F32.F32.STEP0"
+            }
+          }
+        },
+        {
           "op": "mma.sync.aligned.m16n8k8.row.col.f32.tf32.tf32.f32",
           "input": "Tf32",
           "shape": [
@@ -1623,21 +1878,6 @@
             "known": {
               "value": null,
               "evidence": "/*0010*/ HMMA.1688.F32.TF32 R4, R0, R0, R0 ;"
-            }
-          }
-        },
-        {
-          "op": "mma.sync.aligned.m16n8k16.row.col.f32.f16.f16.f32",
-          "input": "Fp16",
-          "shape": [
-            16,
-            8,
-            16
-          ],
-          "fact": {
-            "known": {
-              "value": null,
-              "evidence": "/*0010*/ HMMA.16816.F32 R4, R0, R0, R0 ;"
             }
           }
         },
@@ -1689,6 +1929,7 @@
     },
     {
       "arch": "sm_121a",
+      "release": "13.5",
       "group_bytes": {
         "known": {
           "value": 101376,
@@ -1702,6 +1943,21 @@
         }
       },
       "tiles": [
+        {
+          "op": "mma.sync.aligned.m16n8k16.row.col.f32.f16.f16.f32",
+          "input": "Fp16",
+          "shape": [
+            16,
+            8,
+            16
+          ],
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "/*0010*/ HMMA.16816.F32 R4, R0, R0, R0 ;"
+            }
+          }
+        },
         {
           "op": "mma.sync.aligned.m16n8k8.row.col.f32.f16.f16.f32",
           "input": "Fp16",
@@ -1718,6 +1974,20 @@
           }
         },
         {
+          "op": "mma.sync.aligned.m8n8k4.row.col.f32.f16.f16.f32",
+          "input": "Fp16",
+          "shape": [
+            8,
+            8,
+            4
+          ],
+          "fact": {
+            "emulated": {
+              "evidence": "compiles without HMMA.884.F32.F32.STEP0"
+            }
+          }
+        },
+        {
           "op": "mma.sync.aligned.m16n8k8.row.col.f32.tf32.tf32.f32",
           "input": "Tf32",
           "shape": [
@@ -1729,21 +1999,6 @@
             "known": {
               "value": null,
               "evidence": "/*0010*/ HMMA.1688.F32.TF32 R4, R0, R0, R0 ;"
-            }
-          }
-        },
-        {
-          "op": "mma.sync.aligned.m16n8k16.row.col.f32.f16.f16.f32",
-          "input": "Fp16",
-          "shape": [
-            16,
-            8,
-            16
-          ],
-          "fact": {
-            "known": {
-              "value": null,
-              "evidence": "/*0010*/ HMMA.16816.F32 R4, R0, R0, R0 ;"
             }
           }
         },
@@ -1796,6 +2051,7 @@
     },
     {
       "arch": "sm_121f",
+      "release": "13.5",
       "group_bytes": {
         "known": {
           "value": 49152,
@@ -1809,6 +2065,21 @@
         }
       },
       "tiles": [
+        {
+          "op": "mma.sync.aligned.m16n8k16.row.col.f32.f16.f16.f32",
+          "input": "Fp16",
+          "shape": [
+            16,
+            8,
+            16
+          ],
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "/*0010*/ HMMA.16816.F32 R4, R0, R0, R0 ;"
+            }
+          }
+        },
         {
           "op": "mma.sync.aligned.m16n8k8.row.col.f32.f16.f16.f32",
           "input": "Fp16",
@@ -1825,6 +2096,20 @@
           }
         },
         {
+          "op": "mma.sync.aligned.m8n8k4.row.col.f32.f16.f16.f32",
+          "input": "Fp16",
+          "shape": [
+            8,
+            8,
+            4
+          ],
+          "fact": {
+            "emulated": {
+              "evidence": "compiles without HMMA.884.F32.F32.STEP0"
+            }
+          }
+        },
+        {
           "op": "mma.sync.aligned.m16n8k8.row.col.f32.tf32.tf32.f32",
           "input": "Tf32",
           "shape": [
@@ -1836,21 +2121,6 @@
             "known": {
               "value": null,
               "evidence": "/*0010*/ HMMA.1688.F32.TF32 R4, R0, R0, R0 ;"
-            }
-          }
-        },
-        {
-          "op": "mma.sync.aligned.m16n8k16.row.col.f32.f16.f16.f32",
-          "input": "Fp16",
-          "shape": [
-            16,
-            8,
-            16
-          ],
-          "fact": {
-            "known": {
-              "value": null,
-              "evidence": "/*0010*/ HMMA.16816.F32 R4, R0, R0, R0 ;"
             }
           }
         },
@@ -1903,6 +2173,7 @@
     },
     {
       "arch": "sm_75",
+      "release": "13.5",
       "group_bytes": {
         "known": {
           "value": 49152,
@@ -1916,6 +2187,20 @@
         }
       },
       "tiles": [
+        {
+          "op": "mma.sync.aligned.m16n8k16.row.col.f32.f16.f16.f32",
+          "input": "Fp16",
+          "shape": [
+            16,
+            8,
+            16
+          ],
+          "fact": {
+            "unsupported": {
+              "evidence": "Feature '.m16n8k16' requires .target sm_80 or higher"
+            }
+          }
+        },
         {
           "op": "mma.sync.aligned.m16n8k8.row.col.f32.f16.f16.f32",
           "input": "Fp16",
@@ -1932,6 +2217,21 @@
           }
         },
         {
+          "op": "mma.sync.aligned.m8n8k4.row.col.f32.f16.f16.f32",
+          "input": "Fp16",
+          "shape": [
+            8,
+            8,
+            4
+          ],
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "/*0010*/ HMMA.884.F32.F32.STEP0 R4, R0.ROW, R0.COL, R0 ;"
+            }
+          }
+        },
+        {
           "op": "mma.sync.aligned.m16n8k8.row.col.f32.tf32.tf32.f32",
           "input": "Tf32",
           "shape": [
@@ -1942,20 +2242,6 @@
           "fact": {
             "unsupported": {
               "evidence": "Feature '.tf32' requires .target sm_80 or higher"
-            }
-          }
-        },
-        {
-          "op": "mma.sync.aligned.m16n8k16.row.col.f32.f16.f16.f32",
-          "input": "Fp16",
-          "shape": [
-            16,
-            8,
-            16
-          ],
-          "fact": {
-            "unsupported": {
-              "evidence": "Feature '.m16n8k16' requires .target sm_80 or higher"
             }
           }
         },
@@ -2005,6 +2291,7 @@
     },
     {
       "arch": "sm_80",
+      "release": "13.5",
       "group_bytes": {
         "known": {
           "value": 49152,
@@ -2018,6 +2305,21 @@
         }
       },
       "tiles": [
+        {
+          "op": "mma.sync.aligned.m16n8k16.row.col.f32.f16.f16.f32",
+          "input": "Fp16",
+          "shape": [
+            16,
+            8,
+            16
+          ],
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "/*0010*/ HMMA.16816.F32 R4, R0, R0, R0 ;"
+            }
+          }
+        },
         {
           "op": "mma.sync.aligned.m16n8k8.row.col.f32.f16.f16.f32",
           "input": "Fp16",
@@ -2034,6 +2336,20 @@
           }
         },
         {
+          "op": "mma.sync.aligned.m8n8k4.row.col.f32.f16.f16.f32",
+          "input": "Fp16",
+          "shape": [
+            8,
+            8,
+            4
+          ],
+          "fact": {
+            "emulated": {
+              "evidence": "compiles without HMMA.884.F32.F32.STEP0"
+            }
+          }
+        },
+        {
           "op": "mma.sync.aligned.m16n8k8.row.col.f32.tf32.tf32.f32",
           "input": "Tf32",
           "shape": [
@@ -2045,21 +2361,6 @@
             "known": {
               "value": null,
               "evidence": "/*0010*/ HMMA.1688.F32.TF32 R4, R0, R0, R0 ;"
-            }
-          }
-        },
-        {
-          "op": "mma.sync.aligned.m16n8k16.row.col.f32.f16.f16.f32",
-          "input": "Fp16",
-          "shape": [
-            16,
-            8,
-            16
-          ],
-          "fact": {
-            "known": {
-              "value": null,
-              "evidence": "/*0010*/ HMMA.16816.F32 R4, R0, R0, R0 ;"
             }
           }
         },
@@ -2110,6 +2411,7 @@
     },
     {
       "arch": "sm_86",
+      "release": "13.5",
       "group_bytes": {
         "known": {
           "value": 49152,
@@ -2123,6 +2425,21 @@
         }
       },
       "tiles": [
+        {
+          "op": "mma.sync.aligned.m16n8k16.row.col.f32.f16.f16.f32",
+          "input": "Fp16",
+          "shape": [
+            16,
+            8,
+            16
+          ],
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "/*0010*/ HMMA.16816.F32 R4, R0, R0, R0 ;"
+            }
+          }
+        },
         {
           "op": "mma.sync.aligned.m16n8k8.row.col.f32.f16.f16.f32",
           "input": "Fp16",
@@ -2139,6 +2456,20 @@
           }
         },
         {
+          "op": "mma.sync.aligned.m8n8k4.row.col.f32.f16.f16.f32",
+          "input": "Fp16",
+          "shape": [
+            8,
+            8,
+            4
+          ],
+          "fact": {
+            "emulated": {
+              "evidence": "compiles without HMMA.884.F32.F32.STEP0"
+            }
+          }
+        },
+        {
           "op": "mma.sync.aligned.m16n8k8.row.col.f32.tf32.tf32.f32",
           "input": "Tf32",
           "shape": [
@@ -2150,21 +2481,6 @@
             "known": {
               "value": null,
               "evidence": "/*0010*/ HMMA.1688.F32.TF32 R4, R0, R0, R0 ;"
-            }
-          }
-        },
-        {
-          "op": "mma.sync.aligned.m16n8k16.row.col.f32.f16.f16.f32",
-          "input": "Fp16",
-          "shape": [
-            16,
-            8,
-            16
-          ],
-          "fact": {
-            "known": {
-              "value": null,
-              "evidence": "/*0010*/ HMMA.16816.F32 R4, R0, R0, R0 ;"
             }
           }
         },
@@ -2215,6 +2531,7 @@
     },
     {
       "arch": "sm_87",
+      "release": "13.5",
       "group_bytes": {
         "known": {
           "value": 49152,
@@ -2228,6 +2545,21 @@
         }
       },
       "tiles": [
+        {
+          "op": "mma.sync.aligned.m16n8k16.row.col.f32.f16.f16.f32",
+          "input": "Fp16",
+          "shape": [
+            16,
+            8,
+            16
+          ],
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "/*0150*/ HMMA.16816.F32 R4, R0, R0, R0 ;"
+            }
+          }
+        },
         {
           "op": "mma.sync.aligned.m16n8k8.row.col.f32.f16.f16.f32",
           "input": "Fp16",
@@ -2244,6 +2576,20 @@
           }
         },
         {
+          "op": "mma.sync.aligned.m8n8k4.row.col.f32.f16.f16.f32",
+          "input": "Fp16",
+          "shape": [
+            8,
+            8,
+            4
+          ],
+          "fact": {
+            "emulated": {
+              "evidence": "compiles without HMMA.884.F32.F32.STEP0"
+            }
+          }
+        },
+        {
           "op": "mma.sync.aligned.m16n8k8.row.col.f32.tf32.tf32.f32",
           "input": "Tf32",
           "shape": [
@@ -2255,21 +2601,6 @@
             "known": {
               "value": null,
               "evidence": "/*0150*/ HMMA.1688.F32.TF32 R4, R0, R0, R0 ;"
-            }
-          }
-        },
-        {
-          "op": "mma.sync.aligned.m16n8k16.row.col.f32.f16.f16.f32",
-          "input": "Fp16",
-          "shape": [
-            16,
-            8,
-            16
-          ],
-          "fact": {
-            "known": {
-              "value": null,
-              "evidence": "/*0150*/ HMMA.16816.F32 R4, R0, R0, R0 ;"
             }
           }
         },
@@ -2320,6 +2651,7 @@
     },
     {
       "arch": "sm_88",
+      "release": "13.5",
       "group_bytes": {
         "known": {
           "value": 49152,
@@ -2333,6 +2665,21 @@
         }
       },
       "tiles": [
+        {
+          "op": "mma.sync.aligned.m16n8k16.row.col.f32.f16.f16.f32",
+          "input": "Fp16",
+          "shape": [
+            16,
+            8,
+            16
+          ],
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "/*0010*/ HMMA.16816.F32 R4, R0, R0, R0 ;"
+            }
+          }
+        },
         {
           "op": "mma.sync.aligned.m16n8k8.row.col.f32.f16.f16.f32",
           "input": "Fp16",
@@ -2349,6 +2696,20 @@
           }
         },
         {
+          "op": "mma.sync.aligned.m8n8k4.row.col.f32.f16.f16.f32",
+          "input": "Fp16",
+          "shape": [
+            8,
+            8,
+            4
+          ],
+          "fact": {
+            "emulated": {
+              "evidence": "compiles without HMMA.884.F32.F32.STEP0"
+            }
+          }
+        },
+        {
           "op": "mma.sync.aligned.m16n8k8.row.col.f32.tf32.tf32.f32",
           "input": "Tf32",
           "shape": [
@@ -2360,21 +2721,6 @@
             "known": {
               "value": null,
               "evidence": "/*0010*/ HMMA.1688.F32.TF32 R4, R0, R0, R0 ;"
-            }
-          }
-        },
-        {
-          "op": "mma.sync.aligned.m16n8k16.row.col.f32.f16.f16.f32",
-          "input": "Fp16",
-          "shape": [
-            16,
-            8,
-            16
-          ],
-          "fact": {
-            "known": {
-              "value": null,
-              "evidence": "/*0010*/ HMMA.16816.F32 R4, R0, R0, R0 ;"
             }
           }
         },
@@ -2425,6 +2771,7 @@
     },
     {
       "arch": "sm_89",
+      "release": "13.5",
       "group_bytes": {
         "known": {
           "value": 49152,
@@ -2438,6 +2785,21 @@
         }
       },
       "tiles": [
+        {
+          "op": "mma.sync.aligned.m16n8k16.row.col.f32.f16.f16.f32",
+          "input": "Fp16",
+          "shape": [
+            16,
+            8,
+            16
+          ],
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "/*0010*/ HMMA.16816.F32 R4, R0, R0, R0 ;"
+            }
+          }
+        },
         {
           "op": "mma.sync.aligned.m16n8k8.row.col.f32.f16.f16.f32",
           "input": "Fp16",
@@ -2454,6 +2816,20 @@
           }
         },
         {
+          "op": "mma.sync.aligned.m8n8k4.row.col.f32.f16.f16.f32",
+          "input": "Fp16",
+          "shape": [
+            8,
+            8,
+            4
+          ],
+          "fact": {
+            "emulated": {
+              "evidence": "compiles without HMMA.884.F32.F32.STEP0"
+            }
+          }
+        },
+        {
           "op": "mma.sync.aligned.m16n8k8.row.col.f32.tf32.tf32.f32",
           "input": "Tf32",
           "shape": [
@@ -2465,21 +2841,6 @@
             "known": {
               "value": null,
               "evidence": "/*0010*/ HMMA.1688.F32.TF32 R4, R0, R0, R0 ;"
-            }
-          }
-        },
-        {
-          "op": "mma.sync.aligned.m16n8k16.row.col.f32.f16.f16.f32",
-          "input": "Fp16",
-          "shape": [
-            16,
-            8,
-            16
-          ],
-          "fact": {
-            "known": {
-              "value": null,
-              "evidence": "/*0010*/ HMMA.16816.F32 R4, R0, R0, R0 ;"
             }
           }
         },
@@ -2531,6 +2892,7 @@
     },
     {
       "arch": "sm_90",
+      "release": "13.5",
       "group_bytes": {
         "known": {
           "value": 49152,
@@ -2544,6 +2906,21 @@
         }
       },
       "tiles": [
+        {
+          "op": "mma.sync.aligned.m16n8k16.row.col.f32.f16.f16.f32",
+          "input": "Fp16",
+          "shape": [
+            16,
+            8,
+            16
+          ],
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "/*0020*/ HMMA.16816.F32 R4, R4, R4, R4 ;"
+            }
+          }
+        },
         {
           "op": "mma.sync.aligned.m16n8k8.row.col.f32.f16.f16.f32",
           "input": "Fp16",
@@ -2560,6 +2937,20 @@
           }
         },
         {
+          "op": "mma.sync.aligned.m8n8k4.row.col.f32.f16.f16.f32",
+          "input": "Fp16",
+          "shape": [
+            8,
+            8,
+            4
+          ],
+          "fact": {
+            "emulated": {
+              "evidence": "compiles without HMMA.884.F32.F32.STEP0"
+            }
+          }
+        },
+        {
           "op": "mma.sync.aligned.m16n8k8.row.col.f32.tf32.tf32.f32",
           "input": "Tf32",
           "shape": [
@@ -2571,21 +2962,6 @@
             "known": {
               "value": null,
               "evidence": "/*0020*/ HMMA.1688.F32.TF32 R4, R4, R4, R4 ;"
-            }
-          }
-        },
-        {
-          "op": "mma.sync.aligned.m16n8k16.row.col.f32.f16.f16.f32",
-          "input": "Fp16",
-          "shape": [
-            16,
-            8,
-            16
-          ],
-          "fact": {
-            "known": {
-              "value": null,
-              "evidence": "/*0020*/ HMMA.16816.F32 R4, R4, R4, R4 ;"
             }
           }
         },
@@ -2636,6 +3012,7 @@
     },
     {
       "arch": "sm_90a",
+      "release": "13.5",
       "group_bytes": {
         "known": {
           "value": 232448,
@@ -2649,6 +3026,21 @@
         }
       },
       "tiles": [
+        {
+          "op": "mma.sync.aligned.m16n8k16.row.col.f32.f16.f16.f32",
+          "input": "Fp16",
+          "shape": [
+            16,
+            8,
+            16
+          ],
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "/*0020*/ HMMA.16816.F32 R4, R4, R4, R4 ;"
+            }
+          }
+        },
         {
           "op": "mma.sync.aligned.m16n8k8.row.col.f32.f16.f16.f32",
           "input": "Fp16",
@@ -2665,6 +3057,20 @@
           }
         },
         {
+          "op": "mma.sync.aligned.m8n8k4.row.col.f32.f16.f16.f32",
+          "input": "Fp16",
+          "shape": [
+            8,
+            8,
+            4
+          ],
+          "fact": {
+            "emulated": {
+              "evidence": "compiles without HMMA.884.F32.F32.STEP0"
+            }
+          }
+        },
+        {
           "op": "mma.sync.aligned.m16n8k8.row.col.f32.tf32.tf32.f32",
           "input": "Tf32",
           "shape": [
@@ -2676,21 +3082,6 @@
             "known": {
               "value": null,
               "evidence": "/*0020*/ HMMA.1688.F32.TF32 R4, R4, R4, R4 ;"
-            }
-          }
-        },
-        {
-          "op": "mma.sync.aligned.m16n8k16.row.col.f32.f16.f16.f32",
-          "input": "Fp16",
-          "shape": [
-            16,
-            8,
-            16
-          ],
-          "fact": {
-            "known": {
-              "value": null,
-              "evidence": "/*0020*/ HMMA.16816.F32 R4, R4, R4, R4 ;"
             }
           }
         },
@@ -2734,6 +3125,1296 @@
           "fact": {
             "unsupported": {
               "evidence": "Instruction 'mma with block scale' not supported on .target 'sm_90a'"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "arch": "sm_101",
+      "release": "12.9",
+      "group_bytes": {
+        "known": {
+          "value": 49152,
+          "evidence": "Entry function 'k' uses too much shared data (0xc010 bytes, 0xc000 max)"
+        }
+      },
+      "registers": {
+        "known": {
+          "value": 255,
+          "evidence": "1024 live values: used 255 registers"
+        }
+      },
+      "tiles": [
+        {
+          "op": "mma.sync.aligned.m16n8k16.row.col.f32.f16.f16.f32",
+          "input": "Fp16",
+          "shape": [
+            16,
+            8,
+            16
+          ],
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "/*0020*/ HMMA.16816.F32 R4, R4, R4, R4 ;"
+            }
+          }
+        },
+        {
+          "op": "mma.sync.aligned.m16n8k8.row.col.f32.f16.f16.f32",
+          "input": "Fp16",
+          "shape": [
+            16,
+            8,
+            8
+          ],
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "/*0020*/ HMMA.1688.F32 R4, R0, R0, R4 ;"
+            }
+          }
+        },
+        {
+          "op": "mma.sync.aligned.m8n8k4.row.col.f32.f16.f16.f32",
+          "input": "Fp16",
+          "shape": [
+            8,
+            8,
+            4
+          ],
+          "fact": {
+            "emulated": {
+              "evidence": "compiles without HMMA.884.F32.F32.STEP0"
+            }
+          }
+        },
+        {
+          "op": "mma.sync.aligned.m16n8k8.row.col.f32.tf32.tf32.f32",
+          "input": "Tf32",
+          "shape": [
+            16,
+            8,
+            8
+          ],
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "/*0020*/ HMMA.1688.F32.TF32 R4, R4, R4, R4 ;"
+            }
+          }
+        },
+        {
+          "op": "mma.sync.aligned.m16n8k16.row.col.f32.bf16.bf16.f32",
+          "input": "Bf16",
+          "shape": [
+            16,
+            8,
+            16
+          ],
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "/*0020*/ HMMA.16816.F32.BF16 R4, R4, R4, R4 ;"
+            }
+          }
+        },
+        {
+          "op": "mma.sync.aligned.m16n8k32.row.col.f32.e4m3.e4m3.f32",
+          "input": "Fp8",
+          "shape": [
+            16,
+            8,
+            32
+          ],
+          "fact": {
+            "emulated": {
+              "evidence": "compiles without QMMA.16832.F32.E4M3.E4M3"
+            }
+          }
+        },
+        {
+          "op": "mma.sync.aligned.kind::mxf8f6f4.block_scale.scale_vec::1X.m16n8k32.row.col.f32.e4m3.e4m3.f32.ue8m0",
+          "input": "Mxfp8",
+          "shape": [
+            16,
+            8,
+            32
+          ],
+          "fact": {
+            "unsupported": {
+              "evidence": "Instruction 'mma with block scale' not supported on .target 'sm_101'"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "arch": "sm_101a",
+      "release": "12.9",
+      "group_bytes": {
+        "known": {
+          "value": 49152,
+          "evidence": "Entry function 'k' uses too much shared data (0xc010 bytes, 0xc000 max)"
+        }
+      },
+      "registers": {
+        "known": {
+          "value": 255,
+          "evidence": "1024 live values: used 255 registers"
+        }
+      },
+      "tiles": [
+        {
+          "op": "mma.sync.aligned.m16n8k16.row.col.f32.f16.f16.f32",
+          "input": "Fp16",
+          "shape": [
+            16,
+            8,
+            16
+          ],
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "/*0020*/ HMMA.16816.F32 R4, R4, R4, R4 ;"
+            }
+          }
+        },
+        {
+          "op": "mma.sync.aligned.m16n8k8.row.col.f32.f16.f16.f32",
+          "input": "Fp16",
+          "shape": [
+            16,
+            8,
+            8
+          ],
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "/*0020*/ HMMA.1688.F32 R4, R0, R0, R4 ;"
+            }
+          }
+        },
+        {
+          "op": "mma.sync.aligned.m8n8k4.row.col.f32.f16.f16.f32",
+          "input": "Fp16",
+          "shape": [
+            8,
+            8,
+            4
+          ],
+          "fact": {
+            "emulated": {
+              "evidence": "compiles without HMMA.884.F32.F32.STEP0"
+            }
+          }
+        },
+        {
+          "op": "mma.sync.aligned.m16n8k8.row.col.f32.tf32.tf32.f32",
+          "input": "Tf32",
+          "shape": [
+            16,
+            8,
+            8
+          ],
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "/*0020*/ HMMA.1688.F32.TF32 R4, R4, R4, R4 ;"
+            }
+          }
+        },
+        {
+          "op": "mma.sync.aligned.m16n8k16.row.col.f32.bf16.bf16.f32",
+          "input": "Bf16",
+          "shape": [
+            16,
+            8,
+            16
+          ],
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "/*0020*/ HMMA.16816.F32.BF16 R4, R4, R4, R4 ;"
+            }
+          }
+        },
+        {
+          "op": "mma.sync.aligned.m16n8k32.row.col.f32.e4m3.e4m3.f32",
+          "input": "Fp8",
+          "shape": [
+            16,
+            8,
+            32
+          ],
+          "fact": {
+            "emulated": {
+              "evidence": "compiles without QMMA.16832.F32.E4M3.E4M3"
+            }
+          }
+        },
+        {
+          "op": "mma.sync.aligned.kind::mxf8f6f4.block_scale.scale_vec::1X.m16n8k32.row.col.f32.e4m3.e4m3.f32.ue8m0",
+          "input": "Mxfp8",
+          "shape": [
+            16,
+            8,
+            32
+          ],
+          "fact": {
+            "unsupported": {
+              "evidence": "Instruction 'mma with block scale' not supported on .target 'sm_101a'"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "arch": "sm_101f",
+      "release": "12.9",
+      "group_bytes": {
+        "known": {
+          "value": 49152,
+          "evidence": "Entry function 'k' uses too much shared data (0xc010 bytes, 0xc000 max)"
+        }
+      },
+      "registers": {
+        "known": {
+          "value": 255,
+          "evidence": "1024 live values: used 255 registers"
+        }
+      },
+      "tiles": [
+        {
+          "op": "mma.sync.aligned.m16n8k16.row.col.f32.f16.f16.f32",
+          "input": "Fp16",
+          "shape": [
+            16,
+            8,
+            16
+          ],
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "/*0020*/ HMMA.16816.F32 R4, R4, R4, R4 ;"
+            }
+          }
+        },
+        {
+          "op": "mma.sync.aligned.m16n8k8.row.col.f32.f16.f16.f32",
+          "input": "Fp16",
+          "shape": [
+            16,
+            8,
+            8
+          ],
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "/*0020*/ HMMA.1688.F32 R4, R0, R0, R4 ;"
+            }
+          }
+        },
+        {
+          "op": "mma.sync.aligned.m8n8k4.row.col.f32.f16.f16.f32",
+          "input": "Fp16",
+          "shape": [
+            8,
+            8,
+            4
+          ],
+          "fact": {
+            "emulated": {
+              "evidence": "compiles without HMMA.884.F32.F32.STEP0"
+            }
+          }
+        },
+        {
+          "op": "mma.sync.aligned.m16n8k8.row.col.f32.tf32.tf32.f32",
+          "input": "Tf32",
+          "shape": [
+            16,
+            8,
+            8
+          ],
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "/*0020*/ HMMA.1688.F32.TF32 R4, R4, R4, R4 ;"
+            }
+          }
+        },
+        {
+          "op": "mma.sync.aligned.m16n8k16.row.col.f32.bf16.bf16.f32",
+          "input": "Bf16",
+          "shape": [
+            16,
+            8,
+            16
+          ],
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "/*0020*/ HMMA.16816.F32.BF16 R4, R4, R4, R4 ;"
+            }
+          }
+        },
+        {
+          "op": "mma.sync.aligned.m16n8k32.row.col.f32.e4m3.e4m3.f32",
+          "input": "Fp8",
+          "shape": [
+            16,
+            8,
+            32
+          ],
+          "fact": {
+            "emulated": {
+              "evidence": "compiles without QMMA.16832.F32.E4M3.E4M3"
+            }
+          }
+        },
+        {
+          "op": "mma.sync.aligned.kind::mxf8f6f4.block_scale.scale_vec::1X.m16n8k32.row.col.f32.e4m3.e4m3.f32.ue8m0",
+          "input": "Mxfp8",
+          "shape": [
+            16,
+            8,
+            32
+          ],
+          "fact": {
+            "unsupported": {
+              "evidence": "Instruction 'mma with block scale' not supported on .target 'sm_101f'"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "arch": "sm_50",
+      "release": "12.9",
+      "group_bytes": {
+        "known": {
+          "value": 49152,
+          "evidence": "Entry function 'k' uses too much shared data (0xc010 bytes, 0xc000 max)"
+        }
+      },
+      "registers": {
+        "known": {
+          "value": 255,
+          "evidence": "1024 live values: used 255 registers"
+        }
+      },
+      "tiles": [
+        {
+          "op": "mma.sync.aligned.m16n8k16.row.col.f32.f16.f16.f32",
+          "input": "Fp16",
+          "shape": [
+            16,
+            8,
+            16
+          ],
+          "fact": {
+            "unsupported": {
+              "evidence": "Feature 'mma' requires .target sm_70 or higher"
+            }
+          }
+        },
+        {
+          "op": "mma.sync.aligned.m16n8k8.row.col.f32.f16.f16.f32",
+          "input": "Fp16",
+          "shape": [
+            16,
+            8,
+            8
+          ],
+          "fact": {
+            "unsupported": {
+              "evidence": "Feature 'mma' requires .target sm_70 or higher"
+            }
+          }
+        },
+        {
+          "op": "mma.sync.aligned.m8n8k4.row.col.f32.f16.f16.f32",
+          "input": "Fp16",
+          "shape": [
+            8,
+            8,
+            4
+          ],
+          "fact": {
+            "unsupported": {
+              "evidence": "Feature 'mma' requires .target sm_70 or higher"
+            }
+          }
+        },
+        {
+          "op": "mma.sync.aligned.m16n8k8.row.col.f32.tf32.tf32.f32",
+          "input": "Tf32",
+          "shape": [
+            16,
+            8,
+            8
+          ],
+          "fact": {
+            "unsupported": {
+              "evidence": "Feature '.tf32' requires .target sm_80 or higher"
+            }
+          }
+        },
+        {
+          "op": "mma.sync.aligned.m16n8k16.row.col.f32.bf16.bf16.f32",
+          "input": "Bf16",
+          "shape": [
+            16,
+            8,
+            16
+          ],
+          "fact": {
+            "unsupported": {
+              "evidence": "Feature '.bf16' requires .target sm_80 or higher"
+            }
+          }
+        },
+        {
+          "op": "mma.sync.aligned.m16n8k32.row.col.f32.e4m3.e4m3.f32",
+          "input": "Fp8",
+          "shape": [
+            16,
+            8,
+            32
+          ],
+          "fact": {
+            "unsupported": {
+              "evidence": "Feature 'mma with FP8 floating point type' requires .target sm_89 or higher"
+            }
+          }
+        },
+        {
+          "op": "mma.sync.aligned.kind::mxf8f6f4.block_scale.scale_vec::1X.m16n8k32.row.col.f32.e4m3.e4m3.f32.ue8m0",
+          "input": "Mxfp8",
+          "shape": [
+            16,
+            8,
+            32
+          ],
+          "fact": {
+            "unsupported": {
+              "evidence": "Instruction 'mma with block scale' not supported on .target 'sm_50'"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "arch": "sm_52",
+      "release": "12.9",
+      "group_bytes": {
+        "known": {
+          "value": 49152,
+          "evidence": "Entry function 'k' uses too much shared data (0xc010 bytes, 0xc000 max)"
+        }
+      },
+      "registers": {
+        "known": {
+          "value": 255,
+          "evidence": "1024 live values: used 255 registers"
+        }
+      },
+      "tiles": [
+        {
+          "op": "mma.sync.aligned.m16n8k16.row.col.f32.f16.f16.f32",
+          "input": "Fp16",
+          "shape": [
+            16,
+            8,
+            16
+          ],
+          "fact": {
+            "unsupported": {
+              "evidence": "Feature 'mma' requires .target sm_70 or higher"
+            }
+          }
+        },
+        {
+          "op": "mma.sync.aligned.m16n8k8.row.col.f32.f16.f16.f32",
+          "input": "Fp16",
+          "shape": [
+            16,
+            8,
+            8
+          ],
+          "fact": {
+            "unsupported": {
+              "evidence": "Feature 'mma' requires .target sm_70 or higher"
+            }
+          }
+        },
+        {
+          "op": "mma.sync.aligned.m8n8k4.row.col.f32.f16.f16.f32",
+          "input": "Fp16",
+          "shape": [
+            8,
+            8,
+            4
+          ],
+          "fact": {
+            "unsupported": {
+              "evidence": "Feature 'mma' requires .target sm_70 or higher"
+            }
+          }
+        },
+        {
+          "op": "mma.sync.aligned.m16n8k8.row.col.f32.tf32.tf32.f32",
+          "input": "Tf32",
+          "shape": [
+            16,
+            8,
+            8
+          ],
+          "fact": {
+            "unsupported": {
+              "evidence": "Feature '.tf32' requires .target sm_80 or higher"
+            }
+          }
+        },
+        {
+          "op": "mma.sync.aligned.m16n8k16.row.col.f32.bf16.bf16.f32",
+          "input": "Bf16",
+          "shape": [
+            16,
+            8,
+            16
+          ],
+          "fact": {
+            "unsupported": {
+              "evidence": "Feature '.bf16' requires .target sm_80 or higher"
+            }
+          }
+        },
+        {
+          "op": "mma.sync.aligned.m16n8k32.row.col.f32.e4m3.e4m3.f32",
+          "input": "Fp8",
+          "shape": [
+            16,
+            8,
+            32
+          ],
+          "fact": {
+            "unsupported": {
+              "evidence": "Feature 'mma with FP8 floating point type' requires .target sm_89 or higher"
+            }
+          }
+        },
+        {
+          "op": "mma.sync.aligned.kind::mxf8f6f4.block_scale.scale_vec::1X.m16n8k32.row.col.f32.e4m3.e4m3.f32.ue8m0",
+          "input": "Mxfp8",
+          "shape": [
+            16,
+            8,
+            32
+          ],
+          "fact": {
+            "unsupported": {
+              "evidence": "Instruction 'mma with block scale' not supported on .target 'sm_52'"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "arch": "sm_53",
+      "release": "12.9",
+      "group_bytes": {
+        "known": {
+          "value": 49152,
+          "evidence": "Entry function 'k' uses too much shared data (0xc010 bytes, 0xc000 max)"
+        }
+      },
+      "registers": {
+        "known": {
+          "value": 255,
+          "evidence": "1024 live values: used 255 registers"
+        }
+      },
+      "tiles": [
+        {
+          "op": "mma.sync.aligned.m16n8k16.row.col.f32.f16.f16.f32",
+          "input": "Fp16",
+          "shape": [
+            16,
+            8,
+            16
+          ],
+          "fact": {
+            "unsupported": {
+              "evidence": "Feature 'mma' requires .target sm_70 or higher"
+            }
+          }
+        },
+        {
+          "op": "mma.sync.aligned.m16n8k8.row.col.f32.f16.f16.f32",
+          "input": "Fp16",
+          "shape": [
+            16,
+            8,
+            8
+          ],
+          "fact": {
+            "unsupported": {
+              "evidence": "Feature 'mma' requires .target sm_70 or higher"
+            }
+          }
+        },
+        {
+          "op": "mma.sync.aligned.m8n8k4.row.col.f32.f16.f16.f32",
+          "input": "Fp16",
+          "shape": [
+            8,
+            8,
+            4
+          ],
+          "fact": {
+            "unsupported": {
+              "evidence": "Feature 'mma' requires .target sm_70 or higher"
+            }
+          }
+        },
+        {
+          "op": "mma.sync.aligned.m16n8k8.row.col.f32.tf32.tf32.f32",
+          "input": "Tf32",
+          "shape": [
+            16,
+            8,
+            8
+          ],
+          "fact": {
+            "unsupported": {
+              "evidence": "Feature '.tf32' requires .target sm_80 or higher"
+            }
+          }
+        },
+        {
+          "op": "mma.sync.aligned.m16n8k16.row.col.f32.bf16.bf16.f32",
+          "input": "Bf16",
+          "shape": [
+            16,
+            8,
+            16
+          ],
+          "fact": {
+            "unsupported": {
+              "evidence": "Feature '.bf16' requires .target sm_80 or higher"
+            }
+          }
+        },
+        {
+          "op": "mma.sync.aligned.m16n8k32.row.col.f32.e4m3.e4m3.f32",
+          "input": "Fp8",
+          "shape": [
+            16,
+            8,
+            32
+          ],
+          "fact": {
+            "unsupported": {
+              "evidence": "Feature 'mma with FP8 floating point type' requires .target sm_89 or higher"
+            }
+          }
+        },
+        {
+          "op": "mma.sync.aligned.kind::mxf8f6f4.block_scale.scale_vec::1X.m16n8k32.row.col.f32.e4m3.e4m3.f32.ue8m0",
+          "input": "Mxfp8",
+          "shape": [
+            16,
+            8,
+            32
+          ],
+          "fact": {
+            "unsupported": {
+              "evidence": "Instruction 'mma with block scale' not supported on .target 'sm_53'"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "arch": "sm_60",
+      "release": "12.9",
+      "group_bytes": {
+        "known": {
+          "value": 49152,
+          "evidence": "Entry function 'k' uses too much shared data (0xc010 bytes, 0xc000 max)"
+        }
+      },
+      "registers": {
+        "known": {
+          "value": 255,
+          "evidence": "1024 live values: used 255 registers"
+        }
+      },
+      "tiles": [
+        {
+          "op": "mma.sync.aligned.m16n8k16.row.col.f32.f16.f16.f32",
+          "input": "Fp16",
+          "shape": [
+            16,
+            8,
+            16
+          ],
+          "fact": {
+            "unsupported": {
+              "evidence": "Feature 'mma' requires .target sm_70 or higher"
+            }
+          }
+        },
+        {
+          "op": "mma.sync.aligned.m16n8k8.row.col.f32.f16.f16.f32",
+          "input": "Fp16",
+          "shape": [
+            16,
+            8,
+            8
+          ],
+          "fact": {
+            "unsupported": {
+              "evidence": "Feature 'mma' requires .target sm_70 or higher"
+            }
+          }
+        },
+        {
+          "op": "mma.sync.aligned.m8n8k4.row.col.f32.f16.f16.f32",
+          "input": "Fp16",
+          "shape": [
+            8,
+            8,
+            4
+          ],
+          "fact": {
+            "unsupported": {
+              "evidence": "Feature 'mma' requires .target sm_70 or higher"
+            }
+          }
+        },
+        {
+          "op": "mma.sync.aligned.m16n8k8.row.col.f32.tf32.tf32.f32",
+          "input": "Tf32",
+          "shape": [
+            16,
+            8,
+            8
+          ],
+          "fact": {
+            "unsupported": {
+              "evidence": "Feature '.tf32' requires .target sm_80 or higher"
+            }
+          }
+        },
+        {
+          "op": "mma.sync.aligned.m16n8k16.row.col.f32.bf16.bf16.f32",
+          "input": "Bf16",
+          "shape": [
+            16,
+            8,
+            16
+          ],
+          "fact": {
+            "unsupported": {
+              "evidence": "Feature '.bf16' requires .target sm_80 or higher"
+            }
+          }
+        },
+        {
+          "op": "mma.sync.aligned.m16n8k32.row.col.f32.e4m3.e4m3.f32",
+          "input": "Fp8",
+          "shape": [
+            16,
+            8,
+            32
+          ],
+          "fact": {
+            "unsupported": {
+              "evidence": "Feature 'mma with FP8 floating point type' requires .target sm_89 or higher"
+            }
+          }
+        },
+        {
+          "op": "mma.sync.aligned.kind::mxf8f6f4.block_scale.scale_vec::1X.m16n8k32.row.col.f32.e4m3.e4m3.f32.ue8m0",
+          "input": "Mxfp8",
+          "shape": [
+            16,
+            8,
+            32
+          ],
+          "fact": {
+            "unsupported": {
+              "evidence": "Instruction 'mma with block scale' not supported on .target 'sm_60'"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "arch": "sm_61",
+      "release": "12.9",
+      "group_bytes": {
+        "known": {
+          "value": 49152,
+          "evidence": "Entry function 'k' uses too much shared data (0xc010 bytes, 0xc000 max)"
+        }
+      },
+      "registers": {
+        "known": {
+          "value": 255,
+          "evidence": "1024 live values: used 255 registers"
+        }
+      },
+      "tiles": [
+        {
+          "op": "mma.sync.aligned.m16n8k16.row.col.f32.f16.f16.f32",
+          "input": "Fp16",
+          "shape": [
+            16,
+            8,
+            16
+          ],
+          "fact": {
+            "unsupported": {
+              "evidence": "Feature 'mma' requires .target sm_70 or higher"
+            }
+          }
+        },
+        {
+          "op": "mma.sync.aligned.m16n8k8.row.col.f32.f16.f16.f32",
+          "input": "Fp16",
+          "shape": [
+            16,
+            8,
+            8
+          ],
+          "fact": {
+            "unsupported": {
+              "evidence": "Feature 'mma' requires .target sm_70 or higher"
+            }
+          }
+        },
+        {
+          "op": "mma.sync.aligned.m8n8k4.row.col.f32.f16.f16.f32",
+          "input": "Fp16",
+          "shape": [
+            8,
+            8,
+            4
+          ],
+          "fact": {
+            "unsupported": {
+              "evidence": "Feature 'mma' requires .target sm_70 or higher"
+            }
+          }
+        },
+        {
+          "op": "mma.sync.aligned.m16n8k8.row.col.f32.tf32.tf32.f32",
+          "input": "Tf32",
+          "shape": [
+            16,
+            8,
+            8
+          ],
+          "fact": {
+            "unsupported": {
+              "evidence": "Feature '.tf32' requires .target sm_80 or higher"
+            }
+          }
+        },
+        {
+          "op": "mma.sync.aligned.m16n8k16.row.col.f32.bf16.bf16.f32",
+          "input": "Bf16",
+          "shape": [
+            16,
+            8,
+            16
+          ],
+          "fact": {
+            "unsupported": {
+              "evidence": "Feature '.bf16' requires .target sm_80 or higher"
+            }
+          }
+        },
+        {
+          "op": "mma.sync.aligned.m16n8k32.row.col.f32.e4m3.e4m3.f32",
+          "input": "Fp8",
+          "shape": [
+            16,
+            8,
+            32
+          ],
+          "fact": {
+            "unsupported": {
+              "evidence": "Feature 'mma with FP8 floating point type' requires .target sm_89 or higher"
+            }
+          }
+        },
+        {
+          "op": "mma.sync.aligned.kind::mxf8f6f4.block_scale.scale_vec::1X.m16n8k32.row.col.f32.e4m3.e4m3.f32.ue8m0",
+          "input": "Mxfp8",
+          "shape": [
+            16,
+            8,
+            32
+          ],
+          "fact": {
+            "unsupported": {
+              "evidence": "Instruction 'mma with block scale' not supported on .target 'sm_61'"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "arch": "sm_62",
+      "release": "12.9",
+      "group_bytes": {
+        "known": {
+          "value": 49152,
+          "evidence": "Entry function 'k' uses too much shared data (0xc010 bytes, 0xc000 max)"
+        }
+      },
+      "registers": {
+        "known": {
+          "value": 255,
+          "evidence": "1024 live values: used 255 registers"
+        }
+      },
+      "tiles": [
+        {
+          "op": "mma.sync.aligned.m16n8k16.row.col.f32.f16.f16.f32",
+          "input": "Fp16",
+          "shape": [
+            16,
+            8,
+            16
+          ],
+          "fact": {
+            "unsupported": {
+              "evidence": "Feature 'mma' requires .target sm_70 or higher"
+            }
+          }
+        },
+        {
+          "op": "mma.sync.aligned.m16n8k8.row.col.f32.f16.f16.f32",
+          "input": "Fp16",
+          "shape": [
+            16,
+            8,
+            8
+          ],
+          "fact": {
+            "unsupported": {
+              "evidence": "Feature 'mma' requires .target sm_70 or higher"
+            }
+          }
+        },
+        {
+          "op": "mma.sync.aligned.m8n8k4.row.col.f32.f16.f16.f32",
+          "input": "Fp16",
+          "shape": [
+            8,
+            8,
+            4
+          ],
+          "fact": {
+            "unsupported": {
+              "evidence": "Feature 'mma' requires .target sm_70 or higher"
+            }
+          }
+        },
+        {
+          "op": "mma.sync.aligned.m16n8k8.row.col.f32.tf32.tf32.f32",
+          "input": "Tf32",
+          "shape": [
+            16,
+            8,
+            8
+          ],
+          "fact": {
+            "unsupported": {
+              "evidence": "Feature '.tf32' requires .target sm_80 or higher"
+            }
+          }
+        },
+        {
+          "op": "mma.sync.aligned.m16n8k16.row.col.f32.bf16.bf16.f32",
+          "input": "Bf16",
+          "shape": [
+            16,
+            8,
+            16
+          ],
+          "fact": {
+            "unsupported": {
+              "evidence": "Feature '.bf16' requires .target sm_80 or higher"
+            }
+          }
+        },
+        {
+          "op": "mma.sync.aligned.m16n8k32.row.col.f32.e4m3.e4m3.f32",
+          "input": "Fp8",
+          "shape": [
+            16,
+            8,
+            32
+          ],
+          "fact": {
+            "unsupported": {
+              "evidence": "Feature 'mma with FP8 floating point type' requires .target sm_89 or higher"
+            }
+          }
+        },
+        {
+          "op": "mma.sync.aligned.kind::mxf8f6f4.block_scale.scale_vec::1X.m16n8k32.row.col.f32.e4m3.e4m3.f32.ue8m0",
+          "input": "Mxfp8",
+          "shape": [
+            16,
+            8,
+            32
+          ],
+          "fact": {
+            "unsupported": {
+              "evidence": "Instruction 'mma with block scale' not supported on .target 'sm_62'"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "arch": "sm_70",
+      "release": "12.9",
+      "group_bytes": {
+        "known": {
+          "value": 49152,
+          "evidence": "Entry function 'k' uses too much shared data (0xc010 bytes, 0xc000 max)"
+        }
+      },
+      "registers": {
+        "known": {
+          "value": 255,
+          "evidence": "1024 live values: used 255 registers"
+        }
+      },
+      "tiles": [
+        {
+          "op": "mma.sync.aligned.m16n8k16.row.col.f32.f16.f16.f32",
+          "input": "Fp16",
+          "shape": [
+            16,
+            8,
+            16
+          ],
+          "fact": {
+            "unsupported": {
+              "evidence": "Feature '.m16n8k16' requires .target sm_80 or higher"
+            }
+          }
+        },
+        {
+          "op": "mma.sync.aligned.m16n8k8.row.col.f32.f16.f16.f32",
+          "input": "Fp16",
+          "shape": [
+            16,
+            8,
+            8
+          ],
+          "fact": {
+            "unsupported": {
+              "evidence": "Feature '.m16n8k8' requires .target sm_75 or higher"
+            }
+          }
+        },
+        {
+          "op": "mma.sync.aligned.m8n8k4.row.col.f32.f16.f16.f32",
+          "input": "Fp16",
+          "shape": [
+            8,
+            8,
+            4
+          ],
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "/*0020*/ HMMA.884.F32.F32.STEP0 R8, R0.reuse.ROW, R0.reuse.COL, R4 ;"
+            }
+          }
+        },
+        {
+          "op": "mma.sync.aligned.m16n8k8.row.col.f32.tf32.tf32.f32",
+          "input": "Tf32",
+          "shape": [
+            16,
+            8,
+            8
+          ],
+          "fact": {
+            "unsupported": {
+              "evidence": "Feature '.tf32' requires .target sm_80 or higher"
+            }
+          }
+        },
+        {
+          "op": "mma.sync.aligned.m16n8k16.row.col.f32.bf16.bf16.f32",
+          "input": "Bf16",
+          "shape": [
+            16,
+            8,
+            16
+          ],
+          "fact": {
+            "unsupported": {
+              "evidence": "Feature '.bf16' requires .target sm_80 or higher"
+            }
+          }
+        },
+        {
+          "op": "mma.sync.aligned.m16n8k32.row.col.f32.e4m3.e4m3.f32",
+          "input": "Fp8",
+          "shape": [
+            16,
+            8,
+            32
+          ],
+          "fact": {
+            "unsupported": {
+              "evidence": "Feature 'mma with FP8 floating point type' requires .target sm_89 or higher"
+            }
+          }
+        },
+        {
+          "op": "mma.sync.aligned.kind::mxf8f6f4.block_scale.scale_vec::1X.m16n8k32.row.col.f32.e4m3.e4m3.f32.ue8m0",
+          "input": "Mxfp8",
+          "shape": [
+            16,
+            8,
+            32
+          ],
+          "fact": {
+            "unsupported": {
+              "evidence": "Instruction 'mma with block scale' not supported on .target 'sm_70'"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "arch": "sm_72",
+      "release": "12.9",
+      "group_bytes": {
+        "known": {
+          "value": 49152,
+          "evidence": "Entry function 'k' uses too much shared data (0xc010 bytes, 0xc000 max)"
+        }
+      },
+      "registers": {
+        "known": {
+          "value": 255,
+          "evidence": "1024 live values: used 255 registers"
+        }
+      },
+      "tiles": [
+        {
+          "op": "mma.sync.aligned.m16n8k16.row.col.f32.f16.f16.f32",
+          "input": "Fp16",
+          "shape": [
+            16,
+            8,
+            16
+          ],
+          "fact": {
+            "unsupported": {
+              "evidence": "Feature '.m16n8k16' requires .target sm_80 or higher"
+            }
+          }
+        },
+        {
+          "op": "mma.sync.aligned.m16n8k8.row.col.f32.f16.f16.f32",
+          "input": "Fp16",
+          "shape": [
+            16,
+            8,
+            8
+          ],
+          "fact": {
+            "unsupported": {
+              "evidence": "Feature '.m16n8k8' requires .target sm_75 or higher"
+            }
+          }
+        },
+        {
+          "op": "mma.sync.aligned.m8n8k4.row.col.f32.f16.f16.f32",
+          "input": "Fp16",
+          "shape": [
+            8,
+            8,
+            4
+          ],
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "/*0020*/ HMMA.884.F32.F32.STEP0 R8, R0.reuse.ROW, R0.reuse.COL, R4 ;"
+            }
+          }
+        },
+        {
+          "op": "mma.sync.aligned.m16n8k8.row.col.f32.tf32.tf32.f32",
+          "input": "Tf32",
+          "shape": [
+            16,
+            8,
+            8
+          ],
+          "fact": {
+            "unsupported": {
+              "evidence": "Feature '.tf32' requires .target sm_80 or higher"
+            }
+          }
+        },
+        {
+          "op": "mma.sync.aligned.m16n8k16.row.col.f32.bf16.bf16.f32",
+          "input": "Bf16",
+          "shape": [
+            16,
+            8,
+            16
+          ],
+          "fact": {
+            "unsupported": {
+              "evidence": "Feature '.bf16' requires .target sm_80 or higher"
+            }
+          }
+        },
+        {
+          "op": "mma.sync.aligned.m16n8k32.row.col.f32.e4m3.e4m3.f32",
+          "input": "Fp8",
+          "shape": [
+            16,
+            8,
+            32
+          ],
+          "fact": {
+            "unsupported": {
+              "evidence": "Feature 'mma with FP8 floating point type' requires .target sm_89 or higher"
+            }
+          }
+        },
+        {
+          "op": "mma.sync.aligned.kind::mxf8f6f4.block_scale.scale_vec::1X.m16n8k32.row.col.f32.e4m3.e4m3.f32.ue8m0",
+          "input": "Mxfp8",
+          "shape": [
+            16,
+            8,
+            32
+          ],
+          "fact": {
+            "unsupported": {
+              "evidence": "Instruction 'mma with block scale' not supported on .target 'sm_72'"
             }
           }
         }
