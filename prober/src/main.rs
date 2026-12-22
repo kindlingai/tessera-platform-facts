@@ -2,7 +2,7 @@
 //!
 //! `prober write rocm` updates the ROCm facts. `prober check rocm` compares
 //! them with a new probe. The other platforms are `axera`, `cuda` and `intel`.
-//! `AXNN_PYTHON`, `CLANG`, `CUDA_BINS` and `OCLOC` name the tools.
+//! `AXNN_PYTHON`, `CLANG`, `CUDA_BINS`, `LLVM_MCA` and `OCLOC` name the tools.
 
 mod axera;
 mod cuda;

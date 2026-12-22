@@ -135,7 +135,11 @@ fn products() -> Vec<Product> {
     let products = parallel(&pairs, |(input, weight)| Product {
         input: input.to_string(),
         weight: weight.to_string(),
-        fact: facts::tile(kernel(&["matmul", input, weight, SMALL]), "CONV", &REFUSALS),
+        fact: facts::instruction(
+            kernel(&["matmul", input, weight, SMALL]),
+            &["CONV"],
+            &REFUSALS,
+        ),
     });
     for weight in WEIGHTS {
         let mut tried = products.iter().filter(|p| p.weight == weight);

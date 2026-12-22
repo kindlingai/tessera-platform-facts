@@ -71,20 +71,120 @@ pub enum Input {
 
 /// One matrix multiply instruction form.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
-pub struct Tile {
+pub struct Tile<T: 'static = ()> {
     /// The compiler builtin or the PTX instruction.
     pub op: &'static str,
     pub input: Input,
     /// Rows, columns and depth.
     pub shape: [usize; 3],
     /// Whether this chip has the instruction.
-    pub fact: Fact<()>,
+    pub fact: Fact<T>,
 }
 
 /// The first tile for an input type that the chip has.
-fn first(tiles: &'static [Tile], input: Input) -> Option<&'static Tile> {
-    let has = |t: &&Tile| t.input == input && t.fact == Fact::Known(());
+fn first<T: Copy>(tiles: &'static [Tile<T>], input: Input) -> Option<&'static Tile<T>> {
+    let has = |t: &&Tile<T>| t.input == input && t.fact.known().is_some();
     tiles.iter().find(has)
+}
+
+/// An operation that some chips do in one instruction. `x2` marks a packed
+/// pair.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Op {
+    /// Four signed products, summed.
+    DotInt8,
+    /// Four unsigned products, summed.
+    DotUint8,
+    /// Four products of signed and unsigned values, summed.
+    DotInt8Uint8,
+    /// Eight signed products, summed.
+    DotInt4,
+    /// Two products, summed in fp32.
+    DotFp16,
+    /// Two products, summed in fp32.
+    DotBf16,
+    /// Fp8 with four exponent bits, here and below.
+    Fp8ToFp32,
+    Fp32ToFp8,
+    Fp16ToFp32,
+    Fp32ToFp16,
+    Fp32ToBf16,
+    FmaFp32,
+    FmaFp64,
+    FmaFp16,
+    FmaFp16x2,
+    FmaBf16x2,
+    FmaFp32x2,
+    ReciprocalFp32,
+    SqrtFp32,
+    Exp2Fp32,
+    TanhFp32,
+    MulHighUint32,
+    /// The low 64 bits of the product.
+    MulInt64,
+    Popcount,
+    /// Any bitwise function of three values.
+    Logic3,
+    /// The atomics work on global memory.
+    AtomicAddFp32,
+    AtomicAddFp64,
+    AtomicAddFp16x2,
+    AtomicMinFp32,
+    AtomicMaxUint64,
+    /// The same on group memory.
+    GroupAddFp32,
+    GroupAddFp64,
+    /// Any permutation in a row of 16 lanes.
+    LanePermute16,
+    /// Swaps the two halves of 64 lanes.
+    LaneSwap32,
+    /// Any permutation in a row of 8 lanes.
+    LanePermute8,
+    Fp8ToFp16,
+    Fp4ToFp16,
+    Fp32ToFp4,
+    Exp2Fp16,
+    /// Compare and swap.
+    AtomicSwap128,
+    /// Adds a value over all lanes.
+    ReduceInt32,
+    /// Takes the minimum over all lanes.
+    ReduceFp32,
+    /// Copies global memory to shared memory without registers.
+    AsyncCopy,
+    /// Copies a large block and signals a barrier in memory.
+    BulkCopy,
+    /// A barrier object in shared memory.
+    MessageBarrier,
+    /// Lets the next kernel start before this one ends.
+    DependentLaunch,
+}
+
+/// Whether a chip has one instruction for an operation.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct Instruction<T: 'static = ()> {
+    pub op: Op,
+    pub fact: Fact<T>,
+}
+
+/// The answer for `op`. An operation that was not probed is undetermined.
+fn answer<T: Copy>(instructions: &[Instruction<T>], op: Op) -> Fact<T> {
+    let found = instructions.iter().find(|i| i.op == op);
+    found.map_or(Fact::Undetermined, |i| i.fact)
+}
+
+/// The cost of one instruction in the scheduling model of LLVM.
+///
+/// These are estimates that LLVM uses to order instructions. They are not
+/// measured. The unit is not the same for all chips, so compare only chips of
+/// one family. Memory instructions have one fixed value for each family.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct Cost {
+    /// Units until a later instruction can use the result.
+    pub latency: usize,
+    /// Units between two of these instructions that do not depend on each
+    /// other.
+    pub interval: usize,
 }
 
 /// What a ROCm chip offers at one wave size.
@@ -92,11 +192,11 @@ fn first(tiles: &'static [Tile], input: Input) -> Option<&'static Tile> {
 pub struct RocmMode {
     pub lanes: usize,
     pub registers: Fact<Registers>,
-    pub tiles: &'static [Tile],
+    pub tiles: &'static [Tile<Cost>],
 }
 
 impl RocmMode {
-    pub fn tile(&self, input: Input) -> Option<&'static Tile> {
+    pub fn tile(&self, input: Input) -> Option<&'static Tile<Cost>> {
         first(self.tiles, input)
     }
 }
@@ -110,11 +210,16 @@ pub struct Rocm {
     /// The most group memory one kernel may declare, in bytes.
     pub group_bytes: Fact<usize>,
     pub modes: &'static [RocmMode],
+    pub instructions: &'static [Instruction<Cost>],
 }
 
 impl Rocm {
     pub fn mode(&self, lanes: usize) -> Option<&'static RocmMode> {
         self.modes.iter().find(|m| m.lanes == lanes)
+    }
+
+    pub fn instruction(&self, op: Op) -> Fact<Cost> {
+        answer(self.instructions, op)
     }
 }
 
@@ -138,11 +243,16 @@ pub struct Cuda {
     /// The most 32-bit registers one thread uses.
     pub registers: Fact<usize>,
     pub tiles: &'static [Tile],
+    pub instructions: &'static [Instruction],
 }
 
 impl Cuda {
     pub fn tile(&self, input: Input) -> Option<&'static Tile> {
         first(self.tiles, input)
+    }
+
+    pub fn instruction(&self, op: Op) -> Fact<()> {
+        answer(self.instructions, op)
     }
 }
 
@@ -185,11 +295,16 @@ pub struct Intel {
     /// The same with the compiler's large register option.
     pub large_registers: Fact<Grf>,
     pub modes: &'static [IntelMode],
+    pub instructions: &'static [Instruction],
 }
 
 impl Intel {
     pub fn mode(&self, lanes: usize) -> Option<&'static IntelMode> {
         self.modes.iter().find(|m| m.lanes == lanes)
+    }
+
+    pub fn instruction(&self, op: Op) -> Fact<()> {
+        answer(self.instructions, op)
     }
 }
 
@@ -283,6 +398,15 @@ mod tests {
         let builtin = tile.expect("gfx1201 has a bf16 tile").op;
         assert_eq!(builtin, "__builtin_amdgcn_wmma_f32_16x16x16_bf16_w32_gfx12");
         assert_eq!(rocm("gfx942").and_then(|c| c.mode(32)), None);
+    }
+
+    #[test]
+    fn an_instruction_is_found_by_operation() {
+        let has = |arch, op| rocm(arch).map(|c| c.instruction(op).known().is_some());
+        assert_eq!(has("gfx1201", Op::Fp8ToFp32), Some(true));
+        assert_eq!(has("gfx1151", Op::Fp8ToFp32), Some(false));
+        let chip = rocm("gfx1201").expect("gfx1201 is in the table");
+        assert_eq!(chip.instruction(Op::BulkCopy), Fact::Undetermined);
     }
 
     #[test]
