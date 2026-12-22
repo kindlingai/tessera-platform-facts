@@ -15,6 +15,12 @@ const NO_MEMORY: &str = "ocm alloc";
 /// A buffer is a whole number of these bytes.
 const STEP: usize = 64;
 
+/// Rows and columns for a matmul that needs one unit.
+const SMALL: &str = "64";
+
+/// Rows and columns for a kernel that uses all units of a kind.
+const LARGE: &str = "512";
+
 const INPUTS: [&str; 8] = [
     "fp32", "bf16", "fp16", "fp8_e4m3", "fp8_e5m2", "int16", "int8", "uint8",
 ];
@@ -67,7 +73,10 @@ fn kernel(args: &[&str]) -> Result<String, String> {
 
 fn units() -> Fact<Units> {
     let mut names = Vec::new();
-    for args in [&["matmul", "fp8_e4m3", "fp8_e4m3"][..], &["elementwise"]] {
+    for args in [
+        &["matmul", "fp8_e4m3", "fp8_e4m3", LARGE][..],
+        &["elementwise", LARGE],
+    ] {
         match kernel(args) {
             Ok(used) => names.extend(used.lines().map(str::to_string)),
             Err(evidence) => return Fact::Undetermined { evidence },
@@ -118,8 +127,7 @@ fn buffer_bytes() -> Fact<usize> {
     }
 }
 
-pub fn probe() -> Facts<Chip> {
-    let version = kernel(&["version"]).unwrap_or_else(|e| panic!("axnn: {e}"));
+fn products() -> Vec<Product> {
     let pairs: Vec<_> = INPUTS
         .iter()
         .flat_map(|input| WEIGHTS.iter().map(move |weight| (*input, *weight)))
@@ -127,19 +135,35 @@ pub fn probe() -> Facts<Chip> {
     let products = parallel(&pairs, |(input, weight)| Product {
         input: input.to_string(),
         weight: weight.to_string(),
-        fact: facts::tile(kernel(&["matmul", input, weight]), "CONV", &REFUSALS),
+        fact: facts::tile(kernel(&["matmul", input, weight, SMALL]), "CONV", &REFUSALS),
     });
     for weight in WEIGHTS {
         let mut tried = products.iter().filter(|p| p.weight == weight);
         let accepted = tried.any(|p| matches!(p.fact, Fact::Known { .. }));
         assert!(accepted, "no input type accepts {weight} weights");
     }
+    products
+}
+
+pub fn probe() -> Facts<Chip> {
+    let version = kernel(&["version"]).unwrap_or_else(|e| panic!("axnn: {e}"));
+    let (buffer_bytes, units, products) = std::thread::scope(|scope| {
+        let buffer_bytes = scope.spawn(buffer_bytes);
+        let units = scope.spawn(units);
+        let products = products();
+        let buffer_bytes = buffer_bytes.join().expect("the buffer probe panicked");
+        (
+            buffer_bytes,
+            units.join().expect("the unit probe panicked"),
+            products,
+        )
+    });
     Facts {
         toolchain: format!("axnn {}", version.trim()),
         chips: vec![Chip {
             name: "AX8860".into(),
-            buffer_bytes: buffer_bytes(),
-            units: units(),
+            buffer_bytes,
+            units,
             products,
         }],
     }

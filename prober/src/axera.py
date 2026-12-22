@@ -16,7 +16,6 @@ os.chdir(os.path.dirname(os.path.abspath(__file__)))
 import axnn.dsl as ax  # noqa: E402
 import torch  # noqa: E402
 
-SIZE = 512
 SIMULATOR = {"run_mode": ax.RunMode.CRUN, "enable_cache": False}
 TORCH = {
     "fp32": torch.float32,
@@ -67,28 +66,30 @@ def copy(x, r):
     return r
 
 
-def matmul(value, weight):
-    ones = torch.ones(SIZE, SIZE)
+def matmul(value, weight, size):
+    size = int(size)
+    ones = torch.ones(size, size)
     x = ones.to(TORCH[value])
-    r = torch.zeros(SIZE, SIZE)
+    r = torch.zeros(size, size)
     if weight == "mxfp4":
         # Each byte holds two values. The code for 1.0 is 2.
-        w = torch.full((SIZE, SIZE // 2), 0x22, dtype=torch.uint8).view(torch.float4_e2m1fn_x2)
+        w = torch.full((size, size // 2), 0x22, dtype=torch.uint8).view(torch.float4_e2m1fn_x2)
     else:
         w = ones.to(TORCH[weight])
     if weight.startswith("mx"):
-        scale = torch.ones(SIZE, SIZE // 32).to(torch.float8_e8m0fnu)
+        scale = torch.ones(size, size // 32).to(torch.float8_e8m0fnu)
         multiply_scaled[1](x, w, scale, r)
     elif weight == "int4":
         multiply_int4[1](x, w, r)
     else:
         multiply[1](x, w, r)
-    return r, SIZE
+    return r, size
 
 
-def elementwise():
-    r = torch.zeros(SIZE, SIZE)
-    square[1](torch.ones(SIZE, SIZE), r)
+def elementwise(size):
+    size = int(size)
+    r = torch.zeros(size, size)
+    square[1](torch.ones(size, size), r)
     return r, 1
 
 
