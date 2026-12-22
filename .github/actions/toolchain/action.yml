@@ -23,18 +23,22 @@ runs:
     - if: inputs.platform == 'cuda'
       shell: bash
       env:
-        RELEASE: '13.5'
+        # Newest first. Each later release adds the chips the others dropped.
+        RELEASES: 13.5 12.9
       run: |
         set -euo pipefail
         repo=https://developer.download.nvidia.com/compute/cuda/repos/ubuntu2404/x86_64
         curl -fsSL "$repo/cuda-keyring_1.1-1_all.deb" -o "$RUNNER_TEMP/keyring.deb"
         sudo dpkg -i "$RUNNER_TEMP/keyring.deb"
         sudo apt-get update -q
-        sudo apt-get install -y -q --no-install-recommends "cuda-nvcc-${RELEASE/./-}" "cuda-nvdisasm-${RELEASE/./-}"
-        bin="/usr/local/cuda-$RELEASE/bin"
-        test -x "$bin/ptxas"
-        test -x "$bin/nvdisasm"
-        printf 'PTXAS=%s\nNVDISASM=%s\n' "$bin/ptxas" "$bin/nvdisasm" >> "$GITHUB_ENV"
+        packages=()
+        bins=
+        for release in $RELEASES; do
+          packages+=("cuda-nvcc-${release/./-}" "cuda-nvdisasm-${release/./-}")
+          bins+="${bins:+:}/usr/local/cuda-$release/bin"
+        done
+        sudo apt-get install -y -q --no-install-recommends "${packages[@]}"
+        echo "CUDA_BINS=$bins" >> "$GITHUB_ENV"
     - if: inputs.platform == 'intel'
       shell: bash
       env:

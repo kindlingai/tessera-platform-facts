@@ -125,6 +125,8 @@ pub fn rocm(arch: &str) -> Option<&'static Rocm> {
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct Cuda {
     pub arch: &'static str,
+    /// The CUDA release that gave these facts, such as `13.5`.
+    pub release: &'static str,
     /// The most shared memory one kernel may declare, in bytes.
     pub group_bytes: Fact<usize>,
     /// The most 32-bit registers one thread uses.
@@ -210,6 +212,19 @@ mod tests {
         let tile = |arch| cuda(arch).and_then(|c| c.tile(Input::Fp8));
         assert_eq!(tile("sm_90a"), None);
         assert!(tile("sm_120a").is_some());
+    }
+
+    #[test]
+    fn the_largest_tile_is_found_first() {
+        let shape = |arch| {
+            cuda(arch)
+                .and_then(|c| c.tile(Input::Fp16))
+                .map(|t| t.shape)
+        };
+        assert_eq!(shape("sm_61"), None);
+        assert_eq!(shape("sm_70"), Some([8, 8, 4]));
+        assert_eq!(shape("sm_75"), Some([16, 8, 8]));
+        assert_eq!(shape("sm_80"), Some([16, 8, 16]));
     }
 
     #[test]

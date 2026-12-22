@@ -110,11 +110,13 @@ impl Row for cuda::Chip {
         format!(
             "    Cuda {{
         arch: {:?},
+        release: {:?},
         group_bytes: {},
         registers: {},
         tiles: {},
     }},\n",
             self.arch,
+            self.release,
             number(&self.group_bytes),
             number(&self.registers),
             tiles(&self.tiles, "        ")
