@@ -1,37 +1,37 @@
 // Written by the prober. Do not edit.
 
-use crate::{Fact, Input, Mode, Registers, Rocm, Tile};
+use crate::{Fact, Input, Registers, Rocm, RocmMode, Tile};
 
-/// The LLVM version that gave these facts.
-pub const ROCM_LLVM: &str = "22.1.8";
+/// The toolchain that gave these facts.
+pub const ROCM_TOOLCHAIN: &str = "LLVM 22.1.8";
 
-/// Every AMD chip that LLVM names.
+/// Every chip that the toolchain names.
 pub const ROCM: &[Rocm] = &[
     Rocm {
         arch: "gfx1010",
         default_lanes: Fact::Known(32),
         group_bytes: Fact::Known(65536),
         modes: &[
-            Mode {
+            RocmMode {
                 lanes: 32,
                 registers: Fact::Known(Registers { total: 1024, granule: 8, waves: 20 }),
                 tiles: &[
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_f16_w32", input: Input::Fp16, shape: [16, 16, 16], fact: Fact::Unsupported },
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_bf16_w32", input: Input::Bf16, shape: [16, 16, 16], fact: Fact::Unsupported },
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_f16_w32_gfx12", input: Input::Fp16, shape: [16, 16, 16], fact: Fact::Unsupported },
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_bf16_w32_gfx12", input: Input::Bf16, shape: [16, 16, 16], fact: Fact::Unsupported },
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_fp8_fp8_w32_gfx12", input: Input::Fp8, shape: [16, 16, 16], fact: Fact::Unsupported },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_f16_w32", input: Input::Fp16, shape: [16, 16, 16], fact: Fact::Unsupported },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_bf16_w32", input: Input::Bf16, shape: [16, 16, 16], fact: Fact::Unsupported },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_f16_w32_gfx12", input: Input::Fp16, shape: [16, 16, 16], fact: Fact::Unsupported },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_bf16_w32_gfx12", input: Input::Bf16, shape: [16, 16, 16], fact: Fact::Unsupported },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_fp8_fp8_w32_gfx12", input: Input::Fp8, shape: [16, 16, 16], fact: Fact::Unsupported },
                 ],
             },
-            Mode {
+            RocmMode {
                 lanes: 64,
                 registers: Fact::Known(Registers { total: 512, granule: 4, waves: 20 }),
                 tiles: &[
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_f16_w64", input: Input::Fp16, shape: [16, 16, 16], fact: Fact::Unsupported },
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_bf16_w64", input: Input::Bf16, shape: [16, 16, 16], fact: Fact::Unsupported },
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_f16_w64_gfx12", input: Input::Fp16, shape: [16, 16, 16], fact: Fact::Unsupported },
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_bf16_w64_gfx12", input: Input::Bf16, shape: [16, 16, 16], fact: Fact::Unsupported },
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_fp8_fp8_w64_gfx12", input: Input::Fp8, shape: [16, 16, 16], fact: Fact::Unsupported },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_f16_w64", input: Input::Fp16, shape: [16, 16, 16], fact: Fact::Unsupported },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_bf16_w64", input: Input::Bf16, shape: [16, 16, 16], fact: Fact::Unsupported },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_f16_w64_gfx12", input: Input::Fp16, shape: [16, 16, 16], fact: Fact::Unsupported },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_bf16_w64_gfx12", input: Input::Bf16, shape: [16, 16, 16], fact: Fact::Unsupported },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_fp8_fp8_w64_gfx12", input: Input::Fp8, shape: [16, 16, 16], fact: Fact::Unsupported },
                 ],
             },
         ],
@@ -41,26 +41,26 @@ pub const ROCM: &[Rocm] = &[
         default_lanes: Fact::Known(32),
         group_bytes: Fact::Known(65536),
         modes: &[
-            Mode {
+            RocmMode {
                 lanes: 32,
                 registers: Fact::Known(Registers { total: 1024, granule: 8, waves: 20 }),
                 tiles: &[
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_f16_w32", input: Input::Fp16, shape: [16, 16, 16], fact: Fact::Unsupported },
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_bf16_w32", input: Input::Bf16, shape: [16, 16, 16], fact: Fact::Unsupported },
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_f16_w32_gfx12", input: Input::Fp16, shape: [16, 16, 16], fact: Fact::Unsupported },
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_bf16_w32_gfx12", input: Input::Bf16, shape: [16, 16, 16], fact: Fact::Unsupported },
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_fp8_fp8_w32_gfx12", input: Input::Fp8, shape: [16, 16, 16], fact: Fact::Unsupported },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_f16_w32", input: Input::Fp16, shape: [16, 16, 16], fact: Fact::Unsupported },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_bf16_w32", input: Input::Bf16, shape: [16, 16, 16], fact: Fact::Unsupported },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_f16_w32_gfx12", input: Input::Fp16, shape: [16, 16, 16], fact: Fact::Unsupported },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_bf16_w32_gfx12", input: Input::Bf16, shape: [16, 16, 16], fact: Fact::Unsupported },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_fp8_fp8_w32_gfx12", input: Input::Fp8, shape: [16, 16, 16], fact: Fact::Unsupported },
                 ],
             },
-            Mode {
+            RocmMode {
                 lanes: 64,
                 registers: Fact::Known(Registers { total: 512, granule: 4, waves: 20 }),
                 tiles: &[
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_f16_w64", input: Input::Fp16, shape: [16, 16, 16], fact: Fact::Unsupported },
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_bf16_w64", input: Input::Bf16, shape: [16, 16, 16], fact: Fact::Unsupported },
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_f16_w64_gfx12", input: Input::Fp16, shape: [16, 16, 16], fact: Fact::Unsupported },
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_bf16_w64_gfx12", input: Input::Bf16, shape: [16, 16, 16], fact: Fact::Unsupported },
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_fp8_fp8_w64_gfx12", input: Input::Fp8, shape: [16, 16, 16], fact: Fact::Unsupported },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_f16_w64", input: Input::Fp16, shape: [16, 16, 16], fact: Fact::Unsupported },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_bf16_w64", input: Input::Bf16, shape: [16, 16, 16], fact: Fact::Unsupported },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_f16_w64_gfx12", input: Input::Fp16, shape: [16, 16, 16], fact: Fact::Unsupported },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_bf16_w64_gfx12", input: Input::Bf16, shape: [16, 16, 16], fact: Fact::Unsupported },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_fp8_fp8_w64_gfx12", input: Input::Fp8, shape: [16, 16, 16], fact: Fact::Unsupported },
                 ],
             },
         ],
@@ -70,26 +70,26 @@ pub const ROCM: &[Rocm] = &[
         default_lanes: Fact::Known(32),
         group_bytes: Fact::Known(65536),
         modes: &[
-            Mode {
+            RocmMode {
                 lanes: 32,
                 registers: Fact::Known(Registers { total: 1024, granule: 8, waves: 20 }),
                 tiles: &[
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_f16_w32", input: Input::Fp16, shape: [16, 16, 16], fact: Fact::Unsupported },
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_bf16_w32", input: Input::Bf16, shape: [16, 16, 16], fact: Fact::Unsupported },
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_f16_w32_gfx12", input: Input::Fp16, shape: [16, 16, 16], fact: Fact::Unsupported },
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_bf16_w32_gfx12", input: Input::Bf16, shape: [16, 16, 16], fact: Fact::Unsupported },
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_fp8_fp8_w32_gfx12", input: Input::Fp8, shape: [16, 16, 16], fact: Fact::Unsupported },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_f16_w32", input: Input::Fp16, shape: [16, 16, 16], fact: Fact::Unsupported },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_bf16_w32", input: Input::Bf16, shape: [16, 16, 16], fact: Fact::Unsupported },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_f16_w32_gfx12", input: Input::Fp16, shape: [16, 16, 16], fact: Fact::Unsupported },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_bf16_w32_gfx12", input: Input::Bf16, shape: [16, 16, 16], fact: Fact::Unsupported },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_fp8_fp8_w32_gfx12", input: Input::Fp8, shape: [16, 16, 16], fact: Fact::Unsupported },
                 ],
             },
-            Mode {
+            RocmMode {
                 lanes: 64,
                 registers: Fact::Known(Registers { total: 512, granule: 4, waves: 20 }),
                 tiles: &[
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_f16_w64", input: Input::Fp16, shape: [16, 16, 16], fact: Fact::Unsupported },
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_bf16_w64", input: Input::Bf16, shape: [16, 16, 16], fact: Fact::Unsupported },
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_f16_w64_gfx12", input: Input::Fp16, shape: [16, 16, 16], fact: Fact::Unsupported },
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_bf16_w64_gfx12", input: Input::Bf16, shape: [16, 16, 16], fact: Fact::Unsupported },
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_fp8_fp8_w64_gfx12", input: Input::Fp8, shape: [16, 16, 16], fact: Fact::Unsupported },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_f16_w64", input: Input::Fp16, shape: [16, 16, 16], fact: Fact::Unsupported },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_bf16_w64", input: Input::Bf16, shape: [16, 16, 16], fact: Fact::Unsupported },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_f16_w64_gfx12", input: Input::Fp16, shape: [16, 16, 16], fact: Fact::Unsupported },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_bf16_w64_gfx12", input: Input::Bf16, shape: [16, 16, 16], fact: Fact::Unsupported },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_fp8_fp8_w64_gfx12", input: Input::Fp8, shape: [16, 16, 16], fact: Fact::Unsupported },
                 ],
             },
         ],
@@ -99,26 +99,26 @@ pub const ROCM: &[Rocm] = &[
         default_lanes: Fact::Known(32),
         group_bytes: Fact::Known(65536),
         modes: &[
-            Mode {
+            RocmMode {
                 lanes: 32,
                 registers: Fact::Known(Registers { total: 1024, granule: 8, waves: 20 }),
                 tiles: &[
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_f16_w32", input: Input::Fp16, shape: [16, 16, 16], fact: Fact::Unsupported },
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_bf16_w32", input: Input::Bf16, shape: [16, 16, 16], fact: Fact::Unsupported },
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_f16_w32_gfx12", input: Input::Fp16, shape: [16, 16, 16], fact: Fact::Unsupported },
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_bf16_w32_gfx12", input: Input::Bf16, shape: [16, 16, 16], fact: Fact::Unsupported },
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_fp8_fp8_w32_gfx12", input: Input::Fp8, shape: [16, 16, 16], fact: Fact::Unsupported },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_f16_w32", input: Input::Fp16, shape: [16, 16, 16], fact: Fact::Unsupported },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_bf16_w32", input: Input::Bf16, shape: [16, 16, 16], fact: Fact::Unsupported },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_f16_w32_gfx12", input: Input::Fp16, shape: [16, 16, 16], fact: Fact::Unsupported },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_bf16_w32_gfx12", input: Input::Bf16, shape: [16, 16, 16], fact: Fact::Unsupported },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_fp8_fp8_w32_gfx12", input: Input::Fp8, shape: [16, 16, 16], fact: Fact::Unsupported },
                 ],
             },
-            Mode {
+            RocmMode {
                 lanes: 64,
                 registers: Fact::Known(Registers { total: 512, granule: 4, waves: 20 }),
                 tiles: &[
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_f16_w64", input: Input::Fp16, shape: [16, 16, 16], fact: Fact::Unsupported },
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_bf16_w64", input: Input::Bf16, shape: [16, 16, 16], fact: Fact::Unsupported },
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_f16_w64_gfx12", input: Input::Fp16, shape: [16, 16, 16], fact: Fact::Unsupported },
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_bf16_w64_gfx12", input: Input::Bf16, shape: [16, 16, 16], fact: Fact::Unsupported },
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_fp8_fp8_w64_gfx12", input: Input::Fp8, shape: [16, 16, 16], fact: Fact::Unsupported },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_f16_w64", input: Input::Fp16, shape: [16, 16, 16], fact: Fact::Unsupported },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_bf16_w64", input: Input::Bf16, shape: [16, 16, 16], fact: Fact::Unsupported },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_f16_w64_gfx12", input: Input::Fp16, shape: [16, 16, 16], fact: Fact::Unsupported },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_bf16_w64_gfx12", input: Input::Bf16, shape: [16, 16, 16], fact: Fact::Unsupported },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_fp8_fp8_w64_gfx12", input: Input::Fp8, shape: [16, 16, 16], fact: Fact::Unsupported },
                 ],
             },
         ],
@@ -128,26 +128,26 @@ pub const ROCM: &[Rocm] = &[
         default_lanes: Fact::Known(32),
         group_bytes: Fact::Known(65536),
         modes: &[
-            Mode {
+            RocmMode {
                 lanes: 32,
                 registers: Fact::Known(Registers { total: 1024, granule: 16, waves: 16 }),
                 tiles: &[
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_f16_w32", input: Input::Fp16, shape: [16, 16, 16], fact: Fact::Unsupported },
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_bf16_w32", input: Input::Bf16, shape: [16, 16, 16], fact: Fact::Unsupported },
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_f16_w32_gfx12", input: Input::Fp16, shape: [16, 16, 16], fact: Fact::Unsupported },
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_bf16_w32_gfx12", input: Input::Bf16, shape: [16, 16, 16], fact: Fact::Unsupported },
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_fp8_fp8_w32_gfx12", input: Input::Fp8, shape: [16, 16, 16], fact: Fact::Unsupported },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_f16_w32", input: Input::Fp16, shape: [16, 16, 16], fact: Fact::Unsupported },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_bf16_w32", input: Input::Bf16, shape: [16, 16, 16], fact: Fact::Unsupported },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_f16_w32_gfx12", input: Input::Fp16, shape: [16, 16, 16], fact: Fact::Unsupported },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_bf16_w32_gfx12", input: Input::Bf16, shape: [16, 16, 16], fact: Fact::Unsupported },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_fp8_fp8_w32_gfx12", input: Input::Fp8, shape: [16, 16, 16], fact: Fact::Unsupported },
                 ],
             },
-            Mode {
+            RocmMode {
                 lanes: 64,
                 registers: Fact::Known(Registers { total: 512, granule: 8, waves: 16 }),
                 tiles: &[
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_f16_w64", input: Input::Fp16, shape: [16, 16, 16], fact: Fact::Unsupported },
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_bf16_w64", input: Input::Bf16, shape: [16, 16, 16], fact: Fact::Unsupported },
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_f16_w64_gfx12", input: Input::Fp16, shape: [16, 16, 16], fact: Fact::Unsupported },
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_bf16_w64_gfx12", input: Input::Bf16, shape: [16, 16, 16], fact: Fact::Unsupported },
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_fp8_fp8_w64_gfx12", input: Input::Fp8, shape: [16, 16, 16], fact: Fact::Unsupported },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_f16_w64", input: Input::Fp16, shape: [16, 16, 16], fact: Fact::Unsupported },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_bf16_w64", input: Input::Bf16, shape: [16, 16, 16], fact: Fact::Unsupported },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_f16_w64_gfx12", input: Input::Fp16, shape: [16, 16, 16], fact: Fact::Unsupported },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_bf16_w64_gfx12", input: Input::Bf16, shape: [16, 16, 16], fact: Fact::Unsupported },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_fp8_fp8_w64_gfx12", input: Input::Fp8, shape: [16, 16, 16], fact: Fact::Unsupported },
                 ],
             },
         ],
@@ -157,26 +157,26 @@ pub const ROCM: &[Rocm] = &[
         default_lanes: Fact::Known(32),
         group_bytes: Fact::Known(65536),
         modes: &[
-            Mode {
+            RocmMode {
                 lanes: 32,
                 registers: Fact::Known(Registers { total: 1024, granule: 16, waves: 16 }),
                 tiles: &[
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_f16_w32", input: Input::Fp16, shape: [16, 16, 16], fact: Fact::Unsupported },
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_bf16_w32", input: Input::Bf16, shape: [16, 16, 16], fact: Fact::Unsupported },
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_f16_w32_gfx12", input: Input::Fp16, shape: [16, 16, 16], fact: Fact::Unsupported },
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_bf16_w32_gfx12", input: Input::Bf16, shape: [16, 16, 16], fact: Fact::Unsupported },
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_fp8_fp8_w32_gfx12", input: Input::Fp8, shape: [16, 16, 16], fact: Fact::Unsupported },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_f16_w32", input: Input::Fp16, shape: [16, 16, 16], fact: Fact::Unsupported },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_bf16_w32", input: Input::Bf16, shape: [16, 16, 16], fact: Fact::Unsupported },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_f16_w32_gfx12", input: Input::Fp16, shape: [16, 16, 16], fact: Fact::Unsupported },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_bf16_w32_gfx12", input: Input::Bf16, shape: [16, 16, 16], fact: Fact::Unsupported },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_fp8_fp8_w32_gfx12", input: Input::Fp8, shape: [16, 16, 16], fact: Fact::Unsupported },
                 ],
             },
-            Mode {
+            RocmMode {
                 lanes: 64,
                 registers: Fact::Known(Registers { total: 512, granule: 8, waves: 16 }),
                 tiles: &[
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_f16_w64", input: Input::Fp16, shape: [16, 16, 16], fact: Fact::Unsupported },
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_bf16_w64", input: Input::Bf16, shape: [16, 16, 16], fact: Fact::Unsupported },
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_f16_w64_gfx12", input: Input::Fp16, shape: [16, 16, 16], fact: Fact::Unsupported },
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_bf16_w64_gfx12", input: Input::Bf16, shape: [16, 16, 16], fact: Fact::Unsupported },
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_fp8_fp8_w64_gfx12", input: Input::Fp8, shape: [16, 16, 16], fact: Fact::Unsupported },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_f16_w64", input: Input::Fp16, shape: [16, 16, 16], fact: Fact::Unsupported },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_bf16_w64", input: Input::Bf16, shape: [16, 16, 16], fact: Fact::Unsupported },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_f16_w64_gfx12", input: Input::Fp16, shape: [16, 16, 16], fact: Fact::Unsupported },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_bf16_w64_gfx12", input: Input::Bf16, shape: [16, 16, 16], fact: Fact::Unsupported },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_fp8_fp8_w64_gfx12", input: Input::Fp8, shape: [16, 16, 16], fact: Fact::Unsupported },
                 ],
             },
         ],
@@ -186,26 +186,26 @@ pub const ROCM: &[Rocm] = &[
         default_lanes: Fact::Known(32),
         group_bytes: Fact::Known(65536),
         modes: &[
-            Mode {
+            RocmMode {
                 lanes: 32,
                 registers: Fact::Known(Registers { total: 1024, granule: 16, waves: 16 }),
                 tiles: &[
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_f16_w32", input: Input::Fp16, shape: [16, 16, 16], fact: Fact::Unsupported },
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_bf16_w32", input: Input::Bf16, shape: [16, 16, 16], fact: Fact::Unsupported },
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_f16_w32_gfx12", input: Input::Fp16, shape: [16, 16, 16], fact: Fact::Unsupported },
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_bf16_w32_gfx12", input: Input::Bf16, shape: [16, 16, 16], fact: Fact::Unsupported },
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_fp8_fp8_w32_gfx12", input: Input::Fp8, shape: [16, 16, 16], fact: Fact::Unsupported },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_f16_w32", input: Input::Fp16, shape: [16, 16, 16], fact: Fact::Unsupported },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_bf16_w32", input: Input::Bf16, shape: [16, 16, 16], fact: Fact::Unsupported },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_f16_w32_gfx12", input: Input::Fp16, shape: [16, 16, 16], fact: Fact::Unsupported },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_bf16_w32_gfx12", input: Input::Bf16, shape: [16, 16, 16], fact: Fact::Unsupported },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_fp8_fp8_w32_gfx12", input: Input::Fp8, shape: [16, 16, 16], fact: Fact::Unsupported },
                 ],
             },
-            Mode {
+            RocmMode {
                 lanes: 64,
                 registers: Fact::Known(Registers { total: 512, granule: 8, waves: 16 }),
                 tiles: &[
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_f16_w64", input: Input::Fp16, shape: [16, 16, 16], fact: Fact::Unsupported },
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_bf16_w64", input: Input::Bf16, shape: [16, 16, 16], fact: Fact::Unsupported },
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_f16_w64_gfx12", input: Input::Fp16, shape: [16, 16, 16], fact: Fact::Unsupported },
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_bf16_w64_gfx12", input: Input::Bf16, shape: [16, 16, 16], fact: Fact::Unsupported },
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_fp8_fp8_w64_gfx12", input: Input::Fp8, shape: [16, 16, 16], fact: Fact::Unsupported },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_f16_w64", input: Input::Fp16, shape: [16, 16, 16], fact: Fact::Unsupported },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_bf16_w64", input: Input::Bf16, shape: [16, 16, 16], fact: Fact::Unsupported },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_f16_w64_gfx12", input: Input::Fp16, shape: [16, 16, 16], fact: Fact::Unsupported },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_bf16_w64_gfx12", input: Input::Bf16, shape: [16, 16, 16], fact: Fact::Unsupported },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_fp8_fp8_w64_gfx12", input: Input::Fp8, shape: [16, 16, 16], fact: Fact::Unsupported },
                 ],
             },
         ],
@@ -215,26 +215,26 @@ pub const ROCM: &[Rocm] = &[
         default_lanes: Fact::Known(32),
         group_bytes: Fact::Known(65536),
         modes: &[
-            Mode {
+            RocmMode {
                 lanes: 32,
                 registers: Fact::Known(Registers { total: 1024, granule: 16, waves: 16 }),
                 tiles: &[
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_f16_w32", input: Input::Fp16, shape: [16, 16, 16], fact: Fact::Unsupported },
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_bf16_w32", input: Input::Bf16, shape: [16, 16, 16], fact: Fact::Unsupported },
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_f16_w32_gfx12", input: Input::Fp16, shape: [16, 16, 16], fact: Fact::Unsupported },
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_bf16_w32_gfx12", input: Input::Bf16, shape: [16, 16, 16], fact: Fact::Unsupported },
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_fp8_fp8_w32_gfx12", input: Input::Fp8, shape: [16, 16, 16], fact: Fact::Unsupported },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_f16_w32", input: Input::Fp16, shape: [16, 16, 16], fact: Fact::Unsupported },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_bf16_w32", input: Input::Bf16, shape: [16, 16, 16], fact: Fact::Unsupported },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_f16_w32_gfx12", input: Input::Fp16, shape: [16, 16, 16], fact: Fact::Unsupported },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_bf16_w32_gfx12", input: Input::Bf16, shape: [16, 16, 16], fact: Fact::Unsupported },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_fp8_fp8_w32_gfx12", input: Input::Fp8, shape: [16, 16, 16], fact: Fact::Unsupported },
                 ],
             },
-            Mode {
+            RocmMode {
                 lanes: 64,
                 registers: Fact::Known(Registers { total: 512, granule: 8, waves: 16 }),
                 tiles: &[
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_f16_w64", input: Input::Fp16, shape: [16, 16, 16], fact: Fact::Unsupported },
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_bf16_w64", input: Input::Bf16, shape: [16, 16, 16], fact: Fact::Unsupported },
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_f16_w64_gfx12", input: Input::Fp16, shape: [16, 16, 16], fact: Fact::Unsupported },
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_bf16_w64_gfx12", input: Input::Bf16, shape: [16, 16, 16], fact: Fact::Unsupported },
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_fp8_fp8_w64_gfx12", input: Input::Fp8, shape: [16, 16, 16], fact: Fact::Unsupported },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_f16_w64", input: Input::Fp16, shape: [16, 16, 16], fact: Fact::Unsupported },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_bf16_w64", input: Input::Bf16, shape: [16, 16, 16], fact: Fact::Unsupported },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_f16_w64_gfx12", input: Input::Fp16, shape: [16, 16, 16], fact: Fact::Unsupported },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_bf16_w64_gfx12", input: Input::Bf16, shape: [16, 16, 16], fact: Fact::Unsupported },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_fp8_fp8_w64_gfx12", input: Input::Fp8, shape: [16, 16, 16], fact: Fact::Unsupported },
                 ],
             },
         ],
@@ -244,26 +244,26 @@ pub const ROCM: &[Rocm] = &[
         default_lanes: Fact::Known(32),
         group_bytes: Fact::Known(65536),
         modes: &[
-            Mode {
+            RocmMode {
                 lanes: 32,
                 registers: Fact::Known(Registers { total: 1024, granule: 16, waves: 16 }),
                 tiles: &[
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_f16_w32", input: Input::Fp16, shape: [16, 16, 16], fact: Fact::Unsupported },
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_bf16_w32", input: Input::Bf16, shape: [16, 16, 16], fact: Fact::Unsupported },
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_f16_w32_gfx12", input: Input::Fp16, shape: [16, 16, 16], fact: Fact::Unsupported },
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_bf16_w32_gfx12", input: Input::Bf16, shape: [16, 16, 16], fact: Fact::Unsupported },
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_fp8_fp8_w32_gfx12", input: Input::Fp8, shape: [16, 16, 16], fact: Fact::Unsupported },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_f16_w32", input: Input::Fp16, shape: [16, 16, 16], fact: Fact::Unsupported },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_bf16_w32", input: Input::Bf16, shape: [16, 16, 16], fact: Fact::Unsupported },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_f16_w32_gfx12", input: Input::Fp16, shape: [16, 16, 16], fact: Fact::Unsupported },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_bf16_w32_gfx12", input: Input::Bf16, shape: [16, 16, 16], fact: Fact::Unsupported },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_fp8_fp8_w32_gfx12", input: Input::Fp8, shape: [16, 16, 16], fact: Fact::Unsupported },
                 ],
             },
-            Mode {
+            RocmMode {
                 lanes: 64,
                 registers: Fact::Known(Registers { total: 512, granule: 8, waves: 16 }),
                 tiles: &[
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_f16_w64", input: Input::Fp16, shape: [16, 16, 16], fact: Fact::Unsupported },
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_bf16_w64", input: Input::Bf16, shape: [16, 16, 16], fact: Fact::Unsupported },
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_f16_w64_gfx12", input: Input::Fp16, shape: [16, 16, 16], fact: Fact::Unsupported },
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_bf16_w64_gfx12", input: Input::Bf16, shape: [16, 16, 16], fact: Fact::Unsupported },
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_fp8_fp8_w64_gfx12", input: Input::Fp8, shape: [16, 16, 16], fact: Fact::Unsupported },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_f16_w64", input: Input::Fp16, shape: [16, 16, 16], fact: Fact::Unsupported },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_bf16_w64", input: Input::Bf16, shape: [16, 16, 16], fact: Fact::Unsupported },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_f16_w64_gfx12", input: Input::Fp16, shape: [16, 16, 16], fact: Fact::Unsupported },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_bf16_w64_gfx12", input: Input::Bf16, shape: [16, 16, 16], fact: Fact::Unsupported },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_fp8_fp8_w64_gfx12", input: Input::Fp8, shape: [16, 16, 16], fact: Fact::Unsupported },
                 ],
             },
         ],
@@ -273,26 +273,26 @@ pub const ROCM: &[Rocm] = &[
         default_lanes: Fact::Known(32),
         group_bytes: Fact::Known(65536),
         modes: &[
-            Mode {
+            RocmMode {
                 lanes: 32,
                 registers: Fact::Known(Registers { total: 1024, granule: 16, waves: 16 }),
                 tiles: &[
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_f16_w32", input: Input::Fp16, shape: [16, 16, 16], fact: Fact::Unsupported },
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_bf16_w32", input: Input::Bf16, shape: [16, 16, 16], fact: Fact::Unsupported },
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_f16_w32_gfx12", input: Input::Fp16, shape: [16, 16, 16], fact: Fact::Unsupported },
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_bf16_w32_gfx12", input: Input::Bf16, shape: [16, 16, 16], fact: Fact::Unsupported },
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_fp8_fp8_w32_gfx12", input: Input::Fp8, shape: [16, 16, 16], fact: Fact::Unsupported },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_f16_w32", input: Input::Fp16, shape: [16, 16, 16], fact: Fact::Unsupported },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_bf16_w32", input: Input::Bf16, shape: [16, 16, 16], fact: Fact::Unsupported },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_f16_w32_gfx12", input: Input::Fp16, shape: [16, 16, 16], fact: Fact::Unsupported },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_bf16_w32_gfx12", input: Input::Bf16, shape: [16, 16, 16], fact: Fact::Unsupported },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_fp8_fp8_w32_gfx12", input: Input::Fp8, shape: [16, 16, 16], fact: Fact::Unsupported },
                 ],
             },
-            Mode {
+            RocmMode {
                 lanes: 64,
                 registers: Fact::Known(Registers { total: 512, granule: 8, waves: 16 }),
                 tiles: &[
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_f16_w64", input: Input::Fp16, shape: [16, 16, 16], fact: Fact::Unsupported },
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_bf16_w64", input: Input::Bf16, shape: [16, 16, 16], fact: Fact::Unsupported },
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_f16_w64_gfx12", input: Input::Fp16, shape: [16, 16, 16], fact: Fact::Unsupported },
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_bf16_w64_gfx12", input: Input::Bf16, shape: [16, 16, 16], fact: Fact::Unsupported },
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_fp8_fp8_w64_gfx12", input: Input::Fp8, shape: [16, 16, 16], fact: Fact::Unsupported },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_f16_w64", input: Input::Fp16, shape: [16, 16, 16], fact: Fact::Unsupported },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_bf16_w64", input: Input::Bf16, shape: [16, 16, 16], fact: Fact::Unsupported },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_f16_w64_gfx12", input: Input::Fp16, shape: [16, 16, 16], fact: Fact::Unsupported },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_bf16_w64_gfx12", input: Input::Bf16, shape: [16, 16, 16], fact: Fact::Unsupported },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_fp8_fp8_w64_gfx12", input: Input::Fp8, shape: [16, 16, 16], fact: Fact::Unsupported },
                 ],
             },
         ],
@@ -302,26 +302,26 @@ pub const ROCM: &[Rocm] = &[
         default_lanes: Fact::Known(32),
         group_bytes: Fact::Known(65536),
         modes: &[
-            Mode {
+            RocmMode {
                 lanes: 32,
                 registers: Fact::Known(Registers { total: 1024, granule: 16, waves: 16 }),
                 tiles: &[
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_f16_w32", input: Input::Fp16, shape: [16, 16, 16], fact: Fact::Unsupported },
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_bf16_w32", input: Input::Bf16, shape: [16, 16, 16], fact: Fact::Unsupported },
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_f16_w32_gfx12", input: Input::Fp16, shape: [16, 16, 16], fact: Fact::Unsupported },
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_bf16_w32_gfx12", input: Input::Bf16, shape: [16, 16, 16], fact: Fact::Unsupported },
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_fp8_fp8_w32_gfx12", input: Input::Fp8, shape: [16, 16, 16], fact: Fact::Unsupported },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_f16_w32", input: Input::Fp16, shape: [16, 16, 16], fact: Fact::Unsupported },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_bf16_w32", input: Input::Bf16, shape: [16, 16, 16], fact: Fact::Unsupported },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_f16_w32_gfx12", input: Input::Fp16, shape: [16, 16, 16], fact: Fact::Unsupported },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_bf16_w32_gfx12", input: Input::Bf16, shape: [16, 16, 16], fact: Fact::Unsupported },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_fp8_fp8_w32_gfx12", input: Input::Fp8, shape: [16, 16, 16], fact: Fact::Unsupported },
                 ],
             },
-            Mode {
+            RocmMode {
                 lanes: 64,
                 registers: Fact::Known(Registers { total: 512, granule: 8, waves: 16 }),
                 tiles: &[
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_f16_w64", input: Input::Fp16, shape: [16, 16, 16], fact: Fact::Unsupported },
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_bf16_w64", input: Input::Bf16, shape: [16, 16, 16], fact: Fact::Unsupported },
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_f16_w64_gfx12", input: Input::Fp16, shape: [16, 16, 16], fact: Fact::Unsupported },
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_bf16_w64_gfx12", input: Input::Bf16, shape: [16, 16, 16], fact: Fact::Unsupported },
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_fp8_fp8_w64_gfx12", input: Input::Fp8, shape: [16, 16, 16], fact: Fact::Unsupported },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_f16_w64", input: Input::Fp16, shape: [16, 16, 16], fact: Fact::Unsupported },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_bf16_w64", input: Input::Bf16, shape: [16, 16, 16], fact: Fact::Unsupported },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_f16_w64_gfx12", input: Input::Fp16, shape: [16, 16, 16], fact: Fact::Unsupported },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_bf16_w64_gfx12", input: Input::Bf16, shape: [16, 16, 16], fact: Fact::Unsupported },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_fp8_fp8_w64_gfx12", input: Input::Fp8, shape: [16, 16, 16], fact: Fact::Unsupported },
                 ],
             },
         ],
@@ -331,26 +331,26 @@ pub const ROCM: &[Rocm] = &[
         default_lanes: Fact::Known(32),
         group_bytes: Fact::Known(65536),
         modes: &[
-            Mode {
+            RocmMode {
                 lanes: 32,
                 registers: Fact::Known(Registers { total: 1536, granule: 24, waves: 16 }),
                 tiles: &[
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_f16_w32", input: Input::Fp16, shape: [16, 16, 16], fact: Fact::Known(()) },
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_bf16_w32", input: Input::Bf16, shape: [16, 16, 16], fact: Fact::Known(()) },
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_f16_w32_gfx12", input: Input::Fp16, shape: [16, 16, 16], fact: Fact::Unsupported },
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_bf16_w32_gfx12", input: Input::Bf16, shape: [16, 16, 16], fact: Fact::Unsupported },
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_fp8_fp8_w32_gfx12", input: Input::Fp8, shape: [16, 16, 16], fact: Fact::Unsupported },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_f16_w32", input: Input::Fp16, shape: [16, 16, 16], fact: Fact::Known(()) },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_bf16_w32", input: Input::Bf16, shape: [16, 16, 16], fact: Fact::Known(()) },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_f16_w32_gfx12", input: Input::Fp16, shape: [16, 16, 16], fact: Fact::Unsupported },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_bf16_w32_gfx12", input: Input::Bf16, shape: [16, 16, 16], fact: Fact::Unsupported },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_fp8_fp8_w32_gfx12", input: Input::Fp8, shape: [16, 16, 16], fact: Fact::Unsupported },
                 ],
             },
-            Mode {
+            RocmMode {
                 lanes: 64,
                 registers: Fact::Known(Registers { total: 768, granule: 12, waves: 16 }),
                 tiles: &[
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_f16_w64", input: Input::Fp16, shape: [16, 16, 16], fact: Fact::Known(()) },
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_bf16_w64", input: Input::Bf16, shape: [16, 16, 16], fact: Fact::Known(()) },
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_f16_w64_gfx12", input: Input::Fp16, shape: [16, 16, 16], fact: Fact::Unsupported },
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_bf16_w64_gfx12", input: Input::Bf16, shape: [16, 16, 16], fact: Fact::Unsupported },
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_fp8_fp8_w64_gfx12", input: Input::Fp8, shape: [16, 16, 16], fact: Fact::Unsupported },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_f16_w64", input: Input::Fp16, shape: [16, 16, 16], fact: Fact::Known(()) },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_bf16_w64", input: Input::Bf16, shape: [16, 16, 16], fact: Fact::Known(()) },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_f16_w64_gfx12", input: Input::Fp16, shape: [16, 16, 16], fact: Fact::Unsupported },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_bf16_w64_gfx12", input: Input::Bf16, shape: [16, 16, 16], fact: Fact::Unsupported },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_fp8_fp8_w64_gfx12", input: Input::Fp8, shape: [16, 16, 16], fact: Fact::Unsupported },
                 ],
             },
         ],
@@ -360,26 +360,26 @@ pub const ROCM: &[Rocm] = &[
         default_lanes: Fact::Known(32),
         group_bytes: Fact::Known(65536),
         modes: &[
-            Mode {
+            RocmMode {
                 lanes: 32,
                 registers: Fact::Known(Registers { total: 1536, granule: 24, waves: 16 }),
                 tiles: &[
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_f16_w32", input: Input::Fp16, shape: [16, 16, 16], fact: Fact::Known(()) },
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_bf16_w32", input: Input::Bf16, shape: [16, 16, 16], fact: Fact::Known(()) },
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_f16_w32_gfx12", input: Input::Fp16, shape: [16, 16, 16], fact: Fact::Unsupported },
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_bf16_w32_gfx12", input: Input::Bf16, shape: [16, 16, 16], fact: Fact::Unsupported },
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_fp8_fp8_w32_gfx12", input: Input::Fp8, shape: [16, 16, 16], fact: Fact::Unsupported },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_f16_w32", input: Input::Fp16, shape: [16, 16, 16], fact: Fact::Known(()) },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_bf16_w32", input: Input::Bf16, shape: [16, 16, 16], fact: Fact::Known(()) },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_f16_w32_gfx12", input: Input::Fp16, shape: [16, 16, 16], fact: Fact::Unsupported },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_bf16_w32_gfx12", input: Input::Bf16, shape: [16, 16, 16], fact: Fact::Unsupported },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_fp8_fp8_w32_gfx12", input: Input::Fp8, shape: [16, 16, 16], fact: Fact::Unsupported },
                 ],
             },
-            Mode {
+            RocmMode {
                 lanes: 64,
                 registers: Fact::Known(Registers { total: 768, granule: 12, waves: 16 }),
                 tiles: &[
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_f16_w64", input: Input::Fp16, shape: [16, 16, 16], fact: Fact::Known(()) },
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_bf16_w64", input: Input::Bf16, shape: [16, 16, 16], fact: Fact::Known(()) },
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_f16_w64_gfx12", input: Input::Fp16, shape: [16, 16, 16], fact: Fact::Unsupported },
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_bf16_w64_gfx12", input: Input::Bf16, shape: [16, 16, 16], fact: Fact::Unsupported },
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_fp8_fp8_w64_gfx12", input: Input::Fp8, shape: [16, 16, 16], fact: Fact::Unsupported },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_f16_w64", input: Input::Fp16, shape: [16, 16, 16], fact: Fact::Known(()) },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_bf16_w64", input: Input::Bf16, shape: [16, 16, 16], fact: Fact::Known(()) },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_f16_w64_gfx12", input: Input::Fp16, shape: [16, 16, 16], fact: Fact::Unsupported },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_bf16_w64_gfx12", input: Input::Bf16, shape: [16, 16, 16], fact: Fact::Unsupported },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_fp8_fp8_w64_gfx12", input: Input::Fp8, shape: [16, 16, 16], fact: Fact::Unsupported },
                 ],
             },
         ],
@@ -389,26 +389,26 @@ pub const ROCM: &[Rocm] = &[
         default_lanes: Fact::Known(32),
         group_bytes: Fact::Known(65536),
         modes: &[
-            Mode {
+            RocmMode {
                 lanes: 32,
                 registers: Fact::Known(Registers { total: 1024, granule: 16, waves: 16 }),
                 tiles: &[
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_f16_w32", input: Input::Fp16, shape: [16, 16, 16], fact: Fact::Known(()) },
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_bf16_w32", input: Input::Bf16, shape: [16, 16, 16], fact: Fact::Known(()) },
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_f16_w32_gfx12", input: Input::Fp16, shape: [16, 16, 16], fact: Fact::Unsupported },
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_bf16_w32_gfx12", input: Input::Bf16, shape: [16, 16, 16], fact: Fact::Unsupported },
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_fp8_fp8_w32_gfx12", input: Input::Fp8, shape: [16, 16, 16], fact: Fact::Unsupported },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_f16_w32", input: Input::Fp16, shape: [16, 16, 16], fact: Fact::Known(()) },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_bf16_w32", input: Input::Bf16, shape: [16, 16, 16], fact: Fact::Known(()) },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_f16_w32_gfx12", input: Input::Fp16, shape: [16, 16, 16], fact: Fact::Unsupported },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_bf16_w32_gfx12", input: Input::Bf16, shape: [16, 16, 16], fact: Fact::Unsupported },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_fp8_fp8_w32_gfx12", input: Input::Fp8, shape: [16, 16, 16], fact: Fact::Unsupported },
                 ],
             },
-            Mode {
+            RocmMode {
                 lanes: 64,
                 registers: Fact::Known(Registers { total: 512, granule: 8, waves: 16 }),
                 tiles: &[
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_f16_w64", input: Input::Fp16, shape: [16, 16, 16], fact: Fact::Known(()) },
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_bf16_w64", input: Input::Bf16, shape: [16, 16, 16], fact: Fact::Known(()) },
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_f16_w64_gfx12", input: Input::Fp16, shape: [16, 16, 16], fact: Fact::Unsupported },
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_bf16_w64_gfx12", input: Input::Bf16, shape: [16, 16, 16], fact: Fact::Unsupported },
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_fp8_fp8_w64_gfx12", input: Input::Fp8, shape: [16, 16, 16], fact: Fact::Unsupported },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_f16_w64", input: Input::Fp16, shape: [16, 16, 16], fact: Fact::Known(()) },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_bf16_w64", input: Input::Bf16, shape: [16, 16, 16], fact: Fact::Known(()) },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_f16_w64_gfx12", input: Input::Fp16, shape: [16, 16, 16], fact: Fact::Unsupported },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_bf16_w64_gfx12", input: Input::Bf16, shape: [16, 16, 16], fact: Fact::Unsupported },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_fp8_fp8_w64_gfx12", input: Input::Fp8, shape: [16, 16, 16], fact: Fact::Unsupported },
                 ],
             },
         ],
@@ -418,26 +418,26 @@ pub const ROCM: &[Rocm] = &[
         default_lanes: Fact::Known(32),
         group_bytes: Fact::Known(65536),
         modes: &[
-            Mode {
+            RocmMode {
                 lanes: 32,
                 registers: Fact::Known(Registers { total: 1024, granule: 16, waves: 16 }),
                 tiles: &[
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_f16_w32", input: Input::Fp16, shape: [16, 16, 16], fact: Fact::Known(()) },
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_bf16_w32", input: Input::Bf16, shape: [16, 16, 16], fact: Fact::Known(()) },
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_f16_w32_gfx12", input: Input::Fp16, shape: [16, 16, 16], fact: Fact::Unsupported },
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_bf16_w32_gfx12", input: Input::Bf16, shape: [16, 16, 16], fact: Fact::Unsupported },
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_fp8_fp8_w32_gfx12", input: Input::Fp8, shape: [16, 16, 16], fact: Fact::Unsupported },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_f16_w32", input: Input::Fp16, shape: [16, 16, 16], fact: Fact::Known(()) },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_bf16_w32", input: Input::Bf16, shape: [16, 16, 16], fact: Fact::Known(()) },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_f16_w32_gfx12", input: Input::Fp16, shape: [16, 16, 16], fact: Fact::Unsupported },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_bf16_w32_gfx12", input: Input::Bf16, shape: [16, 16, 16], fact: Fact::Unsupported },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_fp8_fp8_w32_gfx12", input: Input::Fp8, shape: [16, 16, 16], fact: Fact::Unsupported },
                 ],
             },
-            Mode {
+            RocmMode {
                 lanes: 64,
                 registers: Fact::Known(Registers { total: 512, granule: 8, waves: 16 }),
                 tiles: &[
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_f16_w64", input: Input::Fp16, shape: [16, 16, 16], fact: Fact::Known(()) },
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_bf16_w64", input: Input::Bf16, shape: [16, 16, 16], fact: Fact::Known(()) },
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_f16_w64_gfx12", input: Input::Fp16, shape: [16, 16, 16], fact: Fact::Unsupported },
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_bf16_w64_gfx12", input: Input::Bf16, shape: [16, 16, 16], fact: Fact::Unsupported },
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_fp8_fp8_w64_gfx12", input: Input::Fp8, shape: [16, 16, 16], fact: Fact::Unsupported },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_f16_w64", input: Input::Fp16, shape: [16, 16, 16], fact: Fact::Known(()) },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_bf16_w64", input: Input::Bf16, shape: [16, 16, 16], fact: Fact::Known(()) },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_f16_w64_gfx12", input: Input::Fp16, shape: [16, 16, 16], fact: Fact::Unsupported },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_bf16_w64_gfx12", input: Input::Bf16, shape: [16, 16, 16], fact: Fact::Unsupported },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_fp8_fp8_w64_gfx12", input: Input::Fp8, shape: [16, 16, 16], fact: Fact::Unsupported },
                 ],
             },
         ],
@@ -447,26 +447,26 @@ pub const ROCM: &[Rocm] = &[
         default_lanes: Fact::Known(32),
         group_bytes: Fact::Known(65536),
         modes: &[
-            Mode {
+            RocmMode {
                 lanes: 32,
                 registers: Fact::Known(Registers { total: 1024, granule: 16, waves: 16 }),
                 tiles: &[
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_f16_w32", input: Input::Fp16, shape: [16, 16, 16], fact: Fact::Known(()) },
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_bf16_w32", input: Input::Bf16, shape: [16, 16, 16], fact: Fact::Known(()) },
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_f16_w32_gfx12", input: Input::Fp16, shape: [16, 16, 16], fact: Fact::Unsupported },
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_bf16_w32_gfx12", input: Input::Bf16, shape: [16, 16, 16], fact: Fact::Unsupported },
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_fp8_fp8_w32_gfx12", input: Input::Fp8, shape: [16, 16, 16], fact: Fact::Unsupported },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_f16_w32", input: Input::Fp16, shape: [16, 16, 16], fact: Fact::Known(()) },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_bf16_w32", input: Input::Bf16, shape: [16, 16, 16], fact: Fact::Known(()) },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_f16_w32_gfx12", input: Input::Fp16, shape: [16, 16, 16], fact: Fact::Unsupported },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_bf16_w32_gfx12", input: Input::Bf16, shape: [16, 16, 16], fact: Fact::Unsupported },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_fp8_fp8_w32_gfx12", input: Input::Fp8, shape: [16, 16, 16], fact: Fact::Unsupported },
                 ],
             },
-            Mode {
+            RocmMode {
                 lanes: 64,
                 registers: Fact::Known(Registers { total: 512, granule: 8, waves: 16 }),
                 tiles: &[
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_f16_w64", input: Input::Fp16, shape: [16, 16, 16], fact: Fact::Known(()) },
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_bf16_w64", input: Input::Bf16, shape: [16, 16, 16], fact: Fact::Known(()) },
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_f16_w64_gfx12", input: Input::Fp16, shape: [16, 16, 16], fact: Fact::Unsupported },
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_bf16_w64_gfx12", input: Input::Bf16, shape: [16, 16, 16], fact: Fact::Unsupported },
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_fp8_fp8_w64_gfx12", input: Input::Fp8, shape: [16, 16, 16], fact: Fact::Unsupported },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_f16_w64", input: Input::Fp16, shape: [16, 16, 16], fact: Fact::Known(()) },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_bf16_w64", input: Input::Bf16, shape: [16, 16, 16], fact: Fact::Known(()) },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_f16_w64_gfx12", input: Input::Fp16, shape: [16, 16, 16], fact: Fact::Unsupported },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_bf16_w64_gfx12", input: Input::Bf16, shape: [16, 16, 16], fact: Fact::Unsupported },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_fp8_fp8_w64_gfx12", input: Input::Fp8, shape: [16, 16, 16], fact: Fact::Unsupported },
                 ],
             },
         ],
@@ -476,26 +476,26 @@ pub const ROCM: &[Rocm] = &[
         default_lanes: Fact::Known(32),
         group_bytes: Fact::Known(65536),
         modes: &[
-            Mode {
+            RocmMode {
                 lanes: 32,
                 registers: Fact::Known(Registers { total: 1536, granule: 24, waves: 16 }),
                 tiles: &[
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_f16_w32", input: Input::Fp16, shape: [16, 16, 16], fact: Fact::Known(()) },
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_bf16_w32", input: Input::Bf16, shape: [16, 16, 16], fact: Fact::Known(()) },
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_f16_w32_gfx12", input: Input::Fp16, shape: [16, 16, 16], fact: Fact::Unsupported },
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_bf16_w32_gfx12", input: Input::Bf16, shape: [16, 16, 16], fact: Fact::Unsupported },
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_fp8_fp8_w32_gfx12", input: Input::Fp8, shape: [16, 16, 16], fact: Fact::Unsupported },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_f16_w32", input: Input::Fp16, shape: [16, 16, 16], fact: Fact::Known(()) },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_bf16_w32", input: Input::Bf16, shape: [16, 16, 16], fact: Fact::Known(()) },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_f16_w32_gfx12", input: Input::Fp16, shape: [16, 16, 16], fact: Fact::Unsupported },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_bf16_w32_gfx12", input: Input::Bf16, shape: [16, 16, 16], fact: Fact::Unsupported },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_fp8_fp8_w32_gfx12", input: Input::Fp8, shape: [16, 16, 16], fact: Fact::Unsupported },
                 ],
             },
-            Mode {
+            RocmMode {
                 lanes: 64,
                 registers: Fact::Known(Registers { total: 768, granule: 12, waves: 16 }),
                 tiles: &[
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_f16_w64", input: Input::Fp16, shape: [16, 16, 16], fact: Fact::Known(()) },
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_bf16_w64", input: Input::Bf16, shape: [16, 16, 16], fact: Fact::Known(()) },
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_f16_w64_gfx12", input: Input::Fp16, shape: [16, 16, 16], fact: Fact::Unsupported },
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_bf16_w64_gfx12", input: Input::Bf16, shape: [16, 16, 16], fact: Fact::Unsupported },
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_fp8_fp8_w64_gfx12", input: Input::Fp8, shape: [16, 16, 16], fact: Fact::Unsupported },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_f16_w64", input: Input::Fp16, shape: [16, 16, 16], fact: Fact::Known(()) },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_bf16_w64", input: Input::Bf16, shape: [16, 16, 16], fact: Fact::Known(()) },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_f16_w64_gfx12", input: Input::Fp16, shape: [16, 16, 16], fact: Fact::Unsupported },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_bf16_w64_gfx12", input: Input::Bf16, shape: [16, 16, 16], fact: Fact::Unsupported },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_fp8_fp8_w64_gfx12", input: Input::Fp8, shape: [16, 16, 16], fact: Fact::Unsupported },
                 ],
             },
         ],
@@ -505,26 +505,26 @@ pub const ROCM: &[Rocm] = &[
         default_lanes: Fact::Known(32),
         group_bytes: Fact::Known(65536),
         modes: &[
-            Mode {
+            RocmMode {
                 lanes: 32,
                 registers: Fact::Known(Registers { total: 1024, granule: 16, waves: 16 }),
                 tiles: &[
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_f16_w32", input: Input::Fp16, shape: [16, 16, 16], fact: Fact::Known(()) },
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_bf16_w32", input: Input::Bf16, shape: [16, 16, 16], fact: Fact::Known(()) },
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_f16_w32_gfx12", input: Input::Fp16, shape: [16, 16, 16], fact: Fact::Unsupported },
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_bf16_w32_gfx12", input: Input::Bf16, shape: [16, 16, 16], fact: Fact::Unsupported },
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_fp8_fp8_w32_gfx12", input: Input::Fp8, shape: [16, 16, 16], fact: Fact::Unsupported },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_f16_w32", input: Input::Fp16, shape: [16, 16, 16], fact: Fact::Known(()) },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_bf16_w32", input: Input::Bf16, shape: [16, 16, 16], fact: Fact::Known(()) },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_f16_w32_gfx12", input: Input::Fp16, shape: [16, 16, 16], fact: Fact::Unsupported },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_bf16_w32_gfx12", input: Input::Bf16, shape: [16, 16, 16], fact: Fact::Unsupported },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_fp8_fp8_w32_gfx12", input: Input::Fp8, shape: [16, 16, 16], fact: Fact::Unsupported },
                 ],
             },
-            Mode {
+            RocmMode {
                 lanes: 64,
                 registers: Fact::Known(Registers { total: 512, granule: 8, waves: 16 }),
                 tiles: &[
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_f16_w64", input: Input::Fp16, shape: [16, 16, 16], fact: Fact::Known(()) },
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_bf16_w64", input: Input::Bf16, shape: [16, 16, 16], fact: Fact::Known(()) },
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_f16_w64_gfx12", input: Input::Fp16, shape: [16, 16, 16], fact: Fact::Unsupported },
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_bf16_w64_gfx12", input: Input::Bf16, shape: [16, 16, 16], fact: Fact::Unsupported },
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_fp8_fp8_w64_gfx12", input: Input::Fp8, shape: [16, 16, 16], fact: Fact::Unsupported },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_f16_w64", input: Input::Fp16, shape: [16, 16, 16], fact: Fact::Known(()) },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_bf16_w64", input: Input::Bf16, shape: [16, 16, 16], fact: Fact::Known(()) },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_f16_w64_gfx12", input: Input::Fp16, shape: [16, 16, 16], fact: Fact::Unsupported },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_bf16_w64_gfx12", input: Input::Bf16, shape: [16, 16, 16], fact: Fact::Unsupported },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_fp8_fp8_w64_gfx12", input: Input::Fp8, shape: [16, 16, 16], fact: Fact::Unsupported },
                 ],
             },
         ],
@@ -534,26 +534,26 @@ pub const ROCM: &[Rocm] = &[
         default_lanes: Fact::Known(32),
         group_bytes: Fact::Known(65536),
         modes: &[
-            Mode {
+            RocmMode {
                 lanes: 32,
                 registers: Fact::Known(Registers { total: 1024, granule: 16, waves: 16 }),
                 tiles: &[
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_f16_w32", input: Input::Fp16, shape: [16, 16, 16], fact: Fact::Known(()) },
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_bf16_w32", input: Input::Bf16, shape: [16, 16, 16], fact: Fact::Known(()) },
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_f16_w32_gfx12", input: Input::Fp16, shape: [16, 16, 16], fact: Fact::Unsupported },
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_bf16_w32_gfx12", input: Input::Bf16, shape: [16, 16, 16], fact: Fact::Unsupported },
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_fp8_fp8_w32_gfx12", input: Input::Fp8, shape: [16, 16, 16], fact: Fact::Unsupported },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_f16_w32", input: Input::Fp16, shape: [16, 16, 16], fact: Fact::Known(()) },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_bf16_w32", input: Input::Bf16, shape: [16, 16, 16], fact: Fact::Known(()) },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_f16_w32_gfx12", input: Input::Fp16, shape: [16, 16, 16], fact: Fact::Unsupported },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_bf16_w32_gfx12", input: Input::Bf16, shape: [16, 16, 16], fact: Fact::Unsupported },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_fp8_fp8_w32_gfx12", input: Input::Fp8, shape: [16, 16, 16], fact: Fact::Unsupported },
                 ],
             },
-            Mode {
+            RocmMode {
                 lanes: 64,
                 registers: Fact::Known(Registers { total: 512, granule: 8, waves: 16 }),
                 tiles: &[
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_f16_w64", input: Input::Fp16, shape: [16, 16, 16], fact: Fact::Known(()) },
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_bf16_w64", input: Input::Bf16, shape: [16, 16, 16], fact: Fact::Known(()) },
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_f16_w64_gfx12", input: Input::Fp16, shape: [16, 16, 16], fact: Fact::Unsupported },
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_bf16_w64_gfx12", input: Input::Bf16, shape: [16, 16, 16], fact: Fact::Unsupported },
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_fp8_fp8_w64_gfx12", input: Input::Fp8, shape: [16, 16, 16], fact: Fact::Unsupported },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_f16_w64", input: Input::Fp16, shape: [16, 16, 16], fact: Fact::Known(()) },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_bf16_w64", input: Input::Bf16, shape: [16, 16, 16], fact: Fact::Known(()) },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_f16_w64_gfx12", input: Input::Fp16, shape: [16, 16, 16], fact: Fact::Unsupported },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_bf16_w64_gfx12", input: Input::Bf16, shape: [16, 16, 16], fact: Fact::Unsupported },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_fp8_fp8_w64_gfx12", input: Input::Fp8, shape: [16, 16, 16], fact: Fact::Unsupported },
                 ],
             },
         ],
@@ -563,26 +563,26 @@ pub const ROCM: &[Rocm] = &[
         default_lanes: Fact::Known(32),
         group_bytes: Fact::Known(65536),
         modes: &[
-            Mode {
+            RocmMode {
                 lanes: 32,
                 registers: Fact::Known(Registers { total: 1536, granule: 24, waves: 16 }),
                 tiles: &[
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_f16_w32", input: Input::Fp16, shape: [16, 16, 16], fact: Fact::Unsupported },
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_bf16_w32", input: Input::Bf16, shape: [16, 16, 16], fact: Fact::Unsupported },
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_f16_w32_gfx12", input: Input::Fp16, shape: [16, 16, 16], fact: Fact::Known(()) },
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_bf16_w32_gfx12", input: Input::Bf16, shape: [16, 16, 16], fact: Fact::Known(()) },
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_fp8_fp8_w32_gfx12", input: Input::Fp8, shape: [16, 16, 16], fact: Fact::Known(()) },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_f16_w32", input: Input::Fp16, shape: [16, 16, 16], fact: Fact::Unsupported },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_bf16_w32", input: Input::Bf16, shape: [16, 16, 16], fact: Fact::Unsupported },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_f16_w32_gfx12", input: Input::Fp16, shape: [16, 16, 16], fact: Fact::Known(()) },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_bf16_w32_gfx12", input: Input::Bf16, shape: [16, 16, 16], fact: Fact::Known(()) },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_fp8_fp8_w32_gfx12", input: Input::Fp8, shape: [16, 16, 16], fact: Fact::Known(()) },
                 ],
             },
-            Mode {
+            RocmMode {
                 lanes: 64,
                 registers: Fact::Known(Registers { total: 768, granule: 12, waves: 16 }),
                 tiles: &[
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_f16_w64", input: Input::Fp16, shape: [16, 16, 16], fact: Fact::Unsupported },
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_bf16_w64", input: Input::Bf16, shape: [16, 16, 16], fact: Fact::Unsupported },
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_f16_w64_gfx12", input: Input::Fp16, shape: [16, 16, 16], fact: Fact::Known(()) },
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_bf16_w64_gfx12", input: Input::Bf16, shape: [16, 16, 16], fact: Fact::Known(()) },
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_fp8_fp8_w64_gfx12", input: Input::Fp8, shape: [16, 16, 16], fact: Fact::Known(()) },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_f16_w64", input: Input::Fp16, shape: [16, 16, 16], fact: Fact::Unsupported },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_bf16_w64", input: Input::Bf16, shape: [16, 16, 16], fact: Fact::Unsupported },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_f16_w64_gfx12", input: Input::Fp16, shape: [16, 16, 16], fact: Fact::Known(()) },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_bf16_w64_gfx12", input: Input::Bf16, shape: [16, 16, 16], fact: Fact::Known(()) },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_fp8_fp8_w64_gfx12", input: Input::Fp8, shape: [16, 16, 16], fact: Fact::Known(()) },
                 ],
             },
         ],
@@ -592,26 +592,26 @@ pub const ROCM: &[Rocm] = &[
         default_lanes: Fact::Known(32),
         group_bytes: Fact::Known(65536),
         modes: &[
-            Mode {
+            RocmMode {
                 lanes: 32,
                 registers: Fact::Known(Registers { total: 1536, granule: 24, waves: 16 }),
                 tiles: &[
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_f16_w32", input: Input::Fp16, shape: [16, 16, 16], fact: Fact::Unsupported },
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_bf16_w32", input: Input::Bf16, shape: [16, 16, 16], fact: Fact::Unsupported },
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_f16_w32_gfx12", input: Input::Fp16, shape: [16, 16, 16], fact: Fact::Known(()) },
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_bf16_w32_gfx12", input: Input::Bf16, shape: [16, 16, 16], fact: Fact::Known(()) },
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_fp8_fp8_w32_gfx12", input: Input::Fp8, shape: [16, 16, 16], fact: Fact::Known(()) },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_f16_w32", input: Input::Fp16, shape: [16, 16, 16], fact: Fact::Unsupported },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_bf16_w32", input: Input::Bf16, shape: [16, 16, 16], fact: Fact::Unsupported },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_f16_w32_gfx12", input: Input::Fp16, shape: [16, 16, 16], fact: Fact::Known(()) },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_bf16_w32_gfx12", input: Input::Bf16, shape: [16, 16, 16], fact: Fact::Known(()) },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_fp8_fp8_w32_gfx12", input: Input::Fp8, shape: [16, 16, 16], fact: Fact::Known(()) },
                 ],
             },
-            Mode {
+            RocmMode {
                 lanes: 64,
                 registers: Fact::Known(Registers { total: 768, granule: 12, waves: 16 }),
                 tiles: &[
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_f16_w64", input: Input::Fp16, shape: [16, 16, 16], fact: Fact::Unsupported },
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_bf16_w64", input: Input::Bf16, shape: [16, 16, 16], fact: Fact::Unsupported },
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_f16_w64_gfx12", input: Input::Fp16, shape: [16, 16, 16], fact: Fact::Known(()) },
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_bf16_w64_gfx12", input: Input::Bf16, shape: [16, 16, 16], fact: Fact::Known(()) },
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_fp8_fp8_w64_gfx12", input: Input::Fp8, shape: [16, 16, 16], fact: Fact::Known(()) },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_f16_w64", input: Input::Fp16, shape: [16, 16, 16], fact: Fact::Unsupported },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_bf16_w64", input: Input::Bf16, shape: [16, 16, 16], fact: Fact::Unsupported },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_f16_w64_gfx12", input: Input::Fp16, shape: [16, 16, 16], fact: Fact::Known(()) },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_bf16_w64_gfx12", input: Input::Bf16, shape: [16, 16, 16], fact: Fact::Known(()) },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_fp8_fp8_w64_gfx12", input: Input::Fp8, shape: [16, 16, 16], fact: Fact::Known(()) },
                 ],
             },
         ],
@@ -621,15 +621,15 @@ pub const ROCM: &[Rocm] = &[
         default_lanes: Fact::Known(32),
         group_bytes: Fact::Known(327680),
         modes: &[
-            Mode {
+            RocmMode {
                 lanes: 32,
                 registers: Fact::Known(Registers { total: 1024, granule: 16, waves: 16 }),
                 tiles: &[
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_f16_w32", input: Input::Fp16, shape: [16, 16, 16], fact: Fact::Unsupported },
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_bf16_w32", input: Input::Bf16, shape: [16, 16, 16], fact: Fact::Unsupported },
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_f16_w32_gfx12", input: Input::Fp16, shape: [16, 16, 16], fact: Fact::Unsupported },
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_bf16_w32_gfx12", input: Input::Bf16, shape: [16, 16, 16], fact: Fact::Unsupported },
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_fp8_fp8_w32_gfx12", input: Input::Fp8, shape: [16, 16, 16], fact: Fact::Unsupported },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_f16_w32", input: Input::Fp16, shape: [16, 16, 16], fact: Fact::Unsupported },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_bf16_w32", input: Input::Bf16, shape: [16, 16, 16], fact: Fact::Unsupported },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_f16_w32_gfx12", input: Input::Fp16, shape: [16, 16, 16], fact: Fact::Unsupported },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_bf16_w32_gfx12", input: Input::Bf16, shape: [16, 16, 16], fact: Fact::Unsupported },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_fp8_fp8_w32_gfx12", input: Input::Fp8, shape: [16, 16, 16], fact: Fact::Unsupported },
                 ],
             },
         ],
@@ -639,15 +639,15 @@ pub const ROCM: &[Rocm] = &[
         default_lanes: Fact::Known(32),
         group_bytes: Fact::Known(327680),
         modes: &[
-            Mode {
+            RocmMode {
                 lanes: 32,
                 registers: Fact::Known(Registers { total: 1024, granule: 16, waves: 16 }),
                 tiles: &[
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_f16_w32", input: Input::Fp16, shape: [16, 16, 16], fact: Fact::Unsupported },
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_bf16_w32", input: Input::Bf16, shape: [16, 16, 16], fact: Fact::Unsupported },
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_f16_w32_gfx12", input: Input::Fp16, shape: [16, 16, 16], fact: Fact::Unsupported },
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_bf16_w32_gfx12", input: Input::Bf16, shape: [16, 16, 16], fact: Fact::Unsupported },
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_fp8_fp8_w32_gfx12", input: Input::Fp8, shape: [16, 16, 16], fact: Fact::Unsupported },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_f16_w32", input: Input::Fp16, shape: [16, 16, 16], fact: Fact::Unsupported },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_bf16_w32", input: Input::Bf16, shape: [16, 16, 16], fact: Fact::Unsupported },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_f16_w32_gfx12", input: Input::Fp16, shape: [16, 16, 16], fact: Fact::Unsupported },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_bf16_w32_gfx12", input: Input::Bf16, shape: [16, 16, 16], fact: Fact::Unsupported },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_fp8_fp8_w32_gfx12", input: Input::Fp8, shape: [16, 16, 16], fact: Fact::Unsupported },
                 ],
             },
         ],
@@ -657,15 +657,15 @@ pub const ROCM: &[Rocm] = &[
         default_lanes: Fact::Known(64),
         group_bytes: Fact::Known(32768),
         modes: &[
-            Mode {
+            RocmMode {
                 lanes: 64,
                 registers: Fact::Known(Registers { total: 256, granule: 4, waves: 10 }),
                 tiles: &[
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_f16_w64", input: Input::Fp16, shape: [16, 16, 16], fact: Fact::Unsupported },
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_bf16_w64", input: Input::Bf16, shape: [16, 16, 16], fact: Fact::Unsupported },
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_f16_w64_gfx12", input: Input::Fp16, shape: [16, 16, 16], fact: Fact::Unsupported },
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_bf16_w64_gfx12", input: Input::Bf16, shape: [16, 16, 16], fact: Fact::Unsupported },
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_fp8_fp8_w64_gfx12", input: Input::Fp8, shape: [16, 16, 16], fact: Fact::Unsupported },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_f16_w64", input: Input::Fp16, shape: [16, 16, 16], fact: Fact::Unsupported },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_bf16_w64", input: Input::Bf16, shape: [16, 16, 16], fact: Fact::Unsupported },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_f16_w64_gfx12", input: Input::Fp16, shape: [16, 16, 16], fact: Fact::Unsupported },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_bf16_w64_gfx12", input: Input::Bf16, shape: [16, 16, 16], fact: Fact::Unsupported },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_fp8_fp8_w64_gfx12", input: Input::Fp8, shape: [16, 16, 16], fact: Fact::Unsupported },
                 ],
             },
         ],
@@ -675,15 +675,15 @@ pub const ROCM: &[Rocm] = &[
         default_lanes: Fact::Known(64),
         group_bytes: Fact::Known(32768),
         modes: &[
-            Mode {
+            RocmMode {
                 lanes: 64,
                 registers: Fact::Known(Registers { total: 256, granule: 4, waves: 10 }),
                 tiles: &[
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_f16_w64", input: Input::Fp16, shape: [16, 16, 16], fact: Fact::Unsupported },
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_bf16_w64", input: Input::Bf16, shape: [16, 16, 16], fact: Fact::Unsupported },
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_f16_w64_gfx12", input: Input::Fp16, shape: [16, 16, 16], fact: Fact::Unsupported },
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_bf16_w64_gfx12", input: Input::Bf16, shape: [16, 16, 16], fact: Fact::Unsupported },
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_fp8_fp8_w64_gfx12", input: Input::Fp8, shape: [16, 16, 16], fact: Fact::Unsupported },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_f16_w64", input: Input::Fp16, shape: [16, 16, 16], fact: Fact::Unsupported },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_bf16_w64", input: Input::Bf16, shape: [16, 16, 16], fact: Fact::Unsupported },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_f16_w64_gfx12", input: Input::Fp16, shape: [16, 16, 16], fact: Fact::Unsupported },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_bf16_w64_gfx12", input: Input::Bf16, shape: [16, 16, 16], fact: Fact::Unsupported },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_fp8_fp8_w64_gfx12", input: Input::Fp8, shape: [16, 16, 16], fact: Fact::Unsupported },
                 ],
             },
         ],
@@ -693,15 +693,15 @@ pub const ROCM: &[Rocm] = &[
         default_lanes: Fact::Known(64),
         group_bytes: Fact::Known(32768),
         modes: &[
-            Mode {
+            RocmMode {
                 lanes: 64,
                 registers: Fact::Known(Registers { total: 256, granule: 4, waves: 10 }),
                 tiles: &[
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_f16_w64", input: Input::Fp16, shape: [16, 16, 16], fact: Fact::Unsupported },
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_bf16_w64", input: Input::Bf16, shape: [16, 16, 16], fact: Fact::Unsupported },
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_f16_w64_gfx12", input: Input::Fp16, shape: [16, 16, 16], fact: Fact::Unsupported },
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_bf16_w64_gfx12", input: Input::Bf16, shape: [16, 16, 16], fact: Fact::Unsupported },
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_fp8_fp8_w64_gfx12", input: Input::Fp8, shape: [16, 16, 16], fact: Fact::Unsupported },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_f16_w64", input: Input::Fp16, shape: [16, 16, 16], fact: Fact::Unsupported },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_bf16_w64", input: Input::Bf16, shape: [16, 16, 16], fact: Fact::Unsupported },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_f16_w64_gfx12", input: Input::Fp16, shape: [16, 16, 16], fact: Fact::Unsupported },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_bf16_w64_gfx12", input: Input::Bf16, shape: [16, 16, 16], fact: Fact::Unsupported },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_fp8_fp8_w64_gfx12", input: Input::Fp8, shape: [16, 16, 16], fact: Fact::Unsupported },
                 ],
             },
         ],
@@ -711,15 +711,15 @@ pub const ROCM: &[Rocm] = &[
         default_lanes: Fact::Known(64),
         group_bytes: Fact::Known(65536),
         modes: &[
-            Mode {
+            RocmMode {
                 lanes: 64,
                 registers: Fact::Known(Registers { total: 256, granule: 4, waves: 10 }),
                 tiles: &[
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_f16_w64", input: Input::Fp16, shape: [16, 16, 16], fact: Fact::Unsupported },
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_bf16_w64", input: Input::Bf16, shape: [16, 16, 16], fact: Fact::Unsupported },
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_f16_w64_gfx12", input: Input::Fp16, shape: [16, 16, 16], fact: Fact::Unsupported },
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_bf16_w64_gfx12", input: Input::Bf16, shape: [16, 16, 16], fact: Fact::Unsupported },
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_fp8_fp8_w64_gfx12", input: Input::Fp8, shape: [16, 16, 16], fact: Fact::Unsupported },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_f16_w64", input: Input::Fp16, shape: [16, 16, 16], fact: Fact::Unsupported },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_bf16_w64", input: Input::Bf16, shape: [16, 16, 16], fact: Fact::Unsupported },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_f16_w64_gfx12", input: Input::Fp16, shape: [16, 16, 16], fact: Fact::Unsupported },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_bf16_w64_gfx12", input: Input::Bf16, shape: [16, 16, 16], fact: Fact::Unsupported },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_fp8_fp8_w64_gfx12", input: Input::Fp8, shape: [16, 16, 16], fact: Fact::Unsupported },
                 ],
             },
         ],
@@ -729,15 +729,15 @@ pub const ROCM: &[Rocm] = &[
         default_lanes: Fact::Known(64),
         group_bytes: Fact::Known(65536),
         modes: &[
-            Mode {
+            RocmMode {
                 lanes: 64,
                 registers: Fact::Known(Registers { total: 256, granule: 4, waves: 10 }),
                 tiles: &[
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_f16_w64", input: Input::Fp16, shape: [16, 16, 16], fact: Fact::Unsupported },
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_bf16_w64", input: Input::Bf16, shape: [16, 16, 16], fact: Fact::Unsupported },
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_f16_w64_gfx12", input: Input::Fp16, shape: [16, 16, 16], fact: Fact::Unsupported },
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_bf16_w64_gfx12", input: Input::Bf16, shape: [16, 16, 16], fact: Fact::Unsupported },
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_fp8_fp8_w64_gfx12", input: Input::Fp8, shape: [16, 16, 16], fact: Fact::Unsupported },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_f16_w64", input: Input::Fp16, shape: [16, 16, 16], fact: Fact::Unsupported },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_bf16_w64", input: Input::Bf16, shape: [16, 16, 16], fact: Fact::Unsupported },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_f16_w64_gfx12", input: Input::Fp16, shape: [16, 16, 16], fact: Fact::Unsupported },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_bf16_w64_gfx12", input: Input::Bf16, shape: [16, 16, 16], fact: Fact::Unsupported },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_fp8_fp8_w64_gfx12", input: Input::Fp8, shape: [16, 16, 16], fact: Fact::Unsupported },
                 ],
             },
         ],
@@ -747,15 +747,15 @@ pub const ROCM: &[Rocm] = &[
         default_lanes: Fact::Known(64),
         group_bytes: Fact::Known(65536),
         modes: &[
-            Mode {
+            RocmMode {
                 lanes: 64,
                 registers: Fact::Known(Registers { total: 256, granule: 4, waves: 10 }),
                 tiles: &[
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_f16_w64", input: Input::Fp16, shape: [16, 16, 16], fact: Fact::Unsupported },
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_bf16_w64", input: Input::Bf16, shape: [16, 16, 16], fact: Fact::Unsupported },
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_f16_w64_gfx12", input: Input::Fp16, shape: [16, 16, 16], fact: Fact::Unsupported },
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_bf16_w64_gfx12", input: Input::Bf16, shape: [16, 16, 16], fact: Fact::Unsupported },
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_fp8_fp8_w64_gfx12", input: Input::Fp8, shape: [16, 16, 16], fact: Fact::Unsupported },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_f16_w64", input: Input::Fp16, shape: [16, 16, 16], fact: Fact::Unsupported },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_bf16_w64", input: Input::Bf16, shape: [16, 16, 16], fact: Fact::Unsupported },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_f16_w64_gfx12", input: Input::Fp16, shape: [16, 16, 16], fact: Fact::Unsupported },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_bf16_w64_gfx12", input: Input::Bf16, shape: [16, 16, 16], fact: Fact::Unsupported },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_fp8_fp8_w64_gfx12", input: Input::Fp8, shape: [16, 16, 16], fact: Fact::Unsupported },
                 ],
             },
         ],
@@ -765,15 +765,15 @@ pub const ROCM: &[Rocm] = &[
         default_lanes: Fact::Known(64),
         group_bytes: Fact::Known(65536),
         modes: &[
-            Mode {
+            RocmMode {
                 lanes: 64,
                 registers: Fact::Known(Registers { total: 256, granule: 4, waves: 10 }),
                 tiles: &[
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_f16_w64", input: Input::Fp16, shape: [16, 16, 16], fact: Fact::Unsupported },
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_bf16_w64", input: Input::Bf16, shape: [16, 16, 16], fact: Fact::Unsupported },
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_f16_w64_gfx12", input: Input::Fp16, shape: [16, 16, 16], fact: Fact::Unsupported },
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_bf16_w64_gfx12", input: Input::Bf16, shape: [16, 16, 16], fact: Fact::Unsupported },
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_fp8_fp8_w64_gfx12", input: Input::Fp8, shape: [16, 16, 16], fact: Fact::Unsupported },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_f16_w64", input: Input::Fp16, shape: [16, 16, 16], fact: Fact::Unsupported },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_bf16_w64", input: Input::Bf16, shape: [16, 16, 16], fact: Fact::Unsupported },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_f16_w64_gfx12", input: Input::Fp16, shape: [16, 16, 16], fact: Fact::Unsupported },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_bf16_w64_gfx12", input: Input::Bf16, shape: [16, 16, 16], fact: Fact::Unsupported },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_fp8_fp8_w64_gfx12", input: Input::Fp8, shape: [16, 16, 16], fact: Fact::Unsupported },
                 ],
             },
         ],
@@ -783,15 +783,15 @@ pub const ROCM: &[Rocm] = &[
         default_lanes: Fact::Known(64),
         group_bytes: Fact::Known(65536),
         modes: &[
-            Mode {
+            RocmMode {
                 lanes: 64,
                 registers: Fact::Known(Registers { total: 256, granule: 4, waves: 10 }),
                 tiles: &[
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_f16_w64", input: Input::Fp16, shape: [16, 16, 16], fact: Fact::Unsupported },
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_bf16_w64", input: Input::Bf16, shape: [16, 16, 16], fact: Fact::Unsupported },
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_f16_w64_gfx12", input: Input::Fp16, shape: [16, 16, 16], fact: Fact::Unsupported },
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_bf16_w64_gfx12", input: Input::Bf16, shape: [16, 16, 16], fact: Fact::Unsupported },
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_fp8_fp8_w64_gfx12", input: Input::Fp8, shape: [16, 16, 16], fact: Fact::Unsupported },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_f16_w64", input: Input::Fp16, shape: [16, 16, 16], fact: Fact::Unsupported },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_bf16_w64", input: Input::Bf16, shape: [16, 16, 16], fact: Fact::Unsupported },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_f16_w64_gfx12", input: Input::Fp16, shape: [16, 16, 16], fact: Fact::Unsupported },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_bf16_w64_gfx12", input: Input::Bf16, shape: [16, 16, 16], fact: Fact::Unsupported },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_fp8_fp8_w64_gfx12", input: Input::Fp8, shape: [16, 16, 16], fact: Fact::Unsupported },
                 ],
             },
         ],
@@ -801,15 +801,15 @@ pub const ROCM: &[Rocm] = &[
         default_lanes: Fact::Known(64),
         group_bytes: Fact::Known(65536),
         modes: &[
-            Mode {
+            RocmMode {
                 lanes: 64,
                 registers: Fact::Known(Registers { total: 256, granule: 4, waves: 10 }),
                 tiles: &[
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_f16_w64", input: Input::Fp16, shape: [16, 16, 16], fact: Fact::Unsupported },
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_bf16_w64", input: Input::Bf16, shape: [16, 16, 16], fact: Fact::Unsupported },
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_f16_w64_gfx12", input: Input::Fp16, shape: [16, 16, 16], fact: Fact::Unsupported },
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_bf16_w64_gfx12", input: Input::Bf16, shape: [16, 16, 16], fact: Fact::Unsupported },
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_fp8_fp8_w64_gfx12", input: Input::Fp8, shape: [16, 16, 16], fact: Fact::Unsupported },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_f16_w64", input: Input::Fp16, shape: [16, 16, 16], fact: Fact::Unsupported },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_bf16_w64", input: Input::Bf16, shape: [16, 16, 16], fact: Fact::Unsupported },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_f16_w64_gfx12", input: Input::Fp16, shape: [16, 16, 16], fact: Fact::Unsupported },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_bf16_w64_gfx12", input: Input::Bf16, shape: [16, 16, 16], fact: Fact::Unsupported },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_fp8_fp8_w64_gfx12", input: Input::Fp8, shape: [16, 16, 16], fact: Fact::Unsupported },
                 ],
             },
         ],
@@ -819,15 +819,15 @@ pub const ROCM: &[Rocm] = &[
         default_lanes: Fact::Known(64),
         group_bytes: Fact::Known(65536),
         modes: &[
-            Mode {
+            RocmMode {
                 lanes: 64,
                 registers: Fact::Known(Registers { total: 256, granule: 4, waves: 10 }),
                 tiles: &[
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_f16_w64", input: Input::Fp16, shape: [16, 16, 16], fact: Fact::Unsupported },
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_bf16_w64", input: Input::Bf16, shape: [16, 16, 16], fact: Fact::Unsupported },
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_f16_w64_gfx12", input: Input::Fp16, shape: [16, 16, 16], fact: Fact::Unsupported },
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_bf16_w64_gfx12", input: Input::Bf16, shape: [16, 16, 16], fact: Fact::Unsupported },
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_fp8_fp8_w64_gfx12", input: Input::Fp8, shape: [16, 16, 16], fact: Fact::Unsupported },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_f16_w64", input: Input::Fp16, shape: [16, 16, 16], fact: Fact::Unsupported },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_bf16_w64", input: Input::Bf16, shape: [16, 16, 16], fact: Fact::Unsupported },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_f16_w64_gfx12", input: Input::Fp16, shape: [16, 16, 16], fact: Fact::Unsupported },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_bf16_w64_gfx12", input: Input::Bf16, shape: [16, 16, 16], fact: Fact::Unsupported },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_fp8_fp8_w64_gfx12", input: Input::Fp8, shape: [16, 16, 16], fact: Fact::Unsupported },
                 ],
             },
         ],
@@ -837,15 +837,15 @@ pub const ROCM: &[Rocm] = &[
         default_lanes: Fact::Known(64),
         group_bytes: Fact::Known(65536),
         modes: &[
-            Mode {
+            RocmMode {
                 lanes: 64,
                 registers: Fact::Known(Registers { total: 256, granule: 4, waves: 10 }),
                 tiles: &[
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_f16_w64", input: Input::Fp16, shape: [16, 16, 16], fact: Fact::Unsupported },
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_bf16_w64", input: Input::Bf16, shape: [16, 16, 16], fact: Fact::Unsupported },
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_f16_w64_gfx12", input: Input::Fp16, shape: [16, 16, 16], fact: Fact::Unsupported },
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_bf16_w64_gfx12", input: Input::Bf16, shape: [16, 16, 16], fact: Fact::Unsupported },
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_fp8_fp8_w64_gfx12", input: Input::Fp8, shape: [16, 16, 16], fact: Fact::Unsupported },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_f16_w64", input: Input::Fp16, shape: [16, 16, 16], fact: Fact::Unsupported },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_bf16_w64", input: Input::Bf16, shape: [16, 16, 16], fact: Fact::Unsupported },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_f16_w64_gfx12", input: Input::Fp16, shape: [16, 16, 16], fact: Fact::Unsupported },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_bf16_w64_gfx12", input: Input::Bf16, shape: [16, 16, 16], fact: Fact::Unsupported },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_fp8_fp8_w64_gfx12", input: Input::Fp8, shape: [16, 16, 16], fact: Fact::Unsupported },
                 ],
             },
         ],
@@ -855,15 +855,15 @@ pub const ROCM: &[Rocm] = &[
         default_lanes: Fact::Known(64),
         group_bytes: Fact::Known(65536),
         modes: &[
-            Mode {
+            RocmMode {
                 lanes: 64,
                 registers: Fact::Known(Registers { total: 256, granule: 4, waves: 10 }),
                 tiles: &[
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_f16_w64", input: Input::Fp16, shape: [16, 16, 16], fact: Fact::Unsupported },
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_bf16_w64", input: Input::Bf16, shape: [16, 16, 16], fact: Fact::Unsupported },
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_f16_w64_gfx12", input: Input::Fp16, shape: [16, 16, 16], fact: Fact::Unsupported },
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_bf16_w64_gfx12", input: Input::Bf16, shape: [16, 16, 16], fact: Fact::Unsupported },
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_fp8_fp8_w64_gfx12", input: Input::Fp8, shape: [16, 16, 16], fact: Fact::Unsupported },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_f16_w64", input: Input::Fp16, shape: [16, 16, 16], fact: Fact::Unsupported },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_bf16_w64", input: Input::Bf16, shape: [16, 16, 16], fact: Fact::Unsupported },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_f16_w64_gfx12", input: Input::Fp16, shape: [16, 16, 16], fact: Fact::Unsupported },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_bf16_w64_gfx12", input: Input::Bf16, shape: [16, 16, 16], fact: Fact::Unsupported },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_fp8_fp8_w64_gfx12", input: Input::Fp8, shape: [16, 16, 16], fact: Fact::Unsupported },
                 ],
             },
         ],
@@ -873,15 +873,15 @@ pub const ROCM: &[Rocm] = &[
         default_lanes: Fact::Known(64),
         group_bytes: Fact::Known(65536),
         modes: &[
-            Mode {
+            RocmMode {
                 lanes: 64,
                 registers: Fact::Known(Registers { total: 256, granule: 4, waves: 10 }),
                 tiles: &[
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_f16_w64", input: Input::Fp16, shape: [16, 16, 16], fact: Fact::Unsupported },
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_bf16_w64", input: Input::Bf16, shape: [16, 16, 16], fact: Fact::Unsupported },
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_f16_w64_gfx12", input: Input::Fp16, shape: [16, 16, 16], fact: Fact::Unsupported },
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_bf16_w64_gfx12", input: Input::Bf16, shape: [16, 16, 16], fact: Fact::Unsupported },
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_fp8_fp8_w64_gfx12", input: Input::Fp8, shape: [16, 16, 16], fact: Fact::Unsupported },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_f16_w64", input: Input::Fp16, shape: [16, 16, 16], fact: Fact::Unsupported },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_bf16_w64", input: Input::Bf16, shape: [16, 16, 16], fact: Fact::Unsupported },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_f16_w64_gfx12", input: Input::Fp16, shape: [16, 16, 16], fact: Fact::Unsupported },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_bf16_w64_gfx12", input: Input::Bf16, shape: [16, 16, 16], fact: Fact::Unsupported },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_fp8_fp8_w64_gfx12", input: Input::Fp8, shape: [16, 16, 16], fact: Fact::Unsupported },
                 ],
             },
         ],
@@ -891,15 +891,15 @@ pub const ROCM: &[Rocm] = &[
         default_lanes: Fact::Known(64),
         group_bytes: Fact::Known(65536),
         modes: &[
-            Mode {
+            RocmMode {
                 lanes: 64,
                 registers: Fact::Known(Registers { total: 256, granule: 4, waves: 10 }),
                 tiles: &[
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_f16_w64", input: Input::Fp16, shape: [16, 16, 16], fact: Fact::Unsupported },
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_bf16_w64", input: Input::Bf16, shape: [16, 16, 16], fact: Fact::Unsupported },
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_f16_w64_gfx12", input: Input::Fp16, shape: [16, 16, 16], fact: Fact::Unsupported },
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_bf16_w64_gfx12", input: Input::Bf16, shape: [16, 16, 16], fact: Fact::Unsupported },
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_fp8_fp8_w64_gfx12", input: Input::Fp8, shape: [16, 16, 16], fact: Fact::Unsupported },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_f16_w64", input: Input::Fp16, shape: [16, 16, 16], fact: Fact::Unsupported },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_bf16_w64", input: Input::Bf16, shape: [16, 16, 16], fact: Fact::Unsupported },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_f16_w64_gfx12", input: Input::Fp16, shape: [16, 16, 16], fact: Fact::Unsupported },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_bf16_w64_gfx12", input: Input::Bf16, shape: [16, 16, 16], fact: Fact::Unsupported },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_fp8_fp8_w64_gfx12", input: Input::Fp8, shape: [16, 16, 16], fact: Fact::Unsupported },
                 ],
             },
         ],
@@ -909,15 +909,15 @@ pub const ROCM: &[Rocm] = &[
         default_lanes: Fact::Known(64),
         group_bytes: Fact::Known(65536),
         modes: &[
-            Mode {
+            RocmMode {
                 lanes: 64,
                 registers: Fact::Known(Registers { total: 256, granule: 4, waves: 10 }),
                 tiles: &[
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_f16_w64", input: Input::Fp16, shape: [16, 16, 16], fact: Fact::Unsupported },
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_bf16_w64", input: Input::Bf16, shape: [16, 16, 16], fact: Fact::Unsupported },
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_f16_w64_gfx12", input: Input::Fp16, shape: [16, 16, 16], fact: Fact::Unsupported },
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_bf16_w64_gfx12", input: Input::Bf16, shape: [16, 16, 16], fact: Fact::Unsupported },
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_fp8_fp8_w64_gfx12", input: Input::Fp8, shape: [16, 16, 16], fact: Fact::Unsupported },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_f16_w64", input: Input::Fp16, shape: [16, 16, 16], fact: Fact::Unsupported },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_bf16_w64", input: Input::Bf16, shape: [16, 16, 16], fact: Fact::Unsupported },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_f16_w64_gfx12", input: Input::Fp16, shape: [16, 16, 16], fact: Fact::Unsupported },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_bf16_w64_gfx12", input: Input::Bf16, shape: [16, 16, 16], fact: Fact::Unsupported },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_fp8_fp8_w64_gfx12", input: Input::Fp8, shape: [16, 16, 16], fact: Fact::Unsupported },
                 ],
             },
         ],
@@ -927,15 +927,15 @@ pub const ROCM: &[Rocm] = &[
         default_lanes: Fact::Known(64),
         group_bytes: Fact::Known(65536),
         modes: &[
-            Mode {
+            RocmMode {
                 lanes: 64,
                 registers: Fact::Known(Registers { total: 256, granule: 4, waves: 10 }),
                 tiles: &[
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_f16_w64", input: Input::Fp16, shape: [16, 16, 16], fact: Fact::Unsupported },
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_bf16_w64", input: Input::Bf16, shape: [16, 16, 16], fact: Fact::Unsupported },
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_f16_w64_gfx12", input: Input::Fp16, shape: [16, 16, 16], fact: Fact::Unsupported },
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_bf16_w64_gfx12", input: Input::Bf16, shape: [16, 16, 16], fact: Fact::Unsupported },
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_fp8_fp8_w64_gfx12", input: Input::Fp8, shape: [16, 16, 16], fact: Fact::Unsupported },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_f16_w64", input: Input::Fp16, shape: [16, 16, 16], fact: Fact::Unsupported },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_bf16_w64", input: Input::Bf16, shape: [16, 16, 16], fact: Fact::Unsupported },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_f16_w64_gfx12", input: Input::Fp16, shape: [16, 16, 16], fact: Fact::Unsupported },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_bf16_w64_gfx12", input: Input::Bf16, shape: [16, 16, 16], fact: Fact::Unsupported },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_fp8_fp8_w64_gfx12", input: Input::Fp8, shape: [16, 16, 16], fact: Fact::Unsupported },
                 ],
             },
         ],
@@ -945,15 +945,15 @@ pub const ROCM: &[Rocm] = &[
         default_lanes: Fact::Known(64),
         group_bytes: Fact::Known(65536),
         modes: &[
-            Mode {
+            RocmMode {
                 lanes: 64,
                 registers: Fact::Known(Registers { total: 256, granule: 4, waves: 10 }),
                 tiles: &[
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_f16_w64", input: Input::Fp16, shape: [16, 16, 16], fact: Fact::Unsupported },
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_bf16_w64", input: Input::Bf16, shape: [16, 16, 16], fact: Fact::Unsupported },
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_f16_w64_gfx12", input: Input::Fp16, shape: [16, 16, 16], fact: Fact::Unsupported },
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_bf16_w64_gfx12", input: Input::Bf16, shape: [16, 16, 16], fact: Fact::Unsupported },
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_fp8_fp8_w64_gfx12", input: Input::Fp8, shape: [16, 16, 16], fact: Fact::Unsupported },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_f16_w64", input: Input::Fp16, shape: [16, 16, 16], fact: Fact::Unsupported },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_bf16_w64", input: Input::Bf16, shape: [16, 16, 16], fact: Fact::Unsupported },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_f16_w64_gfx12", input: Input::Fp16, shape: [16, 16, 16], fact: Fact::Unsupported },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_bf16_w64_gfx12", input: Input::Bf16, shape: [16, 16, 16], fact: Fact::Unsupported },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_fp8_fp8_w64_gfx12", input: Input::Fp8, shape: [16, 16, 16], fact: Fact::Unsupported },
                 ],
             },
         ],
@@ -963,15 +963,15 @@ pub const ROCM: &[Rocm] = &[
         default_lanes: Fact::Known(64),
         group_bytes: Fact::Known(65536),
         modes: &[
-            Mode {
+            RocmMode {
                 lanes: 64,
                 registers: Fact::Known(Registers { total: 256, granule: 4, waves: 10 }),
                 tiles: &[
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_f16_w64", input: Input::Fp16, shape: [16, 16, 16], fact: Fact::Unsupported },
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_bf16_w64", input: Input::Bf16, shape: [16, 16, 16], fact: Fact::Unsupported },
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_f16_w64_gfx12", input: Input::Fp16, shape: [16, 16, 16], fact: Fact::Unsupported },
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_bf16_w64_gfx12", input: Input::Bf16, shape: [16, 16, 16], fact: Fact::Unsupported },
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_fp8_fp8_w64_gfx12", input: Input::Fp8, shape: [16, 16, 16], fact: Fact::Unsupported },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_f16_w64", input: Input::Fp16, shape: [16, 16, 16], fact: Fact::Unsupported },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_bf16_w64", input: Input::Bf16, shape: [16, 16, 16], fact: Fact::Unsupported },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_f16_w64_gfx12", input: Input::Fp16, shape: [16, 16, 16], fact: Fact::Unsupported },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_bf16_w64_gfx12", input: Input::Bf16, shape: [16, 16, 16], fact: Fact::Unsupported },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_fp8_fp8_w64_gfx12", input: Input::Fp8, shape: [16, 16, 16], fact: Fact::Unsupported },
                 ],
             },
         ],
@@ -981,15 +981,15 @@ pub const ROCM: &[Rocm] = &[
         default_lanes: Fact::Known(64),
         group_bytes: Fact::Known(65536),
         modes: &[
-            Mode {
+            RocmMode {
                 lanes: 64,
                 registers: Fact::Known(Registers { total: 256, granule: 4, waves: 10 }),
                 tiles: &[
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_f16_w64", input: Input::Fp16, shape: [16, 16, 16], fact: Fact::Unsupported },
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_bf16_w64", input: Input::Bf16, shape: [16, 16, 16], fact: Fact::Unsupported },
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_f16_w64_gfx12", input: Input::Fp16, shape: [16, 16, 16], fact: Fact::Unsupported },
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_bf16_w64_gfx12", input: Input::Bf16, shape: [16, 16, 16], fact: Fact::Unsupported },
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_fp8_fp8_w64_gfx12", input: Input::Fp8, shape: [16, 16, 16], fact: Fact::Unsupported },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_f16_w64", input: Input::Fp16, shape: [16, 16, 16], fact: Fact::Unsupported },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_bf16_w64", input: Input::Bf16, shape: [16, 16, 16], fact: Fact::Unsupported },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_f16_w64_gfx12", input: Input::Fp16, shape: [16, 16, 16], fact: Fact::Unsupported },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_bf16_w64_gfx12", input: Input::Bf16, shape: [16, 16, 16], fact: Fact::Unsupported },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_fp8_fp8_w64_gfx12", input: Input::Fp8, shape: [16, 16, 16], fact: Fact::Unsupported },
                 ],
             },
         ],
@@ -999,15 +999,15 @@ pub const ROCM: &[Rocm] = &[
         default_lanes: Fact::Known(64),
         group_bytes: Fact::Known(65536),
         modes: &[
-            Mode {
+            RocmMode {
                 lanes: 64,
                 registers: Fact::Known(Registers { total: 256, granule: 4, waves: 10 }),
                 tiles: &[
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_f16_w64", input: Input::Fp16, shape: [16, 16, 16], fact: Fact::Unsupported },
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_bf16_w64", input: Input::Bf16, shape: [16, 16, 16], fact: Fact::Unsupported },
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_f16_w64_gfx12", input: Input::Fp16, shape: [16, 16, 16], fact: Fact::Unsupported },
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_bf16_w64_gfx12", input: Input::Bf16, shape: [16, 16, 16], fact: Fact::Unsupported },
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_fp8_fp8_w64_gfx12", input: Input::Fp8, shape: [16, 16, 16], fact: Fact::Unsupported },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_f16_w64", input: Input::Fp16, shape: [16, 16, 16], fact: Fact::Unsupported },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_bf16_w64", input: Input::Bf16, shape: [16, 16, 16], fact: Fact::Unsupported },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_f16_w64_gfx12", input: Input::Fp16, shape: [16, 16, 16], fact: Fact::Unsupported },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_bf16_w64_gfx12", input: Input::Bf16, shape: [16, 16, 16], fact: Fact::Unsupported },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_fp8_fp8_w64_gfx12", input: Input::Fp8, shape: [16, 16, 16], fact: Fact::Unsupported },
                 ],
             },
         ],
@@ -1017,15 +1017,15 @@ pub const ROCM: &[Rocm] = &[
         default_lanes: Fact::Known(64),
         group_bytes: Fact::Known(65536),
         modes: &[
-            Mode {
+            RocmMode {
                 lanes: 64,
                 registers: Fact::Known(Registers { total: 512, granule: 8, waves: 8 }),
                 tiles: &[
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_f16_w64", input: Input::Fp16, shape: [16, 16, 16], fact: Fact::Unsupported },
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_bf16_w64", input: Input::Bf16, shape: [16, 16, 16], fact: Fact::Unsupported },
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_f16_w64_gfx12", input: Input::Fp16, shape: [16, 16, 16], fact: Fact::Unsupported },
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_bf16_w64_gfx12", input: Input::Bf16, shape: [16, 16, 16], fact: Fact::Unsupported },
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_fp8_fp8_w64_gfx12", input: Input::Fp8, shape: [16, 16, 16], fact: Fact::Unsupported },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_f16_w64", input: Input::Fp16, shape: [16, 16, 16], fact: Fact::Unsupported },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_bf16_w64", input: Input::Bf16, shape: [16, 16, 16], fact: Fact::Unsupported },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_f16_w64_gfx12", input: Input::Fp16, shape: [16, 16, 16], fact: Fact::Unsupported },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_bf16_w64_gfx12", input: Input::Bf16, shape: [16, 16, 16], fact: Fact::Unsupported },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_fp8_fp8_w64_gfx12", input: Input::Fp8, shape: [16, 16, 16], fact: Fact::Unsupported },
                 ],
             },
         ],
@@ -1035,15 +1035,15 @@ pub const ROCM: &[Rocm] = &[
         default_lanes: Fact::Known(64),
         group_bytes: Fact::Known(65536),
         modes: &[
-            Mode {
+            RocmMode {
                 lanes: 64,
                 registers: Fact::Known(Registers { total: 256, granule: 4, waves: 10 }),
                 tiles: &[
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_f16_w64", input: Input::Fp16, shape: [16, 16, 16], fact: Fact::Unsupported },
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_bf16_w64", input: Input::Bf16, shape: [16, 16, 16], fact: Fact::Unsupported },
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_f16_w64_gfx12", input: Input::Fp16, shape: [16, 16, 16], fact: Fact::Unsupported },
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_bf16_w64_gfx12", input: Input::Bf16, shape: [16, 16, 16], fact: Fact::Unsupported },
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_fp8_fp8_w64_gfx12", input: Input::Fp8, shape: [16, 16, 16], fact: Fact::Unsupported },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_f16_w64", input: Input::Fp16, shape: [16, 16, 16], fact: Fact::Unsupported },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_bf16_w64", input: Input::Bf16, shape: [16, 16, 16], fact: Fact::Unsupported },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_f16_w64_gfx12", input: Input::Fp16, shape: [16, 16, 16], fact: Fact::Unsupported },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_bf16_w64_gfx12", input: Input::Bf16, shape: [16, 16, 16], fact: Fact::Unsupported },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_fp8_fp8_w64_gfx12", input: Input::Fp8, shape: [16, 16, 16], fact: Fact::Unsupported },
                 ],
             },
         ],
@@ -1053,15 +1053,15 @@ pub const ROCM: &[Rocm] = &[
         default_lanes: Fact::Known(64),
         group_bytes: Fact::Known(65536),
         modes: &[
-            Mode {
+            RocmMode {
                 lanes: 64,
                 registers: Fact::Known(Registers { total: 512, granule: 8, waves: 8 }),
                 tiles: &[
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_f16_w64", input: Input::Fp16, shape: [16, 16, 16], fact: Fact::Unsupported },
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_bf16_w64", input: Input::Bf16, shape: [16, 16, 16], fact: Fact::Unsupported },
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_f16_w64_gfx12", input: Input::Fp16, shape: [16, 16, 16], fact: Fact::Unsupported },
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_bf16_w64_gfx12", input: Input::Bf16, shape: [16, 16, 16], fact: Fact::Unsupported },
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_fp8_fp8_w64_gfx12", input: Input::Fp8, shape: [16, 16, 16], fact: Fact::Unsupported },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_f16_w64", input: Input::Fp16, shape: [16, 16, 16], fact: Fact::Unsupported },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_bf16_w64", input: Input::Bf16, shape: [16, 16, 16], fact: Fact::Unsupported },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_f16_w64_gfx12", input: Input::Fp16, shape: [16, 16, 16], fact: Fact::Unsupported },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_bf16_w64_gfx12", input: Input::Bf16, shape: [16, 16, 16], fact: Fact::Unsupported },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_fp8_fp8_w64_gfx12", input: Input::Fp8, shape: [16, 16, 16], fact: Fact::Unsupported },
                 ],
             },
         ],
@@ -1071,15 +1071,15 @@ pub const ROCM: &[Rocm] = &[
         default_lanes: Fact::Known(64),
         group_bytes: Fact::Known(163840),
         modes: &[
-            Mode {
+            RocmMode {
                 lanes: 64,
                 registers: Fact::Known(Registers { total: 512, granule: 8, waves: 8 }),
                 tiles: &[
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_f16_w64", input: Input::Fp16, shape: [16, 16, 16], fact: Fact::Unsupported },
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_bf16_w64", input: Input::Bf16, shape: [16, 16, 16], fact: Fact::Unsupported },
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_f16_w64_gfx12", input: Input::Fp16, shape: [16, 16, 16], fact: Fact::Unsupported },
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_bf16_w64_gfx12", input: Input::Bf16, shape: [16, 16, 16], fact: Fact::Unsupported },
-                    Tile { builtin: "__builtin_amdgcn_wmma_f32_16x16x16_fp8_fp8_w64_gfx12", input: Input::Fp8, shape: [16, 16, 16], fact: Fact::Unsupported },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_f16_w64", input: Input::Fp16, shape: [16, 16, 16], fact: Fact::Unsupported },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_bf16_w64", input: Input::Bf16, shape: [16, 16, 16], fact: Fact::Unsupported },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_f16_w64_gfx12", input: Input::Fp16, shape: [16, 16, 16], fact: Fact::Unsupported },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_bf16_w64_gfx12", input: Input::Bf16, shape: [16, 16, 16], fact: Fact::Unsupported },
+                    Tile { op: "__builtin_amdgcn_wmma_f32_16x16x16_fp8_fp8_w64_gfx12", input: Input::Fp8, shape: [16, 16, 16], fact: Fact::Unsupported },
                 ],
             },
         ],

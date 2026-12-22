@@ -8,7 +8,11 @@ permissions:
   contents: read
 
 jobs:
+  ci:
+    uses: ./.github/workflows/ci.yml
+
   release:
+    needs: ci
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     permissions:
@@ -16,8 +20,6 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: dtolnay/rust-toolchain@1.99.1
-      - uses: ./.github/actions/llvm
-      - run: cargo run --locked -p prober -- check
       - env:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ github.ref_name }}

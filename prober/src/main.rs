@@ -1,17 +1,30 @@
 //! Derives platform facts from compilers.
 //!
-//! `prober write` updates the facts. `prober check` compares them with a
-//! new probe. `CLANG` names the compiler.
+//! `prober write rocm` updates the ROCm facts. `prober check rocm` compares
+//! them with a new probe. The other platforms are `cuda` and `intel`.
+//! `CLANG`, `PTXAS`, `NVDISASM` and `OCLOC` name the tools.
 
-mod clang;
+mod cuda;
 mod facts;
+mod intel;
 mod render;
 mod rocm;
+mod tool;
 
-use clang::Clang;
 use facts::Facts;
+use render::Row;
+use serde::{Serialize, de::DeserializeOwned};
+use std::fmt::Debug;
 use std::path::{Path, PathBuf};
 use std::process::ExitCode;
+
+const USAGE: &str = "usage: prober write|check rocm|cuda|intel";
+
+#[derive(Clone, Copy)]
+enum Command {
+    Write,
+    Check,
+}
 
 fn root() -> PathBuf {
     let prober = Path::new(env!("CARGO_MANIFEST_DIR"));
@@ -26,64 +39,86 @@ fn save(path: &Path, text: &str) {
     std::fs::write(path, text).unwrap_or_else(|e| panic!("{}: {e}", path.display()));
 }
 
-fn major(version: &str) -> &str {
-    version.split('.').next().expect("split gives one part")
+/// The toolchain without its minor version.
+fn major(toolchain: &str) -> &str {
+    toolchain.split('.').next().expect("split gives one part")
 }
 
 /// Every difference between the stored facts and a new probe.
-fn differences(stored: &Facts, probed: &Facts) -> Vec<String> {
+fn differences<C: Row + PartialEq + Debug>(stored: &Facts<C>, probed: &Facts<C>) -> Vec<String> {
     let mut found = Vec::new();
-    if major(&stored.llvm) != major(&probed.llvm) {
+    if major(&stored.toolchain) != major(&probed.toolchain) {
         found.push(format!(
-            "LLVM {} stored, {} probed",
-            stored.llvm, probed.llvm
+            "{} stored, {} probed",
+            stored.toolchain, probed.toolchain
         ));
     }
     for chip in &probed.chips {
-        match stored.chips.iter().find(|c| c.arch == chip.arch) {
-            None => found.push(format!("{}: not stored", chip.arch)),
+        match stored.chips.iter().find(|c| c.key() == chip.key()) {
+            None => found.push(format!("{}: not stored", chip.key())),
             Some(old) if old != chip => {
                 found.push(format!(
                     "{}:\n  stored {old:?}\n  probed {chip:?}",
-                    chip.arch
+                    chip.key()
                 ));
             }
             Some(_) => {}
         }
     }
     for chip in &stored.chips {
-        if !probed.chips.iter().any(|c| c.arch == chip.arch) {
-            found.push(format!("{}: not probed", chip.arch));
+        if !probed.chips.iter().any(|c| c.key() == chip.key()) {
+            found.push(format!("{}: not probed", chip.key()));
         }
     }
     found
 }
 
-fn main() -> ExitCode {
-    let command = std::env::args().nth(1);
-    let clang = Clang::new(std::env::var("CLANG").expect("set CLANG to an LLVM clang"));
-    let (json, table) = (root().join("facts/rocm.json"), root().join("src/rocm.rs"));
-    match command.as_deref() {
-        Some("write") => {
-            let facts = rocm::probe(&clang);
-            let text = serde_json::to_string_pretty(&facts).expect("facts serialize");
+fn go<C>(command: Command, platform: &str, probe: fn() -> Facts<C>) -> ExitCode
+where
+    C: Row + PartialEq + Debug + Serialize + DeserializeOwned,
+{
+    let json = root().join(format!("facts/{platform}.json"));
+    let table = root().join(format!("src/{platform}.rs"));
+    let probed = probe();
+    match command {
+        Command::Write => {
+            let text = serde_json::to_string_pretty(&probed).expect("facts serialize");
             save(&json, &(text + "\n"));
-            save(&table, &render::rust(&facts));
+            save(&table, &render::rust(&probed));
             ExitCode::SUCCESS
         }
-        Some("check") => {
-            let stored: Facts = serde_json::from_str(&read(&json)).expect("rocm.json must parse");
-            let mut found = differences(&stored, &rocm::probe(&clang));
+        Command::Check => {
+            let stored = serde_json::from_str(&read(&json));
+            let stored = stored.unwrap_or_else(|e| panic!("{}: {e}", json.display()));
+            let mut found = differences(&stored, &probed);
             if render::rust(&stored) != read(&table) {
-                found.push("src/rocm.rs does not agree with facts/rocm.json".into());
+                found.push(format!("{} is out of date", table.display()));
             }
             for difference in &found {
                 eprintln!("{difference}");
             }
             ExitCode::from(u8::from(!found.is_empty()))
         }
+    }
+}
+
+fn main() -> ExitCode {
+    let args: Vec<String> = std::env::args().skip(1).collect();
+    let args: Vec<&str> = args.iter().map(String::as_str).collect();
+    let (command, platform) = match args[..] {
+        ["write", platform] => (Command::Write, platform),
+        ["check", platform] => (Command::Check, platform),
         _ => {
-            eprintln!("usage: prober write|check");
+            eprintln!("{USAGE}");
+            return ExitCode::from(2);
+        }
+    };
+    match platform {
+        "rocm" => go(command, platform, rocm::probe),
+        "cuda" => go(command, platform, cuda::probe),
+        "intel" => go(command, platform, intel::probe),
+        _ => {
+            eprintln!("{USAGE}");
             ExitCode::from(2)
         }
     }
