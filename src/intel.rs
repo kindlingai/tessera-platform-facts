@@ -951,7 +951,7 @@ pub const INTEL: &[Intel] = &[
             Instruction { op: Op::DotInt8, fact: Fact::Known(()) },
             Instruction { op: Op::DotUint8, fact: Fact::Known(()) },
             Instruction { op: Op::DotInt8Uint8, fact: Fact::Known(()) },
-            Instruction { op: Op::Fp32ToBf16, fact: Fact::Undetermined },
+            Instruction { op: Op::Fp32ToBf16, fact: Fact::Unsupported },
             Instruction { op: Op::FmaFp32, fact: Fact::Known(()) },
             Instruction { op: Op::FmaFp64, fact: Fact::Known(()) },
             Instruction { op: Op::FmaFp16, fact: Fact::Known(()) },

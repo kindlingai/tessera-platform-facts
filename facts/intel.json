@@ -5370,7 +5370,7 @@
         {
           "op": "Fp32ToBf16",
           "fact": {
-            "undetermined": {
+            "unsupported": {
               "evidence": "in kernel 'k': bf conversion instruction not supported!"
             }
           }

@@ -12107,8 +12107,9 @@
         {
           "op": "AtomicAddFp32",
           "fact": {
-            "emulated": {
-              "evidence": "compiles without ATOMG.E.ADD.F32"
+            "known": {
+              "value": null,
+              "evidence": "/*0038*/ ATOM.E.ADD.F32.FTZ.RN R2, [R2], R0 ;"
             }
           }
         },
@@ -12131,8 +12132,9 @@
         {
           "op": "AtomicMaxUint64",
           "fact": {
-            "emulated": {
-              "evidence": "compiles without ATOMG.E.MAX.64"
+            "known": {
+              "value": null,
+              "evidence": "/*0030*/ ATOM.E.MAX.U64 R2, [R2], R2 ;"
             }
           }
         },
@@ -12488,8 +12490,9 @@
         {
           "op": "AtomicAddFp32",
           "fact": {
-            "emulated": {
-              "evidence": "compiles without ATOMG.E.ADD.F32"
+            "known": {
+              "value": null,
+              "evidence": "/*0038*/ ATOM.E.ADD.F32.FTZ.RN R2, [R2], R0 ;"
             }
           }
         },
@@ -12512,8 +12515,9 @@
         {
           "op": "AtomicMaxUint64",
           "fact": {
-            "emulated": {
-              "evidence": "compiles without ATOMG.E.MAX.64"
+            "known": {
+              "value": null,
+              "evidence": "/*0030*/ ATOM.E.MAX.U64 R2, [R2], R2 ;"
             }
           }
         },
@@ -12871,8 +12875,9 @@
         {
           "op": "AtomicAddFp32",
           "fact": {
-            "emulated": {
-              "evidence": "compiles without ATOMG.E.ADD.F32"
+            "known": {
+              "value": null,
+              "evidence": "/*0038*/ ATOM.E.ADD.F32.FTZ.RN R2, [R2], R0 ;"
             }
           }
         },
@@ -12895,8 +12900,9 @@
         {
           "op": "AtomicMaxUint64",
           "fact": {
-            "emulated": {
-              "evidence": "compiles without ATOMG.E.MAX.64"
+            "known": {
+              "value": null,
+              "evidence": "/*0030*/ ATOM.E.MAX.U64 R2, [R2], R2 ;"
             }
           }
         },
@@ -13254,32 +13260,36 @@
         {
           "op": "AtomicAddFp32",
           "fact": {
-            "emulated": {
-              "evidence": "compiles without ATOMG.E.ADD.F32"
+            "known": {
+              "value": null,
+              "evidence": "/*0038*/ ATOM.E.ADD.F32.FTZ.RN R2, [R2], R0 ;"
             }
           }
         },
         {
           "op": "AtomicAddFp64",
           "fact": {
-            "emulated": {
-              "evidence": "compiles without ATOMG.E.ADD.F64"
+            "known": {
+              "value": null,
+              "evidence": "/*0038*/ ATOM.E.ADD.F64.RN R2, [R2], R4 ;"
             }
           }
         },
         {
           "op": "AtomicAddFp16x2",
           "fact": {
-            "emulated": {
-              "evidence": "compiles without ATOMG.E.ADD.F16x2"
+            "known": {
+              "value": null,
+              "evidence": "/*0038*/ ATOM.E.ADD.F16x2.RN R4, [R4], R6 ;"
             }
           }
         },
         {
           "op": "AtomicMaxUint64",
           "fact": {
-            "emulated": {
-              "evidence": "compiles without ATOMG.E.MAX.64"
+            "known": {
+              "value": null,
+              "evidence": "/*0030*/ ATOM.E.MAX.U64 R2, [R2], R2 ;"
             }
           }
         },
@@ -13640,32 +13650,36 @@
         {
           "op": "AtomicAddFp32",
           "fact": {
-            "emulated": {
-              "evidence": "compiles without ATOMG.E.ADD.F32"
+            "known": {
+              "value": null,
+              "evidence": "/*0038*/ ATOM.E.ADD.F32.FTZ.RN R2, [R2], R0 ;"
             }
           }
         },
         {
           "op": "AtomicAddFp64",
           "fact": {
-            "emulated": {
-              "evidence": "compiles without ATOMG.E.ADD.F64"
+            "known": {
+              "value": null,
+              "evidence": "/*0038*/ ATOM.E.ADD.F64.RN R2, [R2], R4 ;"
             }
           }
         },
         {
           "op": "AtomicAddFp16x2",
           "fact": {
-            "emulated": {
-              "evidence": "compiles without ATOMG.E.ADD.F16x2"
+            "known": {
+              "value": null,
+              "evidence": "/*0038*/ ATOM.E.ADD.F16x2.RN R4, [R4], R6 ;"
             }
           }
         },
         {
           "op": "AtomicMaxUint64",
           "fact": {
-            "emulated": {
-              "evidence": "compiles without ATOMG.E.MAX.64"
+            "known": {
+              "value": null,
+              "evidence": "/*0030*/ ATOM.E.MAX.U64 R2, [R2], R2 ;"
             }
           }
         },
@@ -14023,32 +14037,36 @@
         {
           "op": "AtomicAddFp32",
           "fact": {
-            "emulated": {
-              "evidence": "compiles without ATOMG.E.ADD.F32"
+            "known": {
+              "value": null,
+              "evidence": "/*0038*/ ATOM.E.ADD.F32.FTZ.RN R2, [R2], R0 ;"
             }
           }
         },
         {
           "op": "AtomicAddFp64",
           "fact": {
-            "emulated": {
-              "evidence": "compiles without ATOMG.E.ADD.F64"
+            "known": {
+              "value": null,
+              "evidence": "/*0038*/ ATOM.E.ADD.F64.RN R2, [R2], R4 ;"
             }
           }
         },
         {
           "op": "AtomicAddFp16x2",
           "fact": {
-            "emulated": {
-              "evidence": "compiles without ATOMG.E.ADD.F16x2"
+            "known": {
+              "value": null,
+              "evidence": "/*0038*/ ATOM.E.ADD.F16x2.RN R4, [R4], R6 ;"
             }
           }
         },
         {
           "op": "AtomicMaxUint64",
           "fact": {
-            "emulated": {
-              "evidence": "compiles without ATOMG.E.MAX.64"
+            "known": {
+              "value": null,
+              "evidence": "/*0030*/ ATOM.E.MAX.U64 R2, [R2], R2 ;"
             }
           }
         },
