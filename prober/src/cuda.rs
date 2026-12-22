@@ -206,18 +206,46 @@ pub fn probe() -> Facts<Chip> {
             }
         }
     }
-    let chips = parallel(&work, |(ptxas, arch)| Chip {
+    let mut chips = parallel(&work, |(ptxas, arch)| Chip {
         release: ptxas.release.clone(),
         group_bytes: group_bytes(ptxas, arch),
         registers: registers(ptxas, arch),
         tiles: MMA.iter().map(|m| tile(ptxas, arch, m)).collect(),
         arch: arch.clone(),
     });
+    drop_portable_limits(&mut chips);
     check_forms(chips.iter().flat_map(|c: &Chip| &c.tiles));
     let names: Vec<_> = releases.iter().map(|r| r.release.as_str()).collect();
     Facts {
         toolchain: format!("CUDA {}", names.join(", ")),
         chips,
+    }
+}
+
+/// Some releases give a chip-specific target, such as `sm_101a`, only the
+/// portable limit of its plain target. That is not the limit of the chip.
+fn drop_portable_limits(chips: &mut [Chip]) {
+    let limit = |fact: &Fact<usize>| match fact {
+        Fact::Known { value, .. } => Some(*value),
+        _ => None,
+    };
+    let limits: Vec<_> = chips
+        .iter()
+        .map(|c| (c.arch.clone(), limit(&c.group_bytes)))
+        .collect();
+    for chip in chips {
+        let Some(plain) = chip.arch.strip_suffix('a') else {
+            continue;
+        };
+        let (Some(value), true) = (
+            limit(&chip.group_bytes),
+            limits.contains(&(plain.to_string(), limit(&chip.group_bytes))),
+        ) else {
+            continue;
+        };
+        chip.group_bytes = Fact::Undetermined {
+            evidence: format!("{value} bytes, the same as {plain}"),
+        };
     }
 }
 
@@ -296,5 +324,31 @@ st.global.f32 [%d1], %c1;",
         input: mma.input.into(),
         shape: mma.shape,
         fact: facts::tile(ptxas.assembly(arch, &body), mma.instruction, &REFUSALS),
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn a_portable_limit_is_not_a_chip_limit() {
+        let chip = |arch: &str, value| Chip {
+            arch: arch.into(),
+            release: "12.9".into(),
+            group_bytes: Fact::Known {
+                value,
+                evidence: String::new(),
+            },
+            registers: Fact::Undetermined {
+                evidence: String::new(),
+            },
+            tiles: Vec::new(),
+        };
+        let mut chips = [("sm_1", 48), ("sm_1a", 48), ("sm_2", 48), ("sm_2a", 99)]
+            .map(|(arch, value)| chip(arch, value));
+        drop_portable_limits(&mut chips);
+        let known = |c: &Chip| matches!(c.group_bytes, Fact::Known { .. });
+        assert_eq!(chips.each_ref().map(known), [true, false, true, true]);
     }
 }

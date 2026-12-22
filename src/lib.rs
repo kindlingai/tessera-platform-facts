@@ -127,7 +127,8 @@ pub struct Cuda {
     pub arch: &'static str,
     /// The CUDA release that gave these facts, such as `13.5`.
     pub release: &'static str,
-    /// The most shared memory one kernel may declare, in bytes.
+    /// The most shared memory one kernel may declare, in bytes. A plain target
+    /// gives the portable limit, which can be less than the chip has.
     pub group_bytes: Fact<usize>,
     /// The most 32-bit registers one thread uses.
     pub registers: Fact<usize>,

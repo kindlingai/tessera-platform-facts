@@ -3254,9 +3254,8 @@
       "arch": "sm_101a",
       "release": "12.9",
       "group_bytes": {
-        "known": {
-          "value": 49152,
-          "evidence": "Entry function 'k' uses too much shared data (0xc010 bytes, 0xc000 max)"
+        "undetermined": {
+          "evidence": "49152 bytes, the same as sm_101"
         }
       },
       "registers": {

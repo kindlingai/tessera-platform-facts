@@ -415,7 +415,7 @@ pub const CUDA: &[Cuda] = &[
     Cuda {
         arch: "sm_101a",
         release: "12.9",
-        group_bytes: Fact::Known(49152),
+        group_bytes: Fact::Undetermined,
         registers: Fact::Known(255),
         tiles: &[
             Tile { op: "mma.sync.aligned.m16n8k16.row.col.f32.f16.f16.f32", input: Input::Fp16, shape: [16, 8, 16], fact: Fact::Known(()) },
