@@ -2,7 +2,7 @@
 //!
 //! `prober write rocm` updates the ROCm facts. `prober check rocm` compares
 //! them with a new probe. The other platforms are `cuda` and `intel`.
-//! `CLANG`, `PTXAS`, `NVDISASM` and `OCLOC` name the tools.
+//! `CLANG`, `CUDA_BINS` and `OCLOC` name the tools.
 
 mod cuda;
 mod facts;

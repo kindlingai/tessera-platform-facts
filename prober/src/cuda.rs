@@ -13,6 +13,8 @@ const LIVE: usize = 1024;
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 pub struct Chip {
     pub arch: String,
+    /// The CUDA release that gave the facts.
+    pub release: String,
     pub group_bytes: Fact<usize>,
     pub registers: Fact<usize>,
     pub tiles: Vec<Tile>,
@@ -27,6 +29,7 @@ struct Mma {
     shape: [usize; 3],
     a: usize,
     b: usize,
+    sums: usize,
     /// The scale operands of a block-scaled form.
     scales: &'static str,
 }
@@ -45,6 +48,7 @@ const fn mma(
         shape,
         a,
         b,
+        sums: 4,
         scales: "",
     }
 }
@@ -60,7 +64,27 @@ const MXFP8: Mma = Mma {
     )
 };
 
-const MMA: [Mma; 6] = [
+/// Volta's form. One thread holds eight sums.
+const VOLTA: Mma = Mma {
+    sums: 8,
+    ..mma(
+        "Fp16",
+        [8, 8, 4],
+        (2, 2),
+        "HMMA.884.F32.F32.STEP0 ",
+        "mma.sync.aligned.m8n8k4.row.col.f32.f16.f16.f32",
+    )
+};
+
+/// For each input type, the largest form is first.
+const MMA: [Mma; 7] = [
+    mma(
+        "Fp16",
+        [16, 8, 16],
+        (4, 2),
+        "HMMA.16816.F32 ",
+        "mma.sync.aligned.m16n8k16.row.col.f32.f16.f16.f32",
+    ),
     mma(
         "Fp16",
         [16, 8, 8],
@@ -68,19 +92,13 @@ const MMA: [Mma; 6] = [
         "HMMA.1688.F32 ",
         "mma.sync.aligned.m16n8k8.row.col.f32.f16.f16.f32",
     ),
+    VOLTA,
     mma(
         "Tf32",
         [16, 8, 8],
         (4, 2),
         "HMMA.1688.F32.TF32 ",
         "mma.sync.aligned.m16n8k8.row.col.f32.tf32.tf32.f32",
-    ),
-    mma(
-        "Fp16",
-        [16, 8, 16],
-        (4, 2),
-        "HMMA.16816.F32 ",
-        "mma.sync.aligned.m16n8k16.row.col.f32.f16.f16.f32",
     ),
     mma(
         "Bf16",
@@ -104,28 +122,38 @@ struct Ptxas {
     nvdisasm: String,
     /// The compiler release, as `13.5`.
     release: String,
-    /// The PTX version of the release, as `9.5`.
+    /// The newest PTX version it accepts, as `9.5`.
     ptx: String,
 }
 
-/// CUDA 13.5 has PTX 9.5. The major versions differ by four.
-fn ptx_version(release: &str) -> String {
-    let (major, minor) = release.split_once('.').expect("the release has two parts");
-    let major: usize = major.parse().expect("the major version is a number");
-    format!("{}.{minor}", major - 4)
+/// Asks for a version that does not exist. The error gives the newest one.
+fn ptx_version(ptxas: &str) -> String {
+    let folder = Folder::new();
+    let source = folder.write("k.ptx", ".version 99.0\n.target sm_75\n");
+    let error = tool::run(ptxas, &[&source, "-o", &folder.file("k.cubin")], "");
+    let error = error.expect_err("ptxas accepts PTX 99.0");
+    let version = error
+        .split_once("current version is '")
+        .and_then(|(_, v)| v.split_once('\''));
+    let Some((version, _)) = version else {
+        panic!("ptxas gives no PTX version: {error}");
+    };
+    version.to_string()
 }
 
 impl Ptxas {
-    fn new(path: String, nvdisasm: String) -> Self {
+    /// Opens the tools in one CUDA `bin` folder.
+    fn new(folder: &str) -> Self {
+        let path = format!("{folder}/ptxas");
         let text = tool::run(&path, &["--version"], "").expect("ptxas --version failed");
         let release = text
             .split_once("release ")
             .and_then(|(_, r)| r.split_once(','));
         let release = release.expect("ptxas gives no release").0.to_string();
         Self {
-            ptx: ptx_version(&release),
+            ptx: ptx_version(&path),
+            nvdisasm: format!("{folder}/nvdisasm"),
             path,
-            nvdisasm,
             release,
         }
     }
@@ -165,18 +193,59 @@ impl Ptxas {
     }
 }
 
+/// Probes each chip with the first release that names it. `CUDA_BINS` lists
+/// the `bin` folders, newest first.
 pub fn probe() -> Facts<Chip> {
-    let ptxas = Ptxas::new(tool::path("PTXAS"), tool::path("NVDISASM"));
-    let chips = parallel(&ptxas.chips(), |arch| Chip {
-        group_bytes: group_bytes(&ptxas, arch),
-        registers: registers(&ptxas, arch),
-        tiles: MMA.iter().map(|m| tile(&ptxas, arch, m)).collect(),
+    let folders = tool::path("CUDA_BINS");
+    let releases: Vec<Ptxas> = folders.split(':').map(Ptxas::new).collect();
+    let mut work: Vec<(&Ptxas, String)> = Vec::new();
+    for ptxas in &releases {
+        for arch in ptxas.chips() {
+            if !work.iter().any(|(_, a)| *a == arch) {
+                work.push((ptxas, arch));
+            }
+        }
+    }
+    let mut chips = parallel(&work, |(ptxas, arch)| Chip {
+        release: ptxas.release.clone(),
+        group_bytes: group_bytes(ptxas, arch),
+        registers: registers(ptxas, arch),
+        tiles: MMA.iter().map(|m| tile(ptxas, arch, m)).collect(),
         arch: arch.clone(),
     });
+    drop_portable_limits(&mut chips);
     check_forms(chips.iter().flat_map(|c: &Chip| &c.tiles));
+    let names: Vec<_> = releases.iter().map(|r| r.release.as_str()).collect();
     Facts {
-        toolchain: format!("CUDA {}", ptxas.release),
+        toolchain: format!("CUDA {}", names.join(", ")),
         chips,
+    }
+}
+
+/// Some releases give a chip-specific target, such as `sm_101a`, only the
+/// portable limit of its plain target. That is not the limit of the chip.
+fn drop_portable_limits(chips: &mut [Chip]) {
+    let limit = |fact: &Fact<usize>| match fact {
+        Fact::Known { value, .. } => Some(*value),
+        _ => None,
+    };
+    let limits: Vec<_> = chips
+        .iter()
+        .map(|c| (c.arch.clone(), limit(&c.group_bytes)))
+        .collect();
+    for chip in chips {
+        let Some(plain) = chip.arch.strip_suffix('a') else {
+            continue;
+        };
+        let (Some(value), true) = (
+            limit(&chip.group_bytes),
+            limits.contains(&(plain.to_string(), limit(&chip.group_bytes))),
+        ) else {
+            continue;
+        };
+        chip.group_bytes = Fact::Undetermined {
+            evidence: format!("{value} bytes, the same as {plain}"),
+        };
     }
 }
 
@@ -238,9 +307,13 @@ fn operand(name: &str, count: usize) -> String {
 }
 
 fn tile(ptxas: &Ptxas, arch: &str, mma: &Mma) -> Tile {
-    let (a, b, sums) = (operand("a", mma.a), operand("b", mma.b), operand("c", 4));
+    let (a, b, sums) = (
+        operand("a", mma.a),
+        operand("b", mma.b),
+        operand("c", mma.sums),
+    );
     let body = format!(
-        ".reg .b16 %h<5>; .reg .b32 %a<5>; .reg .b32 %b<3>; .reg .b32 %s<3>; .reg .f32 %c<5>; .reg .b64 %d<2>;
+        ".reg .b16 %h<5>; .reg .b32 %a<5>; .reg .b32 %b<3>; .reg .b32 %s<3>; .reg .f32 %c<9>; .reg .b64 %d<2>;
 ld.param.u64 %d1, [o];
 {} {sums}, {a}, {b}, {sums}{};
 st.global.f32 [%d1], %c1;",
@@ -251,5 +324,31 @@ st.global.f32 [%d1], %c1;",
         input: mma.input.into(),
         shape: mma.shape,
         fact: facts::tile(ptxas.assembly(arch, &body), mma.instruction, &REFUSALS),
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn a_portable_limit_is_not_a_chip_limit() {
+        let chip = |arch: &str, value| Chip {
+            arch: arch.into(),
+            release: "12.9".into(),
+            group_bytes: Fact::Known {
+                value,
+                evidence: String::new(),
+            },
+            registers: Fact::Undetermined {
+                evidence: String::new(),
+            },
+            tiles: Vec::new(),
+        };
+        let mut chips = [("sm_1", 48), ("sm_1a", 48), ("sm_2", 48), ("sm_2a", 99)]
+            .map(|(arch, value)| chip(arch, value));
+        drop_portable_limits(&mut chips);
+        let known = |c: &Chip| matches!(c.group_bytes, Fact::Known { .. });
+        assert_eq!(chips.each_ref().map(known), [true, false, true, true]);
     }
 }
