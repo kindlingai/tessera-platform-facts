@@ -126,7 +126,7 @@ impl Ptxas {
             ".version 9.0\n.target {arch}\n.address_size 64\n.visible .entry k(.param .u64 o) {{\n{body}\nret;\n}}\n"
         );
         let source = folder.write("k.ptx", &source);
-        let chip = format!("--arch={arch}");
+        let chip = format!("-arch={arch}");
         let binary = folder.file("k.cubin");
         let text = tool::run(&self.path, &[&chip, "-v", &source, "-o", &binary], "")?;
         Ok((text, folder))
