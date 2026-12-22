@@ -460,22 +460,22 @@ const OPS: [Probe; 32] = [
     ),
     op(
         "AtomicAddFp32",
-        &["ATOMG.E.ADD.F32"],
+        &["ATOMG.E.ADD.F32", "ATOM.E.ADD.F32"],
         "atom.global.add.f32 %f4, [%d2], %f1; st.global.f32 [%d1], %f4;",
     ),
     op(
         "AtomicAddFp64",
-        &["ATOMG.E.ADD.F64"],
+        &["ATOMG.E.ADD.F64", "ATOM.E.ADD.F64"],
         "atom.global.add.f64 %e4, [%d2], %e1; st.global.f64 [%d1], %e4;",
     ),
     op(
         "AtomicAddFp16x2",
-        &["ATOMG.E.ADD.F16x2"],
+        &["ATOMG.E.ADD.F16x2", "ATOM.E.ADD.F16x2"],
         "atom.global.add.noftz.f16x2 %r4, [%d2], %r1; st.global.u32 [%d1], %r4;",
     ),
     op(
         "AtomicMaxUint64",
-        &["ATOMG.E.MAX.64"],
+        &["ATOMG.E.MAX.64", "ATOM.E.MAX.U64"],
         "atom.global.max.u64 %d4, [%d2], %d2; st.global.u64 [%d1], %d4;",
     ),
     op(

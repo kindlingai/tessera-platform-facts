@@ -581,12 +581,12 @@ const OPS: [Probe; 35] = [
     ),
     op(
         "AtomicAddFp32",
-        &["global_atomic_add_f32", "global_atomic_fadd "],
+        &["atomic_add_f32", "atomic_fadd "],
         &["ATOMIC(G, float, p, add)"],
     ),
     op(
         "AtomicAddFp64",
-        &["global_atomic_add_f64"],
+        &["atomic_add_f64"],
         &["ATOMIC(G, double, p, add)"],
     ),
     op(
@@ -599,20 +599,12 @@ const OPS: [Probe; 35] = [
     ),
     op(
         "AtomicMinFp32",
-        &[
-            "global_atomic_fmin",
-            "global_atomic_min_f32",
-            "global_atomic_min_num_f32",
-        ],
+        &["atomic_fmin", "atomic_min_f32", "atomic_min_num_f32"],
         &["ATOMIC(G, float, p, min)"],
     ),
     op(
         "AtomicMaxUint64",
-        &[
-            "global_atomic_umax_x2",
-            "global_atomic_max_u64",
-            "flat_atomic_umax_x2",
-        ],
+        &["atomic_umax_x2", "atomic_max_u64"],
         &["ATOMIC(G, unsigned long, p, max)"],
     ),
     op(

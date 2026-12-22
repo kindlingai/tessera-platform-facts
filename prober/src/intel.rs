@@ -474,8 +474,12 @@ const OPS: [Probe; 16] = [
     ),
 ];
 
-/// The errors that name a type the chip does not have.
-const MISSING_TYPES: [&str; 2] = ["requires cl_khr_fp64", "unknown type name 'atomic_double'"];
+/// The errors that name a type or instruction the chip does not have.
+const MISSING: [&str; 3] = [
+    "conversion instruction not supported",
+    "requires cl_khr_fp64",
+    "unknown type name 'atomic_double'",
+];
 
 fn instruction(ocloc: &Ocloc, ip: &str, probe: &Probe) -> Instruction {
     let source = format!(
@@ -485,7 +489,7 @@ fn instruction(ocloc: &Ocloc, ip: &str, probe: &Probe) -> Instruction {
     let asm = ocloc.assembly(ip, "-cl-std=CL3.0", &source);
     Instruction {
         op: probe.op.into(),
-        fact: facts::instruction(asm, probe.names, &MISSING_TYPES),
+        fact: facts::instruction(asm, probe.names, &MISSING),
     }
 }
 
