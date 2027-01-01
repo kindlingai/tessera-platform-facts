@@ -3,28 +3,28 @@
 #![no_std]
 
 #[rustfmt::skip]
-mod axera;
-#[rustfmt::skip]
 mod cuda;
 #[rustfmt::skip]
 mod intel;
+#[rustfmt::skip]
+mod maix_v;
 #[rustfmt::skip]
 mod metal;
 #[rustfmt::skip]
 mod rocm;
 
-pub use axera::{AXERA, AXERA_TOOLCHAIN};
 pub use cuda::{CUDA, CUDA_TOOLCHAIN};
 pub use intel::{INTEL, INTEL_TOOLCHAIN};
+pub use maix_v::{MAIX_V, MAIX_V_TOOLCHAIN};
 pub use metal::{METAL, METAL_TOOLCHAIN};
 pub use rocm::{ROCM, ROCM_TOOLCHAIN};
 
-/// The Axera facts with the simulator output that supports each one.
-pub const AXERA_JSON: &str = include_str!("../facts/axera.json");
 /// The CUDA facts with the compiler output that supports each one.
 pub const CUDA_JSON: &str = include_str!("../facts/cuda.json");
 /// The Intel facts with the compiler output that supports each one.
 pub const INTEL_JSON: &str = include_str!("../facts/intel.json");
+/// The Maix-V facts with the output of each toolchain that supports them.
+pub const MAIX_V_JSON: &str = include_str!("../facts/maix-v.json");
 /// The Metal facts with the compiler output that supports each one.
 pub const METAL_JSON: &str = include_str!("../facts/metal.json");
 /// The ROCm facts with the compiler output that supports each one.
@@ -355,7 +355,7 @@ pub fn metal(arch: &str) -> Option<&'static Metal> {
     METAL.iter().find(|c| c.arch == arch)
 }
 
-/// The type of a matmul operand on an Axera chip.
+/// The type of a matmul operand on a Maix-V chip.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Number {
     Fp32,
@@ -367,6 +367,8 @@ pub enum Number {
     Mxfp8E4m3,
     /// Fp4 with one scale for each 32 weights.
     Mxfp4,
+    /// Fp4 with one fp8 scale for each 16 weights.
+    Nvfp4,
     Int16,
     Int8,
     Uint8,
@@ -381,7 +383,7 @@ pub struct Product {
     pub fact: Fact<()>,
 }
 
-/// The hardware units of one core that the simulator uses.
+/// The hardware units of one core that the simulators use.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct Units {
     /// Matrix multiply units.
@@ -394,18 +396,18 @@ pub struct Units {
     pub dau: usize,
 }
 
-/// One Axera chip.
+/// One Maix-V chip.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
-pub struct Axera {
+pub struct MaixV {
     pub name: &'static str,
-    /// The largest on-chip buffer one kernel holds, in bytes. The toolchain
-    /// keeps part of the memory, so the chip has more.
+    /// The largest on-chip buffer that one kernel holds in every toolchain, in
+    /// bytes. The toolchains keep part of the memory, so the chip has more.
     pub buffer_bytes: Fact<usize>,
     pub units: Fact<Units>,
     pub products: &'static [Product],
 }
 
-impl Axera {
+impl MaixV {
     /// Whether the matrix units multiply this pair of types.
     pub fn multiplies(&self, input: Number, weight: Number) -> bool {
         let same = |p: &&Product| p.input == input && p.weight == weight;
@@ -414,9 +416,9 @@ impl Axera {
     }
 }
 
-/// The facts for one chip, such as `AX8860`.
-pub fn axera(name: &str) -> Option<&'static Axera> {
-    AXERA.iter().find(|c| c.name == name)
+/// The facts for one chip, such as `maix2027`.
+pub fn maix_v(name: &str) -> Option<&'static MaixV> {
+    MAIX_V.iter().find(|c| c.name == name)
 }
 
 #[cfg(test)]
@@ -425,7 +427,7 @@ mod tests {
 
     #[test]
     fn block_scaled_weights_need_a_float_input() {
-        let chip = axera("AX8860").expect("AX8860 is in the table");
+        let chip = maix_v("maix2027").expect("maix2027 is in the table");
         assert!(chip.multiplies(Number::Bf16, Number::Mxfp4));
         assert!(!chip.multiplies(Number::Int8, Number::Mxfp4));
         assert!(chip.multiplies(Number::Int8, Number::Int4));

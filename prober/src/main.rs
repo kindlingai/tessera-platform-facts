@@ -1,14 +1,14 @@
 //! Derives platform facts from compilers.
 //!
 //! `prober write rocm` updates the ROCm facts. `prober check rocm` compares
-//! them with a new probe. The other platforms are `axera`, `cuda`, `intel` and
-//! `metal`. `AXNN_PYTHON`, `CLANG`, `CUDA_BINS`, `LLVM_MCA` and `OCLOC` name the
-//! tools. The Metal tools come from `xcrun`.
+//! them with a new probe. The other platforms are `cuda`, `intel`,
+//! `maix-v` and `metal`. `AXNN_PYTHON`, `CLANG`, `CUDA_BINS`, `LLVM_MCA`, `OCLOC`,
+//! `OPENMAIX` and `OPENMAIX_PYTHON` name the tools. The Metal tools come from `xcrun`.
 
-mod axera;
 mod cuda;
 mod facts;
 mod intel;
+mod maix_v;
 mod metal;
 mod render;
 mod rocm;
@@ -21,7 +21,7 @@ use std::fmt::Debug;
 use std::path::{Path, PathBuf};
 use std::process::ExitCode;
 
-const USAGE: &str = "usage: prober write|check rocm|cuda|intel|axera|metal";
+const USAGE: &str = "usage: prober write|check rocm|cuda|intel|maix-v|metal";
 
 #[derive(Clone, Copy)]
 enum Command {
@@ -81,7 +81,7 @@ where
     C: Row + PartialEq + Debug + Serialize + DeserializeOwned,
 {
     let json = root().join(format!("facts/{platform}.json"));
-    let table = root().join(format!("src/{platform}.rs"));
+    let table = root().join(format!("src/{}.rs", platform.replace('-', "_")));
     let probed = probe();
     match command {
         Command::Write => {
@@ -117,10 +117,10 @@ fn main() -> ExitCode {
         }
     };
     match platform {
-        "axera" => go(command, platform, axera::probe),
         "rocm" => go(command, platform, rocm::probe),
         "cuda" => go(command, platform, cuda::probe),
         "intel" => go(command, platform, intel::probe),
+        "maix-v" => go(command, platform, maix_v::probe),
         "metal" => go(command, platform, metal::probe),
         _ => {
             eprintln!("{USAGE}");

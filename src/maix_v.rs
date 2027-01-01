@@ -1,14 +1,14 @@
 // Written by the prober. Do not edit.
 
-use crate::{Axera, Fact, Number, Product, Units};
+use crate::{Fact, MaixV, Number, Product, Units};
 
 /// The toolchain that gave these facts.
-pub const AXERA_TOOLCHAIN: &str = "axnn 9.0";
+pub const MAIX_V_TOOLCHAIN: &str = "axnn 9.0";
 
 /// Every chip that the toolchain names.
-pub const AXERA: &[Axera] = &[
-    Axera {
-        name: "AX8860",
+pub const MAIX_V: &[MaixV] = &[
+    MaixV {
+        name: "maix2027",
         buffer_bytes: Fact::Known(6923200),
         units: Fact::Known(Units { conv: 4, teng: 4, sdma: 2, dau: 4 }),
         products: &[
