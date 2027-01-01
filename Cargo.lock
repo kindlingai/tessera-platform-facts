@@ -3,6 +3,22 @@
 version = 4
 
 [[package]]
+name = "bitflags"
+version = "2.13.4"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "c2d47281998f4d2ec3a63acf067df95af90e24463102b0e318f2bc3a979722cf"
+
+[[package]]
+name = "flatbuffers"
+version = "26.12.11"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "2b0b29c95a6f9bbe80ede8bc6954f7d58185a9efa2b6de5d37f5fc4234c52a60"
+dependencies = [
+ "bitflags",
+ "rustc_version",
+]
+
+[[package]]
 name = "itoa"
 version = "1.0.19"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -15,9 +31,36 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "4566d79b1fa17cb1520b5ec00f8d8865b2121b8e2e27a6ebbac504f45d86eb36"
 
 [[package]]
+name = "open-npu-client"
+version = "0.8.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "3ba5f9f114c10dc0eb37d568127997abfb646daab77a2d887a5eb7d220f7bae8"
+
+[[package]]
+name = "open-npu-sim"
+version = "0.8.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "4908d4c06c4c990fb187d0f5e0bfa65fb5d1ef4f0c1e1ca95299fa3de4eb6b01"
+dependencies = [
+ "open-npu-client",
+ "open-npu-tinyc",
+]
+
+[[package]]
+name = "open-npu-tinyc"
+version = "0.8.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "784af67458f73f5d4f265934b60d2c6f2839bb6644ddd8ccab14caafb9e73014"
+dependencies = [
+ "flatbuffers",
+]
+
+[[package]]
 name = "prober"
 version = "0.0.0"
 dependencies = [
+ "open-npu-sim",
+ "open-npu-tinyc",
  "serde",
  "serde_json",
 ]
@@ -39,6 +82,21 @@ checksum = "1fbf4db142a473a8d80c26bbf18454ed458bf8d26c8219c331daecfdbd079001"
 dependencies = [
  "proc-macro2",
 ]
+
+[[package]]
+name = "rustc_version"
+version = "0.4.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "cfcb3a22ef46e85b45de6ee7e79d063319ebb6594faafcf1c225ea92ab6e9b92"
+dependencies = [
+ "semver",
+]
+
+[[package]]
+name = "semver"
+version = "1.0.28"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "8a7852d02fc848982e0c167ef163aaff9cd91dc640ba85e263cb1ce46fae51cd"
 
 [[package]]
 name = "serde"
@@ -96,7 +154,7 @@ dependencies = [
 
 [[package]]
 name = "tessera-platform-facts"
-version = "0.5.0"
+version = "0.6.0"
 
 [[package]]
 name = "unicode-ident"

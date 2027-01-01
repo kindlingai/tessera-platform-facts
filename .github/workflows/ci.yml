@@ -28,7 +28,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        platform: [rocm, cuda, intel, axera]
+        platform: [rocm, cuda, intel, maix-v]
         os: [ubuntu-24.04]
         include:
           - platform: metal
@@ -52,5 +52,5 @@ jobs:
         with:
           name: facts-${{ matrix.platform }}
           path: |
-            facts/${{ matrix.platform }}.json
-            src/${{ matrix.platform }}.rs
+            facts/*.json
+            src/*.rs

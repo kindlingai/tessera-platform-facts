@@ -1,7 +1,7 @@
 //! Writes the facts as Rust tables.
 
 use crate::facts::{Fact, Facts, Instruction, Tile};
-use crate::{axera, cuda, intel, metal, rocm};
+use crate::{cuda, intel, maix_v, metal, rocm};
 
 /// A chip that has a row in a Rust table.
 pub trait Row {
@@ -221,7 +221,7 @@ impl Row for metal::Chip {
     }
 }
 
-/// The Rust variant for an AXDSL type name.
+/// The Rust variant for a type name of the prober.
 fn number_type(name: &str) -> &'static str {
     match name {
         "fp32" => "Fp32",
@@ -231,6 +231,7 @@ fn number_type(name: &str) -> &'static str {
         "fp8_e5m2" => "Fp8E5m2",
         "mxfp8_e4m3" => "Mxfp8E4m3",
         "mxfp4" => "Mxfp4",
+        "nvfp4" => "Nvfp4",
         "int16" => "Int16",
         "int8" => "Int8",
         "uint8" => "Uint8",
@@ -239,10 +240,10 @@ fn number_type(name: &str) -> &'static str {
     }
 }
 
-impl Row for axera::Chip {
-    const TYPE: &str = "Axera";
-    const USES: &str = "Axera, Fact, Number, Product, Units";
-    const TABLE: &str = "AXERA";
+impl Row for maix_v::Chip {
+    const TYPE: &str = "MaixV";
+    const USES: &str = "Fact, MaixV, Number, Product, Units";
+    const TABLE: &str = "MAIX_V";
 
     fn key(&self) -> &str {
         &self.name
@@ -259,7 +260,7 @@ impl Row for axera::Chip {
             ));
         }
         format!(
-            "    Axera {{
+            "    MaixV {{
         name: {:?},
         buffer_bytes: {},
         units: {},

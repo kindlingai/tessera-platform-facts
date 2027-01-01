@@ -2,7 +2,7 @@ name: toolchain
 description: Installs the compilers for one platform and names them for the prober
 inputs:
   platform:
-    description: rocm, cuda, intel, axera or metal
+    description: rocm, cuda, intel, maix-v or metal
     required: true
 runs:
   using: composite
@@ -64,26 +64,34 @@ runs:
         sudo apt-get install -y -q ./*.deb
         sudo ldconfig
         echo "OCLOC=$(command -v ocloc)" >> "$GITHUB_ENV"
-    - if: inputs.platform == 'axera'
+    - if: inputs.platform == 'maix-v'
       uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
       with:
         python-version: '3.13'
-    - if: inputs.platform == 'axera'
+    - if: inputs.platform == 'maix-v'
       shell: bash
       env:
         AXNN: '9.0'
         REVISION: 06c5197bc3ebe837c98a2768fa5f57bf75e9a116
         SHA256: 7f0dfe4a7ff837560cf0f2fb3d648a0a520e1df0d8a25d546587f60236168cf0
+        OPENMAIX: 38ac6ac78c38d2eafdc4341dd6706ff646387f7e
       run: |
         set -euo pipefail
         wheel="axnn-$AXNN-cp313-cp313-linux_x86_64.whl"
-        mkdir "$RUNNER_TEMP/axera"
-        cd "$RUNNER_TEMP/axera"
+        mkdir "$RUNNER_TEMP/maix-v"
+        cd "$RUNNER_TEMP/maix-v"
         curl -fsSLO "https://huggingface.co/AXERA-TECH/Pulsar2/resolve/$REVISION/$AXNN/$wheel"
         echo "$SHA256  $wheel" | sha256sum --check --strict
         python3 -m venv env
         env/bin/pip install -q --extra-index-url https://download.pytorch.org/whl/cpu "./$wheel[cpu]"
         echo "AXNN_PYTHON=$PWD/env/bin/python3" >> "$GITHUB_ENV"
+        git init -q openmaix
+        git -C openmaix fetch -q --depth 1 https://github.com/sipeed/OpenMaix-V "$OPENMAIX"
+        git -C openmaix checkout -q FETCH_HEAD
+        python3 -m venv openmaix-env
+        openmaix-env/bin/pip install -q numpy==2.6.0 onnx==1.24.0 flatbuffers==26.12.11
+        echo "OPENMAIX=$PWD/openmaix" >> "$GITHUB_ENV"
+        echo "OPENMAIX_PYTHON=$PWD/openmaix-env/bin/python3" >> "$GITHUB_ENV"
     - if: inputs.platform == 'metal'
       shell: bash
       env:

@@ -1,4 +1,4 @@
-"""Runs one AXDSL kernel in the AX8860 simulator.
+"""Runs one AXDSL kernel in the axnn simulator.
 
 Prints the hardware units that the kernel used, or one line with the error.
 """
@@ -71,13 +71,16 @@ def matmul(value, weight, size):
     ones = torch.ones(size, size)
     x = ones.to(TORCH[value])
     r = torch.zeros(size, size)
-    if weight == "mxfp4":
+    if weight in ("mxfp4", "nvfp4"):
         # Each byte holds two values. The code for 1.0 is 2.
         w = torch.full((size, size // 2), 0x22, dtype=torch.uint8).view(torch.float4_e2m1fn_x2)
     else:
         w = ones.to(TORCH[weight])
     if weight.startswith("mx"):
         scale = torch.ones(size, size // 32).to(torch.float8_e8m0fnu)
+        multiply_scaled[1](x, w, scale, r)
+    elif weight == "nvfp4":
+        scale = torch.ones(size, size // 16).to(torch.float8_e4m3fn)
         multiply_scaled[1](x, w, scale, r)
     elif weight == "int4":
         multiply_int4[1](x, w, r)
