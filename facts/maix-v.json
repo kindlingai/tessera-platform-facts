@@ -1,12 +1,12 @@
 {
-  "toolchain": "axnn 9.0",
+  "toolchain": "axnn 9.0, OpenMaix-V 38ac6ac78c38, open-npu 0.8.0",
   "chips": [
     {
       "name": "maix2027",
       "buffer_bytes": {
         "known": {
           "value": 6923200,
-          "evidence": "AssertionError: ocm alloc with ddr_swap failed"
+          "evidence": "axnn: 6923200 bytes, then AssertionError: ocm alloc with ddr_swap failed; open-npu: 7255040 bytes, then line 6: tensors need 7255104 bytes of OCM, but 7255040 are available"
         }
       },
       "units": {
@@ -17,7 +17,7 @@
             "sdma": 2,
             "dau": 4
           },
-          "evidence": "CONV0.CORE CONV1.CORE CONV2.CORE CONV3.CORE DAU0.CORE DAU1.CORE DAU2.CORE DAU3.CORE SDMA0.CORE SDMA1.CORE TENG0.CORE TENG1.CORE TENG2.CORE TENG3.CORE"
+          "evidence": "axnn: CONV0 CONV1 CONV2 CONV3 DAU0 DAU1 DAU2 DAU3 SDMA0 SDMA1 TENG0 TENG1 TENG2 TENG3; OpenMaix-V: CONV0 CONV1 CONV2 CONV3 DAU0 DAU1 DAU2 DAU3 SDMA0 SDMA1 TENG0 TENG1 TENG2 TENG3; open-npu: CONV0 CONV1 CONV2 CONV3 DAU0 DAU1 DAU2 DAU3 SDMA0 SDMA1 TENG0 TENG1 TENG2 TENG3"
         }
       },
       "products": [
@@ -26,7 +26,7 @@
           "weight": "bf16",
           "fact": {
             "unsupported": {
-              "evidence": "OpBuildException: op: AxMatMul, <DataType.FP32: 8>"
+              "evidence": "axnn: OpBuildException: op: AxMatMul, <DataType.FP32: 8>"
             }
           }
         },
@@ -35,7 +35,7 @@
           "weight": "fp16",
           "fact": {
             "unsupported": {
-              "evidence": "OpBuildException: op: AxMatMul, <DataType.FP32: 8>"
+              "evidence": "axnn: OpBuildException: op: AxMatMul, <DataType.FP32: 8>"
             }
           }
         },
@@ -44,7 +44,7 @@
           "weight": "fp8_e4m3",
           "fact": {
             "unsupported": {
-              "evidence": "OpBuildException: op: AxMatMul, <DataType.FP32: 8>"
+              "evidence": "axnn: OpBuildException: op: AxMatMul, <DataType.FP32: 8>"
             }
           }
         },
@@ -53,7 +53,7 @@
           "weight": "fp8_e5m2",
           "fact": {
             "unsupported": {
-              "evidence": "OpBuildException: op: AxMatMul, <DataType.FP32: 8>"
+              "evidence": "axnn: OpBuildException: op: AxMatMul, <DataType.FP32: 8>"
             }
           }
         },
@@ -62,7 +62,7 @@
           "weight": "mxfp8_e4m3",
           "fact": {
             "unsupported": {
-              "evidence": "OpBuildException: op: AxMatMul, <DataType.FP32: 8>"
+              "evidence": "axnn: OpBuildException: op: AxMatMul, <DataType.FP32: 8>"
             }
           }
         },
@@ -71,7 +71,16 @@
           "weight": "mxfp4",
           "fact": {
             "unsupported": {
-              "evidence": "OpBuildException: op: AxMatMul, <DataType.FP32: 8>"
+              "evidence": "axnn: OpBuildException: op: AxMatMul, <DataType.FP32: 8>"
+            }
+          }
+        },
+        {
+          "input": "fp32",
+          "weight": "nvfp4",
+          "fact": {
+            "unsupported": {
+              "evidence": "axnn: OpBuildException: op: AxMatMul, <DataType.FP32: 8>"
             }
           }
         },
@@ -80,7 +89,7 @@
           "weight": "int8",
           "fact": {
             "unsupported": {
-              "evidence": "OpBuildException: op: AxMatMul, <DataType.FP32: 8>"
+              "evidence": "axnn: OpBuildException: op: AxMatMul, <DataType.FP32: 8>"
             }
           }
         },
@@ -89,7 +98,7 @@
           "weight": "uint8",
           "fact": {
             "unsupported": {
-              "evidence": "OpBuildException: op: AxMatMul, <DataType.FP32: 8>"
+              "evidence": "axnn: OpBuildException: op: AxMatMul, <DataType.FP32: 8>"
             }
           }
         },
@@ -98,7 +107,7 @@
           "weight": "int4",
           "fact": {
             "unsupported": {
-              "evidence": "OpBuildException: op: AxMatMul, <DataType.FP32: 8>"
+              "evidence": "axnn: OpBuildException: op: AxMatMul, <DataType.FP32: 8>"
             }
           }
         },
@@ -108,7 +117,7 @@
           "fact": {
             "known": {
               "value": null,
-              "evidence": "CONV0.CORE"
+              "evidence": "axnn: CONV0.CORE; OpenMaix-V: project gives 256; open-npu: conv.bf16 gives 256"
             }
           }
         },
@@ -118,7 +127,7 @@
           "fact": {
             "known": {
               "value": null,
-              "evidence": "CONV0.CORE"
+              "evidence": "axnn: CONV0.CORE"
             }
           }
         },
@@ -128,7 +137,7 @@
           "fact": {
             "known": {
               "value": null,
-              "evidence": "CONV0.CORE"
+              "evidence": "axnn: CONV0.CORE; open-npu: conv.fp8_g32_fp8 gives 256"
             }
           }
         },
@@ -138,7 +147,7 @@
           "fact": {
             "known": {
               "value": null,
-              "evidence": "CONV0.CORE"
+              "evidence": "axnn: CONV0.CORE"
             }
           }
         },
@@ -148,7 +157,7 @@
           "fact": {
             "known": {
               "value": null,
-              "evidence": "CONV0.CORE"
+              "evidence": "axnn: CONV0.CORE; open-npu: conv.mxfp8 gives 256"
             }
           }
         },
@@ -158,7 +167,17 @@
           "fact": {
             "known": {
               "value": null,
-              "evidence": "CONV0.CORE"
+              "evidence": "axnn: CONV0.CORE; open-npu: conv.mxfp4 gives 256"
+            }
+          }
+        },
+        {
+          "input": "bf16",
+          "weight": "nvfp4",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "axnn: CONV0.CORE; OpenMaix-V: fp4.f32 gives 256; open-npu: conv.nvfp4 gives 256"
             }
           }
         },
@@ -167,7 +186,7 @@
           "weight": "int8",
           "fact": {
             "unsupported": {
-              "evidence": "OpBuildException: op: AxMatMul, <DataType.S8: 1>"
+              "evidence": "axnn: OpBuildException: op: AxMatMul, <DataType.S8: 1>"
             }
           }
         },
@@ -176,7 +195,7 @@
           "weight": "uint8",
           "fact": {
             "unsupported": {
-              "evidence": "OpBuildException: op: AxMatMul, <DataType.U8: 0>"
+              "evidence": "axnn: OpBuildException: op: AxMatMul, <DataType.U8: 0>"
             }
           }
         },
@@ -184,8 +203,9 @@
           "input": "bf16",
           "weight": "int4",
           "fact": {
-            "unsupported": {
-              "evidence": "OpBuildException: op: AxMatMul, <DataType.S4: 3>"
+            "known": {
+              "value": null,
+              "evidence": "axnn: OpBuildException: op: AxMatMul, <DataType.S4: 3>; OpenMaix-V: g128.f32 gives 256; open-npu: conv.g128_fp8 gives 256"
             }
           }
         },
@@ -195,7 +215,7 @@
           "fact": {
             "known": {
               "value": null,
-              "evidence": "CONV0.CORE"
+              "evidence": "axnn: CONV0.CORE"
             }
           }
         },
@@ -205,7 +225,7 @@
           "fact": {
             "known": {
               "value": null,
-              "evidence": "CONV0.CORE"
+              "evidence": "axnn: CONV0.CORE"
             }
           }
         },
@@ -215,7 +235,7 @@
           "fact": {
             "known": {
               "value": null,
-              "evidence": "CONV0.CORE"
+              "evidence": "axnn: CONV0.CORE"
             }
           }
         },
@@ -225,7 +245,7 @@
           "fact": {
             "known": {
               "value": null,
-              "evidence": "CONV0.CORE"
+              "evidence": "axnn: CONV0.CORE"
             }
           }
         },
@@ -235,7 +255,7 @@
           "fact": {
             "known": {
               "value": null,
-              "evidence": "CONV0.CORE"
+              "evidence": "axnn: CONV0.CORE"
             }
           }
         },
@@ -245,7 +265,17 @@
           "fact": {
             "known": {
               "value": null,
-              "evidence": "CONV0.CORE"
+              "evidence": "axnn: CONV0.CORE"
+            }
+          }
+        },
+        {
+          "input": "fp16",
+          "weight": "nvfp4",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "axnn: CONV0.CORE"
             }
           }
         },
@@ -254,7 +284,7 @@
           "weight": "int8",
           "fact": {
             "unsupported": {
-              "evidence": "OpBuildException: op: AxMatMul, <DataType.S8: 1>"
+              "evidence": "axnn: OpBuildException: op: AxMatMul, <DataType.S8: 1>"
             }
           }
         },
@@ -263,7 +293,7 @@
           "weight": "uint8",
           "fact": {
             "unsupported": {
-              "evidence": "OpBuildException: op: AxMatMul, <DataType.U8: 0>"
+              "evidence": "axnn: OpBuildException: op: AxMatMul, <DataType.U8: 0>"
             }
           }
         },
@@ -272,7 +302,7 @@
           "weight": "int4",
           "fact": {
             "unsupported": {
-              "evidence": "OpBuildException: op: AxMatMul, <DataType.S4: 3>"
+              "evidence": "axnn: OpBuildException: op: AxMatMul, <DataType.S4: 3>"
             }
           }
         },
@@ -282,7 +312,7 @@
           "fact": {
             "known": {
               "value": null,
-              "evidence": "CONV0.CORE"
+              "evidence": "axnn: CONV0.CORE"
             }
           }
         },
@@ -292,7 +322,7 @@
           "fact": {
             "known": {
               "value": null,
-              "evidence": "CONV0.CORE"
+              "evidence": "axnn: CONV0.CORE"
             }
           }
         },
@@ -302,7 +332,7 @@
           "fact": {
             "known": {
               "value": null,
-              "evidence": "CONV0.CORE"
+              "evidence": "axnn: CONV0.CORE"
             }
           }
         },
@@ -312,7 +342,7 @@
           "fact": {
             "known": {
               "value": null,
-              "evidence": "CONV0.CORE"
+              "evidence": "axnn: CONV0.CORE"
             }
           }
         },
@@ -322,7 +352,7 @@
           "fact": {
             "known": {
               "value": null,
-              "evidence": "CONV0.CORE"
+              "evidence": "axnn: CONV0.CORE"
             }
           }
         },
@@ -332,7 +362,17 @@
           "fact": {
             "known": {
               "value": null,
-              "evidence": "CONV0.CORE"
+              "evidence": "axnn: CONV0.CORE"
+            }
+          }
+        },
+        {
+          "input": "fp8_e4m3",
+          "weight": "nvfp4",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "axnn: CONV0.CORE"
             }
           }
         },
@@ -341,7 +381,7 @@
           "weight": "int8",
           "fact": {
             "unsupported": {
-              "evidence": "OpBuildException: op: AxMatMul, <DataType.S8: 1>"
+              "evidence": "axnn: OpBuildException: op: AxMatMul, <DataType.S8: 1>"
             }
           }
         },
@@ -350,7 +390,7 @@
           "weight": "uint8",
           "fact": {
             "unsupported": {
-              "evidence": "OpBuildException: op: AxMatMul, <DataType.U8: 0>"
+              "evidence": "axnn: OpBuildException: op: AxMatMul, <DataType.U8: 0>"
             }
           }
         },
@@ -359,7 +399,7 @@
           "weight": "int4",
           "fact": {
             "unsupported": {
-              "evidence": "OpBuildException: op: AxMatMul, <DataType.S4: 3>"
+              "evidence": "axnn: OpBuildException: op: AxMatMul, <DataType.S4: 3>"
             }
           }
         },
@@ -369,7 +409,7 @@
           "fact": {
             "known": {
               "value": null,
-              "evidence": "CONV0.CORE"
+              "evidence": "axnn: CONV0.CORE"
             }
           }
         },
@@ -379,7 +419,7 @@
           "fact": {
             "known": {
               "value": null,
-              "evidence": "CONV0.CORE"
+              "evidence": "axnn: CONV0.CORE"
             }
           }
         },
@@ -389,7 +429,7 @@
           "fact": {
             "known": {
               "value": null,
-              "evidence": "CONV0.CORE"
+              "evidence": "axnn: CONV0.CORE"
             }
           }
         },
@@ -399,7 +439,7 @@
           "fact": {
             "known": {
               "value": null,
-              "evidence": "CONV0.CORE"
+              "evidence": "axnn: CONV0.CORE"
             }
           }
         },
@@ -409,7 +449,7 @@
           "fact": {
             "known": {
               "value": null,
-              "evidence": "CONV0.CORE"
+              "evidence": "axnn: CONV0.CORE"
             }
           }
         },
@@ -419,7 +459,17 @@
           "fact": {
             "known": {
               "value": null,
-              "evidence": "CONV0.CORE"
+              "evidence": "axnn: CONV0.CORE"
+            }
+          }
+        },
+        {
+          "input": "fp8_e5m2",
+          "weight": "nvfp4",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "axnn: CONV0.CORE"
             }
           }
         },
@@ -428,7 +478,7 @@
           "weight": "int8",
           "fact": {
             "unsupported": {
-              "evidence": "OpBuildException: op: AxMatMul, <DataType.S8: 1>"
+              "evidence": "axnn: OpBuildException: op: AxMatMul, <DataType.S8: 1>"
             }
           }
         },
@@ -437,7 +487,7 @@
           "weight": "uint8",
           "fact": {
             "unsupported": {
-              "evidence": "OpBuildException: op: AxMatMul, <DataType.U8: 0>"
+              "evidence": "axnn: OpBuildException: op: AxMatMul, <DataType.U8: 0>"
             }
           }
         },
@@ -446,100 +496,109 @@
           "weight": "int4",
           "fact": {
             "unsupported": {
-              "evidence": "OpBuildException: op: AxMatMul, <DataType.S4: 3>"
+              "evidence": "axnn: OpBuildException: op: AxMatMul, <DataType.S4: 3>"
             }
           }
         },
         {
           "input": "int16",
-          "weight": "bf16",
-          "fact": {
-            "undetermined": {
-              "evidence": "OpBuildException: op: AxMatMul, 'op AxQuantizedMatMul attr output_add_assign does not exist'"
-            }
-          }
-        },
-        {
-          "input": "int16",
-          "weight": "fp16",
-          "fact": {
-            "undetermined": {
-              "evidence": "OpBuildException: op: AxMatMul, 'op AxQuantizedMatMul attr output_add_assign does not exist'"
-            }
-          }
-        },
-        {
-          "input": "int16",
-          "weight": "fp8_e4m3",
-          "fact": {
-            "unsupported": {
-              "evidence": "OpBuildException: op: AxMatMul, runtime-scaled AxMatMul only supports float x"
-            }
-          }
-        },
-        {
-          "input": "int16",
-          "weight": "fp8_e5m2",
-          "fact": {
-            "unsupported": {
-              "evidence": "OpBuildException: op: AxMatMul, runtime-scaled AxMatMul only supports float x"
-            }
-          }
-        },
-        {
-          "input": "int16",
-          "weight": "mxfp8_e4m3",
-          "fact": {
-            "unsupported": {
-              "evidence": "OpBuildException: op: AxMatMul, runtime-scaled AxMatMul only supports float x"
-            }
-          }
-        },
-        {
-          "input": "int16",
-          "weight": "mxfp4",
-          "fact": {
-            "unsupported": {
-              "evidence": "OpBuildException: op: AxMatMul, runtime-scaled AxMatMul only supports float x"
-            }
-          }
-        },
-        {
-          "input": "int16",
-          "weight": "int8",
-          "fact": {
-            "known": {
-              "value": null,
-              "evidence": "CONV0.CORE"
-            }
-          }
-        },
-        {
-          "input": "int16",
-          "weight": "uint8",
-          "fact": {
-            "known": {
-              "value": null,
-              "evidence": "CONV0.CORE"
-            }
-          }
-        },
-        {
-          "input": "int16",
-          "weight": "int4",
-          "fact": {
-            "known": {
-              "value": null,
-              "evidence": "CONV0.CORE"
-            }
-          }
-        },
-        {
-          "input": "int8",
           "weight": "bf16",
           "fact": {
             "undetermined": {
-              "evidence": "OpBuildException: op: AxMatMul, 'op AxQuantizedMatMul attr output_add_assign does not exist'"
+              "evidence": "axnn: OpBuildException: op: AxMatMul, 'op AxQuantizedMatMul attr output_add_assign does not exist'"
+            }
+          }
+        },
+        {
+          "input": "int16",
+          "weight": "fp16",
+          "fact": {
+            "undetermined": {
+              "evidence": "axnn: OpBuildException: op: AxMatMul, 'op AxQuantizedMatMul attr output_add_assign does not exist'"
+            }
+          }
+        },
+        {
+          "input": "int16",
+          "weight": "fp8_e4m3",
+          "fact": {
+            "unsupported": {
+              "evidence": "axnn: OpBuildException: op: AxMatMul, runtime-scaled AxMatMul only supports float x"
+            }
+          }
+        },
+        {
+          "input": "int16",
+          "weight": "fp8_e5m2",
+          "fact": {
+            "unsupported": {
+              "evidence": "axnn: OpBuildException: op: AxMatMul, runtime-scaled AxMatMul only supports float x"
+            }
+          }
+        },
+        {
+          "input": "int16",
+          "weight": "mxfp8_e4m3",
+          "fact": {
+            "unsupported": {
+              "evidence": "axnn: OpBuildException: op: AxMatMul, runtime-scaled AxMatMul only supports float x"
+            }
+          }
+        },
+        {
+          "input": "int16",
+          "weight": "mxfp4",
+          "fact": {
+            "unsupported": {
+              "evidence": "axnn: OpBuildException: op: AxMatMul, runtime-scaled AxMatMul only supports float x"
+            }
+          }
+        },
+        {
+          "input": "int16",
+          "weight": "nvfp4",
+          "fact": {
+            "unsupported": {
+              "evidence": "axnn: OpBuildException: op: AxMatMul, runtime-scaled AxMatMul only supports float x"
+            }
+          }
+        },
+        {
+          "input": "int16",
+          "weight": "int8",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "axnn: CONV0.CORE"
+            }
+          }
+        },
+        {
+          "input": "int16",
+          "weight": "uint8",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "axnn: CONV0.CORE"
+            }
+          }
+        },
+        {
+          "input": "int16",
+          "weight": "int4",
+          "fact": {
+            "known": {
+              "value": null,
+              "evidence": "axnn: CONV0.CORE"
+            }
+          }
+        },
+        {
+          "input": "int8",
+          "weight": "bf16",
+          "fact": {
+            "undetermined": {
+              "evidence": "axnn: OpBuildException: op: AxMatMul, 'op AxQuantizedMatMul attr output_add_assign does not exist'"
             }
           }
         },
@@ -548,7 +607,7 @@
           "weight": "fp16",
           "fact": {
             "undetermined": {
-              "evidence": "OpBuildException: op: AxMatMul, 'op AxQuantizedMatMul attr output_add_assign does not exist'"
+              "evidence": "axnn: OpBuildException: op: AxMatMul, 'op AxQuantizedMatMul attr output_add_assign does not exist'"
             }
           }
         },
@@ -557,7 +616,7 @@
           "weight": "fp8_e4m3",
           "fact": {
             "unsupported": {
-              "evidence": "OpBuildException: op: AxMatMul, runtime-scaled AxMatMul only supports float x"
+              "evidence": "axnn: OpBuildException: op: AxMatMul, runtime-scaled AxMatMul only supports float x"
             }
           }
         },
@@ -566,7 +625,7 @@
           "weight": "fp8_e5m2",
           "fact": {
             "unsupported": {
-              "evidence": "OpBuildException: op: AxMatMul, runtime-scaled AxMatMul only supports float x"
+              "evidence": "axnn: OpBuildException: op: AxMatMul, runtime-scaled AxMatMul only supports float x"
             }
           }
         },
@@ -575,7 +634,7 @@
           "weight": "mxfp8_e4m3",
           "fact": {
             "unsupported": {
-              "evidence": "OpBuildException: op: AxMatMul, runtime-scaled AxMatMul only supports float x"
+              "evidence": "axnn: OpBuildException: op: AxMatMul, runtime-scaled AxMatMul only supports float x"
             }
           }
         },
@@ -584,7 +643,16 @@
           "weight": "mxfp4",
           "fact": {
             "unsupported": {
-              "evidence": "OpBuildException: op: AxMatMul, runtime-scaled AxMatMul only supports float x"
+              "evidence": "axnn: OpBuildException: op: AxMatMul, runtime-scaled AxMatMul only supports float x"
+            }
+          }
+        },
+        {
+          "input": "int8",
+          "weight": "nvfp4",
+          "fact": {
+            "unsupported": {
+              "evidence": "axnn: OpBuildException: op: AxMatMul, runtime-scaled AxMatMul only supports float x"
             }
           }
         },
@@ -594,7 +662,7 @@
           "fact": {
             "known": {
               "value": null,
-              "evidence": "CONV0.CORE"
+              "evidence": "axnn: CONV0.CORE"
             }
           }
         },
@@ -604,7 +672,7 @@
           "fact": {
             "known": {
               "value": null,
-              "evidence": "CONV0.CORE"
+              "evidence": "axnn: CONV0.CORE"
             }
           }
         },
@@ -614,7 +682,7 @@
           "fact": {
             "known": {
               "value": null,
-              "evidence": "CONV0.CORE"
+              "evidence": "axnn: CONV0.CORE; open-npu: conv.s8_g128_fp8 gives 256"
             }
           }
         },
@@ -623,7 +691,7 @@
           "weight": "bf16",
           "fact": {
             "undetermined": {
-              "evidence": "OpBuildException: op: AxMatMul, 'op AxQuantizedMatMul attr output_add_assign does not exist'"
+              "evidence": "axnn: OpBuildException: op: AxMatMul, 'op AxQuantizedMatMul attr output_add_assign does not exist'"
             }
           }
         },
@@ -632,7 +700,7 @@
           "weight": "fp16",
           "fact": {
             "undetermined": {
-              "evidence": "OpBuildException: op: AxMatMul, 'op AxQuantizedMatMul attr output_add_assign does not exist'"
+              "evidence": "axnn: OpBuildException: op: AxMatMul, 'op AxQuantizedMatMul attr output_add_assign does not exist'"
             }
           }
         },
@@ -641,7 +709,7 @@
           "weight": "fp8_e4m3",
           "fact": {
             "unsupported": {
-              "evidence": "OpBuildException: op: AxMatMul, runtime-scaled AxMatMul only supports float x"
+              "evidence": "axnn: OpBuildException: op: AxMatMul, runtime-scaled AxMatMul only supports float x"
             }
           }
         },
@@ -650,7 +718,7 @@
           "weight": "fp8_e5m2",
           "fact": {
             "unsupported": {
-              "evidence": "OpBuildException: op: AxMatMul, runtime-scaled AxMatMul only supports float x"
+              "evidence": "axnn: OpBuildException: op: AxMatMul, runtime-scaled AxMatMul only supports float x"
             }
           }
         },
@@ -659,7 +727,7 @@
           "weight": "mxfp8_e4m3",
           "fact": {
             "unsupported": {
-              "evidence": "OpBuildException: op: AxMatMul, runtime-scaled AxMatMul only supports float x"
+              "evidence": "axnn: OpBuildException: op: AxMatMul, runtime-scaled AxMatMul only supports float x"
             }
           }
         },
@@ -668,7 +736,16 @@
           "weight": "mxfp4",
           "fact": {
             "unsupported": {
-              "evidence": "OpBuildException: op: AxMatMul, runtime-scaled AxMatMul only supports float x"
+              "evidence": "axnn: OpBuildException: op: AxMatMul, runtime-scaled AxMatMul only supports float x"
+            }
+          }
+        },
+        {
+          "input": "uint8",
+          "weight": "nvfp4",
+          "fact": {
+            "unsupported": {
+              "evidence": "axnn: OpBuildException: op: AxMatMul, runtime-scaled AxMatMul only supports float x"
             }
           }
         },
@@ -678,7 +755,7 @@
           "fact": {
             "known": {
               "value": null,
-              "evidence": "CONV0.CORE"
+              "evidence": "axnn: CONV0.CORE"
             }
           }
         },
@@ -688,7 +765,7 @@
           "fact": {
             "known": {
               "value": null,
-              "evidence": "CONV0.CORE"
+              "evidence": "axnn: CONV0.CORE"
             }
           }
         },
@@ -698,7 +775,7 @@
           "fact": {
             "known": {
               "value": null,
-              "evidence": "CONV0.CORE"
+              "evidence": "axnn: CONV0.CORE"
             }
           }
         }

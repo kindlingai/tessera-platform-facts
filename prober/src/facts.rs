@@ -23,6 +23,15 @@ pub enum Fact<T> {
 }
 
 impl<T> Fact<T> {
+    pub fn evidence_mut(&mut self) -> &mut String {
+        match self {
+            Self::Known { evidence, .. }
+            | Self::Emulated { evidence }
+            | Self::Unsupported { evidence }
+            | Self::Undetermined { evidence } => evidence,
+        }
+    }
+
     /// Gives a known fact a value that comes from its evidence.
     pub fn and_then<U>(self, value: impl FnOnce(&str) -> U) -> Fact<U> {
         match self {

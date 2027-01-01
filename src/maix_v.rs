@@ -3,7 +3,7 @@
 use crate::{Fact, MaixV, Number, Product, Units};
 
 /// The toolchain that gave these facts.
-pub const MAIX_V_TOOLCHAIN: &str = "axnn 9.0";
+pub const MAIX_V_TOOLCHAIN: &str = "axnn 9.0, OpenMaix-V 38ac6ac78c38, open-npu 0.8.0";
 
 /// Every chip that the toolchain names.
 pub const MAIX_V: &[MaixV] = &[
@@ -18,6 +18,7 @@ pub const MAIX_V: &[MaixV] = &[
             Product { input: Number::Fp32, weight: Number::Fp8E5m2, fact: Fact::Unsupported },
             Product { input: Number::Fp32, weight: Number::Mxfp8E4m3, fact: Fact::Unsupported },
             Product { input: Number::Fp32, weight: Number::Mxfp4, fact: Fact::Unsupported },
+            Product { input: Number::Fp32, weight: Number::Nvfp4, fact: Fact::Unsupported },
             Product { input: Number::Fp32, weight: Number::Int8, fact: Fact::Unsupported },
             Product { input: Number::Fp32, weight: Number::Uint8, fact: Fact::Unsupported },
             Product { input: Number::Fp32, weight: Number::Int4, fact: Fact::Unsupported },
@@ -27,15 +28,17 @@ pub const MAIX_V: &[MaixV] = &[
             Product { input: Number::Bf16, weight: Number::Fp8E5m2, fact: Fact::Known(()) },
             Product { input: Number::Bf16, weight: Number::Mxfp8E4m3, fact: Fact::Known(()) },
             Product { input: Number::Bf16, weight: Number::Mxfp4, fact: Fact::Known(()) },
+            Product { input: Number::Bf16, weight: Number::Nvfp4, fact: Fact::Known(()) },
             Product { input: Number::Bf16, weight: Number::Int8, fact: Fact::Unsupported },
             Product { input: Number::Bf16, weight: Number::Uint8, fact: Fact::Unsupported },
-            Product { input: Number::Bf16, weight: Number::Int4, fact: Fact::Unsupported },
+            Product { input: Number::Bf16, weight: Number::Int4, fact: Fact::Known(()) },
             Product { input: Number::Fp16, weight: Number::Bf16, fact: Fact::Known(()) },
             Product { input: Number::Fp16, weight: Number::Fp16, fact: Fact::Known(()) },
             Product { input: Number::Fp16, weight: Number::Fp8E4m3, fact: Fact::Known(()) },
             Product { input: Number::Fp16, weight: Number::Fp8E5m2, fact: Fact::Known(()) },
             Product { input: Number::Fp16, weight: Number::Mxfp8E4m3, fact: Fact::Known(()) },
             Product { input: Number::Fp16, weight: Number::Mxfp4, fact: Fact::Known(()) },
+            Product { input: Number::Fp16, weight: Number::Nvfp4, fact: Fact::Known(()) },
             Product { input: Number::Fp16, weight: Number::Int8, fact: Fact::Unsupported },
             Product { input: Number::Fp16, weight: Number::Uint8, fact: Fact::Unsupported },
             Product { input: Number::Fp16, weight: Number::Int4, fact: Fact::Unsupported },
@@ -45,6 +48,7 @@ pub const MAIX_V: &[MaixV] = &[
             Product { input: Number::Fp8E4m3, weight: Number::Fp8E5m2, fact: Fact::Known(()) },
             Product { input: Number::Fp8E4m3, weight: Number::Mxfp8E4m3, fact: Fact::Known(()) },
             Product { input: Number::Fp8E4m3, weight: Number::Mxfp4, fact: Fact::Known(()) },
+            Product { input: Number::Fp8E4m3, weight: Number::Nvfp4, fact: Fact::Known(()) },
             Product { input: Number::Fp8E4m3, weight: Number::Int8, fact: Fact::Unsupported },
             Product { input: Number::Fp8E4m3, weight: Number::Uint8, fact: Fact::Unsupported },
             Product { input: Number::Fp8E4m3, weight: Number::Int4, fact: Fact::Unsupported },
@@ -54,6 +58,7 @@ pub const MAIX_V: &[MaixV] = &[
             Product { input: Number::Fp8E5m2, weight: Number::Fp8E5m2, fact: Fact::Known(()) },
             Product { input: Number::Fp8E5m2, weight: Number::Mxfp8E4m3, fact: Fact::Known(()) },
             Product { input: Number::Fp8E5m2, weight: Number::Mxfp4, fact: Fact::Known(()) },
+            Product { input: Number::Fp8E5m2, weight: Number::Nvfp4, fact: Fact::Known(()) },
             Product { input: Number::Fp8E5m2, weight: Number::Int8, fact: Fact::Unsupported },
             Product { input: Number::Fp8E5m2, weight: Number::Uint8, fact: Fact::Unsupported },
             Product { input: Number::Fp8E5m2, weight: Number::Int4, fact: Fact::Unsupported },
@@ -63,6 +68,7 @@ pub const MAIX_V: &[MaixV] = &[
             Product { input: Number::Int16, weight: Number::Fp8E5m2, fact: Fact::Unsupported },
             Product { input: Number::Int16, weight: Number::Mxfp8E4m3, fact: Fact::Unsupported },
             Product { input: Number::Int16, weight: Number::Mxfp4, fact: Fact::Unsupported },
+            Product { input: Number::Int16, weight: Number::Nvfp4, fact: Fact::Unsupported },
             Product { input: Number::Int16, weight: Number::Int8, fact: Fact::Known(()) },
             Product { input: Number::Int16, weight: Number::Uint8, fact: Fact::Known(()) },
             Product { input: Number::Int16, weight: Number::Int4, fact: Fact::Known(()) },
@@ -72,6 +78,7 @@ pub const MAIX_V: &[MaixV] = &[
             Product { input: Number::Int8, weight: Number::Fp8E5m2, fact: Fact::Unsupported },
             Product { input: Number::Int8, weight: Number::Mxfp8E4m3, fact: Fact::Unsupported },
             Product { input: Number::Int8, weight: Number::Mxfp4, fact: Fact::Unsupported },
+            Product { input: Number::Int8, weight: Number::Nvfp4, fact: Fact::Unsupported },
             Product { input: Number::Int8, weight: Number::Int8, fact: Fact::Known(()) },
             Product { input: Number::Int8, weight: Number::Uint8, fact: Fact::Known(()) },
             Product { input: Number::Int8, weight: Number::Int4, fact: Fact::Known(()) },
@@ -81,6 +88,7 @@ pub const MAIX_V: &[MaixV] = &[
             Product { input: Number::Uint8, weight: Number::Fp8E5m2, fact: Fact::Unsupported },
             Product { input: Number::Uint8, weight: Number::Mxfp8E4m3, fact: Fact::Unsupported },
             Product { input: Number::Uint8, weight: Number::Mxfp4, fact: Fact::Unsupported },
+            Product { input: Number::Uint8, weight: Number::Nvfp4, fact: Fact::Unsupported },
             Product { input: Number::Uint8, weight: Number::Int8, fact: Fact::Known(()) },
             Product { input: Number::Uint8, weight: Number::Uint8, fact: Fact::Known(()) },
             Product { input: Number::Uint8, weight: Number::Int4, fact: Fact::Known(()) },

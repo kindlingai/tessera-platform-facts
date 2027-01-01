@@ -213,37 +213,18 @@ fn buffer_bytes() -> Fact<usize> {
 /// Adds the products that the open toolchains calculate to the answer of axnn.
 /// axnn can refuse a product only because its language has no form for it.
 fn add_open(axnn: Fact<()>, open: &[(&str, String)]) -> Fact<()> {
-    let label = |evidence: String| {
-        let open = open.iter().map(|(source, e)| format!("{source}: {e}"));
-        let all: Vec<_> = std::iter::once(format!("axnn: {evidence}"))
-            .chain(open)
-            .collect();
-        all.join("; ")
-    };
-    match axnn {
-        Fact::Known { evidence, .. } => Fact::Known {
-            value: (),
-            evidence: label(evidence),
-        },
-        Fact::Emulated { evidence }
-        | Fact::Unsupported { evidence }
-        | Fact::Undetermined { evidence }
-            if !open.is_empty() =>
-        {
-            Fact::Known {
-                value: (),
-                evidence: label(evidence),
-            }
-        }
-        Fact::Emulated { evidence } => Fact::Emulated {
-            evidence: label(evidence),
-        },
-        Fact::Unsupported { evidence } => Fact::Unsupported {
-            evidence: label(evidence),
-        },
-        Fact::Undetermined { evidence } => Fact::Undetermined {
-            evidence: label(evidence),
-        },
+    let mut fact = axnn;
+    let evidence = fact.evidence_mut();
+    evidence.insert_str(0, "axnn: ");
+    for (source, result) in open {
+        evidence.push_str(&format!("; {source}: {result}"));
+    }
+    if open.is_empty() {
+        return fact;
+    }
+    Fact::Known {
+        value: (),
+        evidence: std::mem::take(fact.evidence_mut()),
     }
 }
 
